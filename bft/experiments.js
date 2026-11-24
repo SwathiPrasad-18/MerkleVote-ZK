@@ -72,6 +72,21 @@ const scenarios = {
     const late = await net.submit(3, await fx.ballot(0, 0)); ev('revoked_voter_after_activation', late);
     ev('close', await net.submit(1, fx.closeEntry())); await finish(net, fx, [0, 1, 2, 3], truth); await net.stopAll();
   },
+  // L: repeated latency run (for step 8 statistics): interleaved ballots and revocations on an honest network.
+  // Env: RUN (repetition index; sets ports), V (voters). Voters 0..V/3-1 are revoked; the rest vote.
+  async L() {
+    const run = Number(process.env.RUN || 0); const V = Number(process.env.V || 24); const nRev = Math.floor(V / 3);
+    const fx = await build({ voters: V, dir: OUT + `/fx-L${run}` }); const bs = {}; for (let i = nRev; i < V; i++) bs[i] = await fx.ballot(i, i % 3);
+    const net = new Net({ dir: `/tmp/mvrf-L${run}`, n: 4, basePort: 40000 + 1000 * run }).init(fx.electionFile); await net.startAll(); ev('ready', { ms: await net.waitReady() });
+    ev('checkpoint', await net.submit(0, fx.ckptEntry)); const ballotMs = [], revokeMs = []; const truth = [0, 0, 0]; let r = 0, b = nRev, k = 0;
+    while (r < nRev || b < V) {
+      if (r < nRev && (k % 3 === 2 || b >= V)) { const x = await net.submit(k % 4, fx.revokeEntry(r)); if (!x.ok) ev('reject', x); revokeMs.push(x.ms); r++; }
+      else { const x = await net.submit(k % 4, bs[b]); if (x.ok) truth[b % 3]++; else ev('reject', x); ballotMs.push(x.ms); b++; }
+      k++;
+    }
+    R.ballotLatencyMs = ballotMs; R.revocationLatencyMs = revokeMs; ev('latencies', { ballots: quantiles(ballotMs), revocations: quantiles(revokeMs) });
+    ev('close', await net.submit(1, fx.closeEntry())); await finish(net, fx, [0, 1, 2, 3], truth); await net.stopAll();
+  },
   // S2 crash and restart (block replay through full validation)
   async S2() {
     const fx = await build({ voters: 8, dir: OUT + '/fx-S2' }); const bs = []; for (let i = 0; i < 8; i++) bs.push(await fx.ballot(i, i % 3));
@@ -190,5 +205,5 @@ const scenarios = {
 (async () => {
   if (!scenarios[S]) { console.error('unknown scenario', S); process.exit(2); }
   try { await scenarios[S](); R.status = 'completed'; } catch (e) { R.status = 'error'; R.error = String(e && e.stack || e); console.error(e); }
-  R.finished = new Date().toISOString(); fs.writeFileSync(path.join(OUT, `${S}.json`), JSON.stringify(R, null, 1)); process.exit(R.status === 'completed' ? 0 : 1);
+  R.finished = new Date().toISOString(); fs.writeFileSync(path.join(OUT, `${S}${S === 'L' ? (process.env.RUN || 0) : ''}.json`), JSON.stringify(R, null, 1)); process.exit(R.status === 'completed' ? 0 : 1);
 })();
