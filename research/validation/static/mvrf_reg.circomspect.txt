@@ -1,0 +1,44 @@
+circomspect: analyzing template 'MVRFReg'
+note: Field element arithmetic could overflow, which may produce unexpected results.
+   ┌─ circuits/rf/mvrf_reg.circom:32:30
+   │
+32 │     for (var i = 0; i < 250; i++) mU.e[i] <== bits.out[i];
+   │                              ^^^ Field element arithmetic here.
+   │
+   = For more details, see https://github.com/trailofbits/circomspect/blob/main/doc/analysis_passes.md#field-element-arithmetic.
+
+note: Field element arithmetic could overflow, which may produce unexpected results.
+   ┌─ circuits/rf/mvrf_reg.circom:36:30
+   │
+36 │     for (var i = 0; i < 250; i++) mZ.e[i] <== bits.out[i];
+   │                              ^^^ Field element arithmetic here.
+   │
+   = For more details, see https://github.com/trailofbits/circomspect/blob/main/doc/analysis_passes.md#field-element-arithmetic.
+
+note: Field element arithmetic could overflow, which may produce unexpected results.
+   ┌─ circuits/rf/mvrf_reg.circom:42:12
+   │
+42 │     ct === nf.out + mask.out;
+   │            ^^^^^^^^^^^^^^^^^ Field element arithmetic here.
+   │
+   = For more details, see https://github.com/trailofbits/circomspect/blob/main/doc/analysis_passes.md#field-element-arithmetic.
+
+note: Comparisons with field elements greater than `p/2` may produce unexpected results.
+   ┌─ circuits/rf/mvrf_reg.circom:32:21
+   │
+32 │     for (var i = 0; i < 250; i++) mU.e[i] <== bits.out[i];
+   │                     ^^^^^^^ Field element comparison here.
+   │
+   = Field elements are always normalized to the interval `(-p/2, p/2]` before they are compared.
+   = For more details, see https://github.com/trailofbits/circomspect/blob/main/doc/analysis_passes.md#field-element-comparison.
+
+note: Comparisons with field elements greater than `p/2` may produce unexpected results.
+   ┌─ circuits/rf/mvrf_reg.circom:36:21
+   │
+36 │     for (var i = 0; i < 250; i++) mZ.e[i] <== bits.out[i];
+   │                     ^^^^^^^ Field element comparison here.
+   │
+   = Field elements are always normalized to the interval `(-p/2, p/2]` before they are compared.
+   = For more details, see https://github.com/trailofbits/circomspect/blob/main/doc/analysis_passes.md#field-element-comparison.
+
+circomspect: 5 issues found.

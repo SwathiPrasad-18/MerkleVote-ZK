@@ -1,0 +1,16 @@
+template instances: 161
+warning[CA02]: In template "EscalarMulFix(250,[5299619240641551281634865583518297030282874472190772894086521144482721001553,16950150798460657717958625567821834550301663161624707787222815936182638968203])": Array of subcomponent input/output signals segments[1].dbl contains a total of 2 signals that do not appear in any constraint of the father component
+ = For example: segments[1].dbl[0], segments[1].dbl[1].
+
+warning[CA02]: In template "EscalarMulAny(250)": Array of subcomponent input/output signals segments[1].dbl contains a total of 2 signals that do not appear in any constraint of the father component
+ = For example: segments[1].dbl[0], segments[1].dbl[1].
+
+non-linear constraints: 7019
+linear constraints: 1376
+public inputs: 7
+private inputs: 3
+public outputs: 0
+wires: 8401
+labels: 21005
+Written successfully: out/insp/mvrf_reg.r1cs
+Everything went okay

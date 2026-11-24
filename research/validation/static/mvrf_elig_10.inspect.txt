@@ -1,0 +1,12 @@
+template instances: 215
+warning[CA01]: In template "MVRFElig(10)": Local signal B does not appear in any constraint
+
+non-linear constraints: 3566
+linear constraints: 4294
+public inputs: 4
+private inputs: 26
+public outputs: 0
+wires: 7878
+labels: 11898
+Written successfully: out/insp/mvrf_elig_10.r1cs
+Everything went okay

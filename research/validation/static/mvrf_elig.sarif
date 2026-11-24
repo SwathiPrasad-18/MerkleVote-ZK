@@ -1,0 +1,52 @@
+{
+  "runs": [
+    {
+      "results": [
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "id": 0,
+              "message": {
+                "text": "This signal is unused and could be removed."
+              },
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file://circuits/rf/mvrf_elig.circom"
+                },
+                "region": {
+                  "endColumn": 67,
+                  "endLine": 27,
+                  "startColumn": 53,
+                  "startLine": 27
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The signal `B` is not used by the template."
+          },
+          "relatedLocations": [],
+          "rule": {
+            "id": "CS0006"
+          },
+          "ruleId": "CS0006"
+        }
+      ],
+      "tool": {
+        "driver": {
+          "downloadUri": "https://github.com/trailofbits/circomspect",
+          "name": "Circomspect",
+          "organization": "Trail of Bits",
+          "rules": [
+            {
+              "id": "CS0006",
+              "name": "unused-variable-value"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}
