@@ -19,7 +19,7 @@ const t = async (fn) => { const a = now(); const r = await fn(); return [+(now()
     await push(SM.checkpointEntry(e.cfg.electionId, checkpoint, []), 'checkpoint');
     for (let i = 0; i < N; i++) await push(SM.ballotEntry(await vs[i].vote(i % 3)), 'ballot');
     for (let k = 1; k < N; k++) { const prev = e.registry.latest(); const { checkpoint: c } = e.registry.advanceEpoch(); await push(SM.checkpointEntry(e.cfg.electionId, c, e.registry.consistency(prev.logSize)), 'checkpoint'); }
-    for (let i = 0; i < N; i++) { const a = now(); const entry = e.revoke('R' + i, 'bench', { submit: false }).entry; raShares.push(+(now() - a).toFixed(3)); await push(entry, 'revoke'); }
+    for (let i = 0; i < N; i++) { const a = now(); const entry = (await e.revoke('R' + i, 'bench', { submit: false })).entry; raShares.push(+(now() - a).toFixed(3)); await push(entry, 'revoke'); }
     await push(SM.closeEntry(e.cfg.electionId, e.ra.head()), 'close');
     const [auditMs] = await t(async () => { const s2 = SM.initState(); for (const x of log) { const v = await SM.validate(e.cfg, e.vk, s2, x); if (!v.ok) throw new Error('audit'); SM.apply(s2, x); } });
     const sz = (k) => JSON.stringify(log.find((x) => x.type === k)).length;

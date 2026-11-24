@@ -68,7 +68,7 @@ const scenarios = {
     R.sequentialLatencyMs = quantiles(lat); ev('sequential', R.sequentialLatencyMs);
     const t0 = Date.now(); const rs = await Promise.all(burst.map((x, k) => net.submit(k % 4, x.b))); const dt = Date.now() - t0;
     rs.forEach((r, k) => { if (r.ok) truth[burst[k].c]++; }); R.burst = { txs: burst.length, okCount: rs.filter((r) => r.ok).length, totalMs: dt, txPerSec: +(burst.length / (dt / 1000)).toFixed(2), latency: quantiles(rs.map((r) => r.ms)), heights: [...new Set(rs.map((r) => r.height))].length }; ev('burst', R.burst);
-    const rv = []; for (const i of [0, 1]) { const r = await net.submit(i % 4, fx.revokeEntry(i)); rv.push(r.ms); } R.revocationActivationMs = rv; ev('revocations', { ms: rv });
+    const rv = []; for (const i of [0, 1]) { const r = await net.submit(i % 4, await fx.revokeEntry(i)); rv.push(r.ms); } R.revocationActivationMs = rv; ev('revocations', { ms: rv });
     const late = await net.submit(3, await fx.ballot(0, 0)); ev('revoked_voter_after_activation', late);
     ev('close', await net.submit(1, fx.closeEntry())); await finish(net, fx, [0, 1, 2, 3], truth); await net.stopAll();
   },
@@ -80,7 +80,7 @@ const scenarios = {
     const net = new Net({ dir: `/tmp/mvrf-L${run}`, n: 4, basePort: 40000 + 1000 * run }).init(fx.electionFile); await net.startAll(); ev('ready', { ms: await net.waitReady() });
     ev('checkpoint', await net.submit(0, fx.ckptEntry)); const ballotMs = [], revokeMs = []; const truth = [0, 0, 0]; let r = 0, b = nRev, k = 0;
     while (r < nRev || b < V) {
-      if (r < nRev && (k % 3 === 2 || b >= V)) { const x = await net.submit(k % 4, fx.revokeEntry(r)); if (!x.ok) ev('reject', x); revokeMs.push(x.ms); r++; }
+      if (r < nRev && (k % 3 === 2 || b >= V)) { const x = await net.submit(k % 4, await fx.revokeEntry(r)); if (!x.ok) ev('reject', x); revokeMs.push(x.ms); r++; }
       else { const x = await net.submit(k % 4, bs[b]); if (x.ok) truth[b % 3]++; else ev('reject', x); ballotMs.push(x.ms); b++; }
       k++;
     }
@@ -94,7 +94,7 @@ const scenarios = {
     ev('checkpoint', await net.submit(0, fx.ckptEntry)); for (const i of [0, 1]) ev('ballot', await net.submit(i, bs[i]));
     net.crash(3); ev('crash', { node: 3 });
     for (const i of [2, 3, 4, 5]) ev('ballot_with_3_of_4', await net.submit(i % 3, bs[i]));
-    ev('revoke_while_node3_down', await net.submit(1, fx.revokeEntry(6)));
+    ev('revoke_while_node3_down', await net.submit(1, await fx.revokeEntry(6)));
     const tR = Date.now(); net.startNode(3); ev('restart', { node: 3 });
     const target = await net.height(0); let rec = -1; for (let k = 0; k < 300; k++) { const s3 = await net.status(3), s0 = await net.status(0); if (s3 && s0 && s3.height >= target && s3.appHash === s0.appHash) { rec = Date.now() - tR; break; } await sleep(200); }
     R.recoveryMs = rec; ev('recovered', { ms: rec, replayedToHeight: target });
@@ -119,7 +119,7 @@ const scenarios = {
     const net = new Net({ dir: '/tmp/mvrf-S4', n: 4, basePort: 33000 }).init(fx.electionFile); await net.startAll(); ev('ready', { ms: await net.waitReady() });
     ev('checkpoint', await net.submit(1, fx.ckptEntry)); net.isolate(0); ev('partition', { isolated: 0 });
     for (const i of [0, 1, 2]) ev('ballot_majority_side', await net.submit(1 + (i % 3), bs[i]));
-    ev('revoke_majority_side', await net.submit(2, fx.revokeEntry(5)));
+    ev('revoke_majority_side', await net.submit(2, await fx.revokeEntry(5)));
     const isolatedSubmit = net.submit(0, bs[3], 120000); await sleep(8000);
     const hs = [await net.height(0), await net.height(1)]; ev('during_partition', { heightIsolated: hs[0], heightMajority: hs[1] });
     const tH = Date.now(); net.healAll(); ev('heal', {});
@@ -156,7 +156,7 @@ const scenarios = {
     const net = new Net({ dir: '/tmp/mvrf-S7', n: 4, basePort: 36000 }).init(fx.electionFile); await net.startAll(); ev('ready', { ms: await net.waitReady() });
     ev('checkpoint', await net.submit(0, fx.ckptEntry)); R.races = []; let counted = 0;
     for (let i = 0; i < K; i++) {
-      const rv = fx.revokeEntry(i); const [a, b] = await Promise.all([net.submit(i % 4, rv), net.submit((i + 2) % 4, bs[i])]);
+      const rv = await fx.revokeEntry(i); const [a, b] = await Promise.all([net.submit(i % 4, rv), net.submit((i + 2) % 4, bs[i])]);
       const race = { voter: i, revoke: { ok: a.ok, height: a.height, log: a.log || a.checkLog || a.error }, ballot: { ok: b.ok, height: b.height, log: b.log || b.checkLog || b.error } };
       if (b.ok) counted++; R.races.push(race); ev('race', race);
     }
@@ -168,7 +168,7 @@ const scenarios = {
   async S8() {
     const fx = await build({ voters: 6, dir: OUT + '/fx-S8' }); const bs = []; for (let i = 0; i < 6; i++) bs.push(await fx.ballot(i, 0));
     const net = new Net({ dir: '/tmp/mvrf-S8', n: 4, basePort: 37000 }).init(fx.electionFile); await net.startAll({ byzantine: { 3: 'accept-all' } }); ev('ready', { ms: await net.waitReady() });
-    ev('checkpoint', await net.submit(0, fx.ckptEntry)); ev('revoke', await net.submit(0, fx.revokeEntry(0)));
+    ev('checkpoint', await net.submit(0, fx.ckptEntry)); ev('revoke', await net.submit(0, await fx.revokeEntry(0)));
     ev('revoked_ballot_via_faulty_node3', await net.submit(3, bs[0], 30000));
     for (const i of [1, 2, 3]) ev('honest_ballot', await net.submit(i % 3, bs[i]));
     await sleep(3000); const st3 = await net.status(3); const cmtLog = fs.readFileSync('/tmp/mvrf-S8/cmt3.log', 'utf8');
@@ -211,7 +211,7 @@ const scenarios = {
     const via = (i, mut) => async (m, p) => { const r = await net.call(i, m, p, 10000); const x = r.result || null; return mut ? mut(m, p, x) : x; };
     const b64 = (e) => Buffer.from(JSON.stringify(e)).toString('base64');
     const timed = async (f) => { const t0 = Date.now(); const r = await f(); return { ...r, verifyMs: Date.now() - t0 }; };
-    ev('checkpoint', await net.submit(0, fx.ckptEntry)); ev('revoke', await net.submit(0, fx.revokeEntry(0)));
+    ev('checkpoint', await net.submit(0, fx.ckptEntry)); ev('revoke', await net.submit(0, await fx.revokeEntry(0)));
     const sub = await net.submit(3, bs[0], 30000); ev('revoked_ballot_via_faulty_node3', sub);           // node 3 claims ok
     const hon = []; for (const i of [1, 2, 3]) { const r = await net.submit(i % 3, bs[i]); hon.push({ i, r }); ev('honest_ballot', r); }
     await sleep(2000); await net.waitHeight(0, Math.max(sub.height || 1, ...hon.map((x) => x.r.height || 1)) + 2, 30000);

@@ -51,9 +51,10 @@ class Election {
   }
   // Revocation: POL signs, RA appends to the CRL and posts decryption shares, the board orders the revoke entry.
   // `opts` lets tests model faulty authorities (members) or a board that never receives the entry (submit: false).
-  revoke(regNo, reason = 'unspecified', opts = {}) {
+  async revoke(regNo, reason = 'unspecified', opts = {}) {
     if (this.cfg.mode !== 'escrow') { this.registry.revoke(regNo); return { ok: true, deferred: 'next epoch' }; }
     const tg = this.registry.revocationTarget(regNo);
+    const chk = await this.ra.checkTarget(this.cfg, tg); if (!chk.ok) return { ok: false, reason: 'ra_refused_' + chk.reason };
     const req = { serial: this.ra.crl.length + 1, index: tg.index, reasonDigest: g.sha256Hex(String(reason)) };
     req.sig = g.bytesToHex(ed25519.sign(new TextEncoder().encode(SM.reqMessage(this.cfg.electionId, req)), g.hexToBytes(this.polKey)));
     this.ra.append(req, this.cfg.polPub);

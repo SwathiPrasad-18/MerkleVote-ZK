@@ -63,7 +63,7 @@ class Registry {
     const index = this.regNos.get(regNo); const logIndex = this.logIndexOf.get(index); const cp = this.latest();
     if (logIndex === undefined || !cp || logIndex >= cp.logSize) throw new Error('credential not yet activated in a checkpoint');
     const esc = this.escrows.get(index);
-    return { index, c: this.leaves[index].toString(), U: esc.U, ct: esc.ct, pd: esc.pd, logIndex, logSize: cp.logSize, inclusion: this.inclusion(logIndex, cp.logSize) };
+    return { index, c: this.leaves[index].toString(), U: esc.U, ct: esc.ct, pd: esc.pd, proof: this.regProofs.get(index), checkpoint: cp, logIndex, logSize: cp.logSize, inclusion: this.inclusion(logIndex, cp.logSize) };
   }
   inclusion(logIndex, size) { const lh = this.regLog.slice(0, size).map((x) => LOG.leafH(Buffer.from(x))); return LOG.inclusion(lh, logIndex).map((h) => Buffer.from(h).toString('hex')); }
   latest() { return this.checkpoints[this.checkpoints.length - 1] || null; }

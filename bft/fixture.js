@@ -16,7 +16,7 @@ async function build({ voters, candidates = ['A', 'B', 'C'], dir }) {
   fs.mkdirSync(dir, { recursive: true }); const electionFile = path.join(dir, 'public-election.json');
   fs.writeFileSync(electionFile, JSON.stringify({ config: e.cfg, vk: e.vk }));
   return { e, vs, ckptEntry, electionFile, ballot: async (i, c) => SM.ballotEntry(await vs[i].vote(c)),
-    revokeEntry: (i, reason = 'test') => e.revoke('R' + i, reason, { submit: false }).entry,
+    revokeEntry: async (i, reason = 'test') => (await e.revoke('R' + i, reason, { submit: false })).entry,
     closeEntry: () => SM.closeEntry(e.cfg.electionId, e.ra.head()) };
 }
 module.exports = { build };
