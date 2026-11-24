@@ -4,7 +4,7 @@
 const { now, env, write } = require('./common');
 const { Election } = require('../../src/election'); const { RFVoter } = require('../../src/rf/voter'); const { Voter } = require('../../src/client');
 const SM = require('../../src/statemachine'); const ZK = require('../../src/zk'); const M = require('../../src/merkle');
-const { Registry, newCommittee } = require('../../src/registry');
+const { Registry, newCommittee } = require('../../src/registry'); const { auditIssuance } = require('../../src/rf/issuance_audit');
 const N = Number(process.env.N || 30);
 const t = async (fn) => { const a = now(); const r = await fn(); return [+(now() - a).toFixed(3), r]; };
 (async () => {
@@ -22,8 +22,10 @@ const t = async (fn) => { const a = now(); const r = await fn(); return [+(now()
     for (let i = 0; i < N; i++) { const a = now(); const entry = (await e.revoke('R' + i, 'bench', { submit: false })).entry; raShares.push(+(now() - a).toFixed(3)); await push(entry, 'revoke'); }
     await push(SM.closeEntry(e.cfg.electionId, e.ra.head()), 'close');
     const [auditMs] = await t(async () => { const s2 = SM.initState(); for (const x of log) { const v = await SM.validate(e.cfg, e.vk, s2, x); if (!v.ok) throw new Error('audit'); SM.apply(s2, x); } });
+    const [issuanceAuditMs, ia] = await t(() => auditIssuance({ cfg: e.cfg, issuance: e.registry.publicIssuance(), checkpoints: log.filter((x) => x.type === 'checkpoint').map((x) => x.ckpt) }));
+    if (!ia.ok) throw new Error('issuance audit ' + ia.reason);
     const sz = (k) => JSON.stringify(log.find((x) => x.type === k)).length;
-    R.ESC = { depth: 10, validateMs: val, registrationVerifyMs: regVerify, revokePreparationMs: raShares, raNote: 'revocation preparation = POL signature + CRL append + 5 RA DLEQ shares + recovery (in-process)', audit: { entries: log.length, totalMs: auditMs }, entryBytes: { checkpoint: sz('checkpoint'), ballot: sz('ballot'), revoke: sz('revoke'), close: sz('close') } };
+    R.ESC = { depth: 10, validateMs: val, registrationVerifyMs: regVerify, revokePreparationMs: raShares, raNote: 'revocation preparation = RA target check (certified record inclusion + REG proof verification, G3 fix) + POL signature + CRL append + 5 RA DLEQ shares + recovery (in-process)', audit: { entries: log.length, totalMs: auditMs }, issuanceAudit: { records: N, totalMs: issuanceAuditMs, perRecordMs: +(issuanceAuditMs / N).toFixed(3), note: 'G1/G2 fix: tree-root recomputation per checkpoint + one REG proof verification per record' }, entryBytes: { checkpoint: sz('checkpoint'), ballot: sz('ballot'), revoke: sz('revoke'), close: sz('close') } };
     console.log('ESC done'); }
   // ---------- B0 (MerkleVote-ZK), depth 10: ballot validation on the same state machine
   { const e = await Election.create({ candidates: ['A', 'B', 'C'], depth: 10 }); const vs = [];

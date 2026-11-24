@@ -86,16 +86,17 @@ Mean over seeds [95% bootstrap CI of the mean]. ESC = 0 B in every configuration
 
 | Design | Entry | Validate ms, median [95% CI] | p90 | Entry bytes |
 |---|---|---|---|---|
-| ESC | checkpoint | 3.96 [3.89, 4.01] | 4.64 | 1114 |
-| ESC | ballot | 55.74 [51.81, 57.58] | 72.97 | 2576 |
-| ESC | revoke | 339.02 [324.20, 359.35] | 391.63 | 2846 |
-| ESC | close | 6.35 [6.35, 6.35] | 6.35 | 953 |
-| B0 | checkpoint | 3.94 [3.94, 3.94] | 3.94 | – |
-| B0 | ballot | 59.23 [54.98, 62.99] | 74.89 | – |
+| ESC | checkpoint | 4.27 [4.15, 4.48] | 5.24 | 1111 |
+| ESC | ballot | 52.97 [51.96, 55.17] | 63.36 | 2580 |
+| ESC | revoke | 328.25 [312.23, 337.39] | 354.46 | 2919 |
+| ESC | close | 9.06 [9.06, 9.06] | 9.06 | 953 |
+| B0 | checkpoint | 4.68 [4.68, 4.68] | 4.68 | – |
+| B0 | ballot | 55.59 [53.82, 59.06] | 64.98 | – |
 
-ESC registration check by the registrar (escrow checks + REG proof verification): 39.9 [36.5, 43.7] ms. Revocation preparation (POL signature, CRL append, 5 RA shares with DLEQ, recovery): 543.4 [517.3, 561.1] ms.
-Full audit replay of an ESC log with 91 entries: 13774 ms (151.4 ms/entry).
-B0 epoch publication with 164 revocations (1%) at depth 14 (16,384 credentials, real Poseidon hashing): 246 [219, 268] ms per epoch (n = 10), delta 337 nodes. ESC revocation needs no tree update.
+ESC registration check by the registrar (escrow checks + REG proof verification): 41.4 [38.2, 45.1] ms. Revocation preparation (RA target check incl. REG proof verification, POL signature, CRL append, 5 RA shares with DLEQ, recovery): 574.9 [547.9, 607.3] ms.
+Full audit replay of an ESC log with 91 entries: 12054 ms (132.5 ms/entry).
+Public issuance audit (G1/G2 fix; 30 records, one REG proof each, tree recomputed for every checkpoint): 1519 ms (50.6 ms/record).
+B0 epoch publication with 164 revocations (1%) at depth 14 (16,384 credentials, real Poseidon hashing): 250 [233, 301] ms per epoch (n = 10), delta 337 nodes. ESC revocation needs no tree update.
 
 ## E4 — commit latency on a real 4-validator CometBFT network (5 independent networks, pooled; single host, 2 vCPU)
 

@@ -56,8 +56,9 @@ if (e3) {
   for (const k of ['checkpoint', 'ballot', 'revoke', 'close']) if (e3.ESC.validateMs[k].length) { const s = summ(e3.ESC.validateMs[k]); out.E3.ESC[k] = s; md.push(`| ESC | ${k} | ${ci(s, 2)} | ${f(s.p90, 2)} | ${e3.ESC.entryBytes[k]} |`); }
   for (const k of ['checkpoint', 'ballot']) { const s = summ(e3.B0.validateMs[k]); out.E3.B0[k] = s; md.push(`| B0 | ${k} | ${ci(s, 2)} | ${f(s.p90, 2)} | – |`); }
   const rv = summ(e3.ESC.registrationVerifyMs), rp = summ(e3.ESC.revokePreparationMs); out.E3.registrationVerify = rv; out.E3.revokePreparation = rp;
-  md.push(`\nESC registration check by the registrar (escrow checks + REG proof verification): ${ci(rv, 1)} ms. Revocation preparation (POL signature, CRL append, 5 RA shares with DLEQ, recovery): ${ci(rp, 1)} ms.`);
+  md.push(`\nESC registration check by the registrar (escrow checks + REG proof verification): ${ci(rv, 1)} ms. Revocation preparation (RA target check incl. REG proof verification, POL signature, CRL append, 5 RA shares with DLEQ, recovery): ${ci(rp, 1)} ms.`);
   md.push(`Full audit replay of an ESC log with ${e3.ESC.audit.entries} entries: ${f(e3.ESC.audit.totalMs, 0)} ms (${f(e3.ESC.audit.totalMs / e3.ESC.audit.entries, 1)} ms/entry).`);
+  if (e3.ESC.issuanceAudit) { out.E3.issuanceAudit = e3.ESC.issuanceAudit; md.push(`Public issuance audit (G1/G2 fix; ${e3.ESC.issuanceAudit.records} records, one REG proof each, tree recomputed for every checkpoint): ${f(e3.ESC.issuanceAudit.totalMs, 0)} ms (${f(e3.ESC.issuanceAudit.perRecordMs, 1)} ms/record).`); }
   const ep = e3.B0_epochPublication; const em = ep.epochs.map((x) => x.ms); out.E3.B0epoch = { ...ep, ms: summ(em) };
   md.push(`B0 epoch publication with ${ep.revokedPerEpoch} revocations (1%) at depth ${ep.depth} (${ep.enrolled.toLocaleString('en')} credentials, real Poseidon hashing): ${ci(out.E3.B0epoch.ms, 0)} ms per epoch (n = ${em.length}), delta ${ep.epochs[0].deltaNodes} nodes. ESC revocation needs no tree update.\n`);
 }
