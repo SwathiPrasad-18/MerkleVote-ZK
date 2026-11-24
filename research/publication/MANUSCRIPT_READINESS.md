@@ -17,3 +17,9 @@ Verdict: **NOT READY FOR SUBMISSION.** The draft is complete in structure and ev
 - A private/delegated witness-update baseline for E2.
 - A multi-host run (≥ 2 machines) of S1/L.
 - Escrow-mode browser client.
+
+## Session 9 (2026-11-24) status changes
+- Prior-art searches: DONE. Novelty narrowed: general witness-free AC revocation exists (UPPR 2025; Edalatnejad et al., USENIX Sec 2026). The claim is now voting-specific. Still TODO: read the Edalatnejad et al. full text; get exact references for UQ-Vote, D-NTAT and BAAR from the author.
+- Circuit analysis: PARTIAL. Linters (circomspect, circom --inspect) plus binding tests CS-01..03 are done. Formal under-constraint verification (Picus) is NOT done.
+- Light-client receipts: DONE (bft/lightclient.js, S10). The S8 false-acceptance gap is closed.
+- Game-based proofs: IN PROGRESS.
