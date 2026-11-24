@@ -25,13 +25,13 @@ class Election {
   // Registry -> board: publish a certified checkpoint (freeze policy). Returns the delta voters need.
   openOrAdvance() {
     const prev = this.registry.latest(); const { checkpoint, delta } = this.registry.advanceEpoch();
-    const r = this.cluster.acceptCheckpoint(checkpoint, prev ? this.registry.consistency(prev.logSize) : []);
+    const r = this.cluster.submitCheckpoint(checkpoint, prev ? this.registry.consistency(prev.logSize) : []);
     if (!r.ok) throw new Error('board rejected checkpoint: ' + r.reason);
     this.phase = 'voting'; return { checkpoint, delta };
   }
   publicView() { return { config: this.cfg, checkpoint: this.registry.latest(), checkpoints: this.registry.checkpoints, leaves: this.registry.publicLeaves(), deltas: this.registry.deltas, phase: this.phase, replicaPubs: this.cluster.replicaPubs(), boardQuorum: this.cluster.q }; }
   async close() {
-    this.cluster.close(); const fin = this.cluster.finalize(); if (!fin.ok) throw new Error('no certificate: ' + fin.reason); this.phase = 'closed'; return fin.cert;
+    const c = this.cluster.close(); if (!c.ok) throw new Error('close rejected: ' + c.reason); const fin = this.cluster.finalize(); if (!fin.ok) throw new Error('no certificate: ' + fin.reason); this.phase = 'closed'; return fin.cert;
   }
   async finalize({ offline = [], badTrustees = [] } = {}) {
     const cert = this.cluster.certs[this.cluster.certs.length - 1]; if (!cert || !cert.closed) throw new Error('close the election first');

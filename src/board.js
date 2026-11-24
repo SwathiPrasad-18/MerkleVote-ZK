@@ -1,52 +1,33 @@
 'use strict';
-// Replicated bulletin board: deterministic ballot validation, RFC 6962 ballot log, quorum-certified checkpoints.
+// Replicated bulletin board (single-process model of n = 3f+1 replicas). Every replica runs the shared state
+// machine in src/statemachine.js; checkpoint activations, ballots and the close marker are ordered log entries.
+// NOTE: ordering here is a direct loop over in-process replicas, not a BFT protocol. Step 7 replaces it.
 const { ed25519 } = require('@noble/curves/ed25519');
-const g = require('./crypto/group'); const el = require('./crypto/elgamal'); const M = require('./merkle');
-const LOG = require('./log'); const ZK = require('./zk'); const { verifyCheckpoint, logRootFr } = require('./registry');
+const g = require('./crypto/group'); const LOG = require('./log'); const SM = require('./statemachine');
 const te = (s) => new TextEncoder().encode(s);
 const hx = (b) => Buffer.from(b).toString('hex');
 const entryLeaf = (entry) => LOG.leafH(Buffer.from(g.canon(entry)));
 const logMessage = (E, c) => `MVZK-LOG|${E}|${c.size}|${c.rootHex}|${c.closed ? 1 : 0}|${c.prevSize}|${c.prevRootHex}`;
-const ballotCtx = (E, N) => `${E}|${N}`;
+const ballotCtx = SM.ballotCtx;
 
-// One replica's state machine. All honest replicas run identical code on identical input => identical output.
 class Board {
   constructor({ config, vk, verifyEligibility = true }) {
-    this.cfg = config; this.vk = vk; this.verifyElig = verifyEligibility; this.Y = g.dec(config.Y);
-    this.E = BigInt(config.electionId); this.P = BigInt(config.P);
-    this.ckpt = null; this.nullifiers = new Set(); this.entries = []; this.leafHashes = []; this.closed = false;
+    this.cfg = config; this.vk = vk; this.verifyElig = verifyEligibility; this.E = BigInt(config.electionId);
+    this.state = SM.initState(); this.entries = []; this.leafHashes = [];
   }
-  // Switch to a new committee-certified registry checkpoint (freeze policy: only the newest K is accepted).
-  acceptCheckpoint(c, regConsistencyProof) {
-    if (!verifyCheckpoint(c, this.cfg.committeePubs, this.cfg.committeeQuorum, this.cfg.electionId, this.cfg.P)) return { ok: false, reason: 'bad_checkpoint' };
-    if (this.ckpt) {
-      if (c.epoch <= this.ckpt.epoch) return { ok: false, reason: 'stale_epoch' };
-      const proof = (regConsistencyProof || []).map((h) => Buffer.from(h, 'hex'));
-      if (!LOG.verifyConsistency(this.ckpt.logSize, c.logSize, Buffer.from(this.ckpt.Lhex, 'hex'), Buffer.from(c.Lhex, 'hex'), proof)) return { ok: false, reason: 'registry_log_not_append_only' };
-    }
-    this.ckpt = c; return { ok: true };
-  }
-  // msg: { K, E, N, B, proof, ballot }
-  async submit(msg) {
-    if (this.closed) return { ok: false, reason: 'election_closed' };
-    if (!this.ckpt) return { ok: false, reason: 'no_checkpoint' };
-    if (String(msg.E) !== String(this.E)) return { ok: false, reason: 'wrong_election' };
-    if (String(msg.K) !== this.ckpt.K) return { ok: false, reason: 'stale_or_unknown_checkpoint' };
-    if (this.nullifiers.has(String(msg.N))) return { ok: false, reason: 'duplicate_nullifier' };
-    const ctx = ballotCtx(msg.E, msg.N);
-    if (String(msg.B) !== el.ballotDigestFr(msg.ballot, ctx).toString()) return { ok: false, reason: 'ballot_digest_mismatch' };
-    if (!el.verifyBallot(this.Y, this.cfg.candidates.length, msg.ballot, ctx)) return { ok: false, reason: 'invalid_ballot_proof' };
-    if (this.verifyElig && !(await ZK.verifyEligibility(this.vk, { K: msg.K, E: msg.E, N: msg.N, B: msg.B }, msg.proof))) return { ok: false, reason: 'invalid_eligibility_proof' };
-    const entry = { type: 'ballot', K: String(msg.K), E: String(msg.E), N: String(msg.N), B: String(msg.B), proof: msg.proof, ballot: msg.ballot };
-    return this._append(entry);
-  }
+  get ckpt() { return this.state.ckpt; }
+  get closed() { return !this.state.open; }
+  get nullifiers() { return this.state.used; }
+  validate(entry) { return SM.validate(this.cfg, this.vk, this.state, entry, { verifyElig: this.verifyElig }); }
+  validateSync(entry) { return SM.validateSync(this.cfg, this.state, entry); }
+  // Append WITHOUT validation. Honest code calls this only after validate(); tests use it to model corrupt replicas.
   _append(entry) {
-    if (entry.type === 'ballot') this.nullifiers.add(entry.N);
-    this.entries.push(entry); this.leafHashes.push(entryLeaf(entry));
+    SM.apply(this.state, entry); this.entries.push(entry); this.leafHashes.push(entryLeaf(entry));
     return { ok: true, index: this.entries.length - 1, leafHash: hx(this.leafHashes[this.leafHashes.length - 1]) };
   }
-  close() { if (this.closed) return { ok: false, reason: 'already_closed' }; const r = this._append({ type: 'close', E: String(this.E) }); this.closed = true; return r; }
+  async submit(msg) { const e = SM.ballotEntry(msg); const v = await this.validate(e); return v.ok ? this._append(e) : v; }
   root() { return this.leafHashes.length ? hx(LOG.MTH(this.leafHashes, 0, this.leafHashes.length)) : hx(LOG.sha(Buffer.alloc(0))); }
+  rootAt(n) { return n ? hx(LOG.MTH(this.leafHashes, 0, n)) : hx(LOG.sha(Buffer.alloc(0))); }
   inclusion(i) { return LOG.inclusion(this.leafHashes, i).map(hx); }
   consistency(m) { return m === 0 ? [] : LOG.consistency(this.leafHashes, m).map(hx); }
 }
@@ -73,19 +54,27 @@ class BoardCluster {
   }
   replicaKeys() { return this.replicas.map((r) => r.sk); }
   replicaPubs() { return Object.fromEntries(this.replicas.map((r) => [r.id, r.pk])); }
-  get leader() { return this.replicas.find((r) => r.mode !== 'down'); }
-  _live() { return this.replicas.filter((r) => r.mode !== 'down'); }
-  acceptCheckpoint(c, proof) { const res = this._live().map((r) => r.board.acceptCheckpoint(c, proof)); return res.every((x) => x.ok) ? { ok: true } : res.find((x) => !x.ok); }
-  // Every live replica validates independently; the result is accepted if >= f+1 agree (honest majority of the quorum).
-  async submit(msg) {
-    const live = this._live(); if (live.length < this.q) return { ok: false, reason: 'no_quorum' };
-    const res = await Promise.all(live.map((r) => r.board.submit(msg)));
-    const key = (x) => (x.ok ? 'ok' : x.reason); const tally = {}; res.forEach((x) => { tally[key(x)] = (tally[key(x)] || 0) + 1; });
-    const [top, n] = Object.entries(tally).sort((a, b) => b[1] - a[1])[0];
-    if (n < this.f + 1) return { ok: false, reason: 'replicas_disagree' };
-    return res.find((x) => key(x) === top);
+  _live() { return this.replicas.filter((r) => r.mode !== 'down' && r.mode !== 'diverged'); }
+  get leader() { return this._live()[0] || this.replicas[0]; }
+  // An entry is committed only if at least q = 2f+1 live replicas validate it; then exactly those replicas append it.
+  // Live replicas that disagreed are marked 'diverged' and must recover by validated replay.
+  _commit(entry, live, res) {
+    const okIdx = res.map((x, i) => (x.ok ? i : -1)).filter((i) => i >= 0);
+    if (okIdx.length >= this.q) {
+      let out; for (const i of okIdx) out = live[i].board._append(entry);
+      res.forEach((x, i) => { if (!x.ok) live[i].mode = 'diverged'; });
+      return out;
+    }
+    const tally = {}; res.forEach((x) => { if (!x.ok) tally[x.reason] = (tally[x.reason] || 0) + 1; });
+    const top = Object.entries(tally).sort((a, b) => b[1] - a[1])[0];
+    if (okIdx.length === 0 && top) return { ok: false, reason: top[0] };
+    return { ok: false, reason: 'replicas_disagree', accepted: okIdx.length, needed: this.q };
   }
-  close() { const live = this._live(); const res = live.map((r) => r.board.close()); return res[0]; }
+  async _order(entry) { const live = this._live(); if (live.length < this.q) return { ok: false, reason: 'no_quorum' }; return this._commit(entry, live, await Promise.all(live.map((r) => r.board.validate(entry)))); }
+  _orderSync(entry) { const live = this._live(); if (live.length < this.q) return { ok: false, reason: 'no_quorum' }; return this._commit(entry, live, live.map((r) => r.board.validateSync(entry))); }
+  submit(msg) { return this._order(SM.ballotEntry(msg)); }
+  submitCheckpoint(ckpt, consistency) { return this._orderSync(SM.checkpointEntry(this.cfg.electionId, ckpt, consistency)); }
+  close() { return this._orderSync(SM.closeEntry(this.cfg.electionId)); }
   // Collect signatures; a certificate needs q signatures over the same (size, root, closed).
   finalize() {
     const sigs = this._live().map((r) => r.signCheckpoint()).filter(Boolean);
@@ -96,15 +85,19 @@ class BoardCluster {
     const cert = { E: String(this.cfg.electionId), size, rootHex, closed, prevSize, prevRootHex, sigs: best.map((s) => ({ id: s.id, sig: s.sig })) };
     this.certs.push(cert); return { ok: true, cert };
   }
-  // Crash recovery: a replica that missed entries replays them from a peer through FULL validation (no trust in the peer).
+  // Recovery: the replica's log must be a prefix of the peer's; missing entries are replayed through FULL validation.
+  // No peer state (checkpoint, nullifiers) is copied (fixes audit finding F-04).
   async recover(id) {
-    const r = this.replicas.find((x) => x.id === id); const peer = this.replicas.filter((x) => x !== r && x.mode !== 'down').sort((a, b) => b.board.entries.length - a.board.entries.length)[0];
+    const r = this.replicas.find((x) => x.id === id);
+    const peer = this.replicas.filter((x) => x !== r && x.mode !== 'down' && x.mode !== 'diverged').sort((a, b) => b.board.entries.length - a.board.entries.length)[0];
     if (!peer) return { ok: false, reason: 'no_peer' };
-    if (peer.board.ckpt && (!r.board.ckpt || r.board.ckpt.epoch < peer.board.ckpt.epoch)) r.board.ckpt = peer.board.ckpt;
+    const n0 = r.board.entries.length;
+    if (n0 > peer.board.entries.length || r.board.root() !== peer.board.rootAt(n0)) return { ok: false, reason: 'not_a_prefix' };
     let replayed = 0;
-    for (let i = r.board.entries.length; i < peer.board.entries.length; i++) {
-      const e = peer.board.entries[i]; const res = e.type === 'close' ? r.board.close() : await r.board.submit(e);
-      if (!res.ok) return { ok: false, reason: 'replay_rejected:' + res.reason, at: i }; replayed++;
+    for (let i = n0; i < peer.board.entries.length; i++) {
+      const e = peer.board.entries[i]; const v = await r.board.validate(e);
+      if (!v.ok) return { ok: false, reason: 'replay_rejected:' + v.reason, at: i };
+      r.board._append(e); replayed++;
     }
     if (r.board.root() !== peer.board.root()) return { ok: false, reason: 'root_diverged' };
     r.mode = 'honest'; return { ok: true, replayed };

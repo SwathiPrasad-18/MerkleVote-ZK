@@ -69,6 +69,7 @@ function verifyBallot(Y, numCandidates, ballot, ctxBase) {
   try {
     if (!ballot || ballot.cts.length !== numCandidates || ballot.bitProofs.length !== numCandidates) return false;
     const cts = ballot.cts.map(ctFromHex);
+    if (cts.some((c) => c.c1.equals(O))) return false; // randomness 0 publishes the plaintext (audit F-09)
     for (let i = 0; i < numCandidates; i++) if (!verifyBit(Y, cts[i], ballot.bitProofs[i], ctxBase + '|bit|' + i)) return false;
     const S = sumCt(cts);
     return verifyDleq('sum', G, Y, S.c1, sub(S.c2, G), ballot.sumProof, ctxBase + '|sum');

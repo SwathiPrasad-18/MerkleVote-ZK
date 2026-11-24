@@ -1,0 +1,129 @@
+
+> merklevote-zk@1.0.0 test
+> node --test --test-concurrency=1 tests/*.test.js
+
+TAP version 13
+# Subtest: ballot proofs accept valid ballots and reject malformed ones
+ok 1 - ballot proofs accept valid ballots and reject malformed ones
+  ---
+  duration_ms: 248.562212
+  type: 'test'
+  ...
+# Subtest: dealer-free DKG + threshold decryption recovers the tally
+ok 2 - dealer-free DKG + threshold decryption recovers the tally
+  ---
+  duration_ms: 824.879962
+  type: 'test'
+  ...
+# Subtest: DKG disqualifies dealers with bad shares or bad proofs of knowledge
+ok 3 - DKG disqualifies dealers with bad shares or bad proofs of knowledge
+  ---
+  duration_ms: 98.428825
+  type: 'test'
+  ...
+# Subtest: RF-01 (was P1): revoked ballot under the retired checkpoint, inserted by a corrupt quorum, fails audit and trustees refuse
+ok 4 - RF-01 (was P1): revoked ballot under the retired checkpoint, inserted by a corrupt quorum, fails audit and trustees refuse
+  ---
+  duration_ms: 2866.854955
+  type: 'test'
+  ...
+# Subtest: RF-02 (control, was P2): reattaching an eligibility proof to a fresh valid ballot is rejected
+ok 5 - RF-02 (control, was P2): reattaching an eligibility proof to a fresh valid ballot is rejected
+  ---
+  duration_ms: 1313.92576
+  type: 'test'
+  ...
+# Subtest: RF-03 (was P3): recovery replays the log and copies no peer state; a corrupted peer log is refused
+ok 6 - RF-03 (was P3): recovery replays the log and copies no peer state; a corrupted peer log is refused
+  ---
+  duration_ms: 1243.036909
+  type: 'test'
+  ...
+# Subtest: RF-04 (was P4): a forked checkpoint for an already-active epoch is rejected by replicas and by the auditor
+ok 7 - RF-04 (was P4): a forked checkpoint for an already-active epoch is rejected by replicas and by the auditor
+  ---
+  duration_ms: 318.018135
+  type: 'test'
+  ...
+# Subtest: RF-05 (was P5): an entry accepted by only 2 of 4 replicas is NOT committed and no replica diverges
+ok 8 - RF-05 (was P5): an entry accepted by only 2 of 4 replicas is NOT committed and no replica diverges
+  ---
+  duration_ms: 1050.476507
+  type: 'test'
+  ...
+# Subtest: RF-06 (was P6): a ballot with randomness 0 is rejected
+ok 9 - RF-06 (was P6): a ballot with randomness 0 is rejected
+  ---
+  duration_ms: 18.28783
+  type: 'test'
+  ...
+# Subtest: RF-07: entries after the close marker are rejected by replicas and fail audit
+ok 10 - RF-07: entries after the close marker are rejected by replicas and fail audit
+  ---
+  duration_ms: 1924.885946
+  type: 'test'
+  ...
+# Subtest: RF-08: historical semantics — a ballot ordered BEFORE the revoking checkpoint stays counted
+ok 11 - RF-08: historical semantics — a ballot ordered BEFORE the revoking checkpoint stays counted
+  ---
+  duration_ms: 3080.917089
+  type: 'test'
+  ...
+# Subtest: server: full election through the API survives a restart
+ok 12 - server: full election through the API survives a restart
+  ---
+  duration_ms: 3726.368803
+  type: 'test'
+  ...
+# Subtest: end-to-end: correct tally, public verification, no plaintext on board
+ok 13 - end-to-end: correct tally, public verification, no plaintext on board
+  ---
+  duration_ms: 7554.74167
+  type: 'test'
+  ...
+# ERROR:  4 Error in template MVZK_214 line: 56
+# Subtest: attacks: double vote, forged ballot swap, wrong election, malformed ballot, unregistered voter
+ok 14 - attacks: double vote, forged ballot swap, wrong election, malformed ballot, unregistered voter
+  ---
+  duration_ms: 3593.833003
+  type: 'test'
+  ...
+# Subtest: revocation: revoked voter cannot vote, stale-checkpoint proofs rejected, honest voters refresh via delta
+ok 15 - revocation: revoked voter cannot vote, stale-checkpoint proofs rejected, honest voters refresh via delta
+  ---
+  duration_ms: 1964.008247
+  type: 'test'
+  ...
+# Subtest: registry: duplicate person / registration number rejected
+ok 16 - registry: duplicate person / registration number rejected
+  ---
+  duration_ms: 271.363428
+  type: 'test'
+  ...
+# Subtest: board replicas: tolerate f faults; equivocating replica cannot block or forge; no quorum with f+1 down
+ok 17 - board replicas: tolerate f faults; equivocating replica cannot block or forge; no quorum with f+1 down
+  ---
+  duration_ms: 2085.714193
+  type: 'test'
+  ...
+# Subtest: board: no quorum when more than f replicas are down
+ok 18 - board: no quorum when more than f replicas are down
+  ---
+  duration_ms: 951.984805
+  type: 'test'
+  ...
+# Subtest: trustees: threshold liveness, bad partial detection, finalization binding
+ok 19 - trustees: threshold liveness, bad partial detection, finalization binding
+  ---
+  duration_ms: 6307.043478
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 51058.782978

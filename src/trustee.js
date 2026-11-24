@@ -3,10 +3,13 @@
 // independently re-verified ballot log, and at most once per election ("finalization-bound tally").
 const g = require('./crypto/group'); const el = require('./crypto/elgamal'); const dkg = require('./crypto/dkg');
 const M = require('./merkle'); const LOG = require('./log'); const ZK = require('./zk');
-const { verifyCheckpoint } = require('./registry'); const { verifyCert, entryLeaf, ballotCtx } = require('./board');
+const { verifyCert, entryLeaf } = require('./board'); const SM = require('./statemachine');
 
-// Pure audit routine shared by trustees and public auditors: returns {ok, reason, aggregate, accepted, rejected}.
-async function auditBallotLog({ cfg, vk, cert, entries, replicaPubs, quorum, checkpoints, verifyElig = true }) {
+// Pure audit routine shared by trustees and public auditors. It replays the certified log through the SAME state
+// machine the replicas run (src/statemachine.js) and FAILS CLOSED on the first entry that was not acceptable at its
+// position (e.g. a ballot under a checkpoint retired earlier in the log, a forked checkpoint, an entry after close).
+// `checkpoints` is accepted for API compatibility but ignored: the checkpoints that count are the ones ordered in the log.
+async function auditBallotLog({ cfg, vk, cert, entries, replicaPubs, quorum, verifyElig = true }) {
   if (!verifyCert(cert, replicaPubs, quorum)) return { ok: false, reason: 'bad_log_certificate' };
   if (!cert.closed) return { ok: false, reason: 'log_not_closed' };
   if (entries.length !== cert.size) return { ok: false, reason: 'size_mismatch' };
@@ -14,25 +17,18 @@ async function auditBallotLog({ cfg, vk, cert, entries, replicaPubs, quorum, che
   const root = Buffer.from(LOG.MTH(leaves, 0, leaves.length)).toString('hex');
   if (root !== cert.rootHex) return { ok: false, reason: 'root_mismatch' };
   const last = entries[entries.length - 1]; if (!last || last.type !== 'close') return { ok: false, reason: 'missing_close_marker' };
-  const allowedK = new Map();
-  for (const c of checkpoints) { if (!verifyCheckpoint(c, cfg.committeePubs, cfg.committeeQuorum, cfg.electionId, cfg.P)) return { ok: false, reason: 'bad_registry_checkpoint' }; allowedK.set(c.K, c); }
-  const Y = g.dec(cfg.Y), nC = cfg.candidates.length; const seen = new Set(); let agg = null; let accepted = 0; const rejected = [];
-  for (let i = 0; i < entries.length - 1; i++) {
-    const e = entries[i]; let why = null;
-    if (e.type !== 'ballot') why = 'unexpected_entry';
-    else if (e.E !== cfg.electionId) why = 'wrong_election';
-    else if (!allowedK.has(e.K)) why = 'unknown_checkpoint';
-    else if (seen.has(e.N)) why = 'duplicate_nullifier';
-    else if (e.B !== el.ballotDigestFr(e.ballot, ballotCtx(e.E, e.N)).toString()) why = 'digest_mismatch';
-    else if (!el.verifyBallot(Y, nC, e.ballot, ballotCtx(e.E, e.N))) why = 'bad_ballot_proof';
-    else if (verifyElig && !(await ZK.verifyEligibility(vk, { K: e.K, E: e.E, N: e.N, B: e.B }, e.proof))) why = 'bad_eligibility_proof';
-    if (why) { rejected.push({ index: i, reason: why }); continue; }
-    seen.add(e.N); accepted++;
-    const cts = e.ballot.cts.map(el.ctFromHex);
-    agg = agg ? agg.map((a, k) => ({ c1: g.add(a.c1, cts[k].c1), c2: g.add(a.c2, cts[k].c2) })) : cts;
+  const nC = cfg.candidates.length; const s = SM.initState(); let agg = null; let accepted = 0;
+  for (let i = 0; i < entries.length; i++) {
+    const e = entries[i]; const v = await SM.validate(cfg, vk, s, e, { verifyElig });
+    if (!v.ok) return { ok: false, reason: `invalid_entry_${i}_${v.reason}`, index: i };
+    SM.apply(s, e);
+    if (e.type === 'ballot') {
+      accepted++; const cts = e.ballot.cts.map(el.ctFromHex);
+      agg = agg ? agg.map((a, k) => ({ c1: g.add(a.c1, cts[k].c1), c2: g.add(a.c2, cts[k].c2) })) : cts;
+    }
   }
   if (!agg) agg = Array.from({ length: nC }, () => ({ c1: g.O, c2: g.O }));
-  return { ok: true, aggregate: agg.map(el.ctToHex), accepted, rejected };
+  return { ok: true, aggregate: agg.map(el.ctToHex), accepted, rejected: [], checkpointsActivated: s.ckpts.length };
 }
 
 class Trustee {
