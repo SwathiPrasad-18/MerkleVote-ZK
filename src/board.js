@@ -74,7 +74,8 @@ class BoardCluster {
   _orderSync(entry) { const live = this._live(); if (live.length < this.q) return { ok: false, reason: 'no_quorum' }; return this._commit(entry, live, live.map((r) => r.board.validateSync(entry))); }
   submit(msg) { return this._order(SM.ballotEntry(msg)); }
   submitCheckpoint(ckpt, consistency) { return this._orderSync(SM.checkpointEntry(this.cfg.electionId, ckpt, consistency)); }
-  close() { return this._orderSync(SM.closeEntry(this.cfg.electionId)); }
+  submitRevoke(entry) { return this._orderSync(entry); }
+  close(crl = null) { return this._orderSync(SM.closeEntry(this.cfg.electionId, crl)); }
   // Collect signatures; a certificate needs q signatures over the same (size, root, closed).
   finalize() {
     const sigs = this._live().map((r) => r.signCheckpoint()).filter(Boolean);

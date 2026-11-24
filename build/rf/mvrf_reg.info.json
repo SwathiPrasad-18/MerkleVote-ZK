@@ -1,0 +1,12 @@
+{
+ "circuit": "mvrf_reg",
+ "compiler": "circom2 npm package 0.2.23\ncircom compiler 2.2.3",
+ "constraints": 8395,
+ "privateInputs": 3,
+ "publicInputs": 7,
+ "wires": 8401,
+ "ptauPower": 15,
+ "setupMs": 12388,
+ "devKeysOnly": true,
+ "generated": "2026-11-24T10:59:16.763Z"
+}

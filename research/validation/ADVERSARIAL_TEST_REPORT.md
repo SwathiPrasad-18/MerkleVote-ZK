@@ -27,3 +27,18 @@ Probe P4 still "passes" after the change. It feeds a forked checkpoint to the au
 
 ## Not yet covered
 Real BFT ordering, network faults and equivocation evidence (step 7); escrow revocation (steps 3–5); malformed point encodings via the API; property-based and mutation tests.
+
+# Steps 3–5 — escrow mode (MerkleVote-RF H1)
+`npm test` now has 26 tests; all pass (cloud workspace and the user's VM). New file `tests/rf_escrow.test.js`:
+
+| ID | Property / attack | Result |
+|---|---|---|
+| ESC-01 | Revoked voter's ballot rejected from the exact `revoke` position (`revoked_nullifier`); honest voter votes with its epoch-1 witness after a new epoch (1 sync total); tally and audit correct | pass |
+| ESC-02 | Ballot ordered before the revoke entry stays counted (RETAIN policy) | pass |
+| ESC-03 | Corrupt quorum appends a revoked ballot after the revoke entry → audit fails closed, trustees refuse | pass |
+| ESC-04 | Forged revocations: framing another voter (`nullifier_mismatch`), 2 of 3 shares, corrupted DLEQ shares, bad POL signature, escrow not in the registration log, out-of-order serial, duplicate index; 3-of-5 with two RA members offline succeeds | pass |
+| ESC-05 | Censorship: request in the RA-signed CRL but never ordered → honest `close` refused (`crl_not_fully_activated`); a corrupt quorum's close fails audit | pass |
+| ESC-06 | Registration: escrow encrypting a different nullifier, identity U, proof reused for another commitment, tampered ct → rejected; escrows are randomised | pass |
+| ESC-07 | Offline voter: witness from epoch 1 accepted after 3 more epochs with new voters and 2 revocations | pass |
+
+Not covered yet: RA collusion (≥ t_R) is a stated trust assumption, not tested; blind issuance; the browser client for escrow mode; real BFT; property-based tests.

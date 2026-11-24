@@ -1,6 +1,10 @@
 # AGENT_STATE — MerkleVote-RF
 
-## Current phase (session 3, 2026-11-24)
+## Current phase (session 4, 2026-11-24)
+Steps 3-5 DONE: escrow mode (H1) implemented and tested — circuits mvrf_elig_10 (7,860 c) and mvrf_reg (8,395 c), src/rf/{escrow,ra,voter,zkrf}.js, revoke/close-with-CRL entries in src/statemachine.js, monotone registry, tests/rf_escrow.test.js. npm test 26/26. Keys built in the cloud workspace (device VM too slow); ptau files not kept on device (>25 MB transfer limit) — regenerate with scripts/setup_rf.js.
+Next: step 6 TLA+ model; step 7 CometBFT (user runs Docker on Windows); step 8 experiments (build elig depths 14/17/20); escrow-mode browser client; circomspect.
+
+## Previous phase (session 3)
 Implementation steps 1-2 DONE on branch `research/merkelevote-rf` in `D:\Merkle\MerkleVote-ZK-repo` (clone of github.com/SwathiPrasad-18/MerkleVote-ZK; GitHub holds only README.md, commits f640147, 0ffc779).
 - `6cd7aaa` baseline import (tag `baseline-local-2026-11-20`, local only)
 - `afd86d1` research documents

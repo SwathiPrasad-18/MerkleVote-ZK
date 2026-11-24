@@ -31,4 +31,10 @@ const paramDigest = (E, Pm) => H([E, Pm]);
 const checkpointDigest = (R, L, ep, E, Pm) => H([R, L, ep, paramDigest(E, Pm)]);
 // Apply a public epoch delta to a stored path (no hashing needed). delta: [{l,i,v}]
 function refreshPath(path, idx, delta) { const sib = path.sib.slice(); for (const x of delta) if (x.l < sib.length && x.i === ((idx >> x.l) ^ 1)) sib[x.l] = x.v; return { sib, bit: path.bit }; }
-module.exports = { ready, H, FIELD, SparseTree, pathRoot, commit, nullifier, paramDigest, checkpointDigest, refreshPath };
+// MerkleVote-RF (escrow mode) domain-separated variants; must match circuits/rf/*.circom
+const { DOM } = require('./rf/constants');
+const leafV2 = (s, r) => H([DOM.LEAF, s, r]);
+const nullifierV2 = (s, E) => H([DOM.NUL, s, E]);
+const checkpointDigestV2 = (R, L, h, E, Pm) => H([DOM.CKPT, R, L, h, H([DOM.PARAM, E, Pm])]);
+const digestFor = (mode) => (mode === 'escrow' ? checkpointDigestV2 : checkpointDigest);
+module.exports = { leafV2, nullifierV2, checkpointDigestV2, digestFor, ready, H, FIELD, SparseTree, pathRoot, commit, nullifier, paramDigest, checkpointDigest, refreshPath };
