@@ -1,0 +1,225 @@
+{
+ "scenario": "S5",
+ "started": "2026-11-24T13:20:09.385Z",
+ "env": {
+  "host": "vm",
+  "cpus": 2,
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "node": "v22.23.5",
+  "cometbft": "0.38.17",
+  "topology": "single host, 4 validator processes, loopback TCP via per-link proxies"
+ },
+ "events": [
+  {
+   "t": 1795526456916,
+   "name": "ready",
+   "ms": 9352
+  },
+  {
+   "t": 1795526457648,
+   "name": "checkpoint",
+   "ok": true,
+   "ms": 731,
+   "height": 2,
+   "checkCode": 0,
+   "checkLog": "",
+   "code": 0,
+   "log": "",
+   "node": 0
+  },
+  {
+   "t": 1795526469424,
+   "name": "delay",
+   "ms": 0,
+   "latency": {
+    "n": 6,
+    "min": 1159,
+    "p50": 1333,
+    "p90": 2398,
+    "p99": 2398,
+    "max": 2398,
+    "mean": 1461.8
+   }
+  },
+  {
+   "t": 1795526482488,
+   "name": "delay",
+   "ms": 100,
+   "latency": {
+    "n": 6,
+    "min": 1491,
+    "p50": 1662,
+    "p90": 2003,
+    "p99": 2003,
+    "max": 2003,
+    "mean": 1676.8
+   }
+  },
+  {
+   "t": 1795526512616,
+   "name": "delay",
+   "ms": 300,
+   "latency": {
+    "n": 6,
+    "min": 2565,
+    "p50": 4955,
+    "p90": 5211,
+    "p99": 5211,
+    "max": 5211,
+    "mean": 4521.3
+   }
+  },
+  {
+   "t": 1795526513860,
+   "name": "close",
+   "ok": true,
+   "ms": 1231,
+   "height": 32,
+   "checkCode": 0,
+   "checkLog": "",
+   "code": 0,
+   "log": "",
+   "node": 0
+  },
+  {
+   "t": 1795526516380,
+   "name": "agreement",
+   "nodes": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "heights": [
+    33,
+    33,
+    33,
+    33
+   ],
+   "sizes": [
+    20,
+    20,
+    20,
+    20
+   ],
+   "appHashes": [
+    "97445940e9c6d52ff7d2dfb032c80dd0cd93d91e856a0e34381dfd15b03b6e83",
+    "97445940e9c6d52ff7d2dfb032c80dd0cd93d91e856a0e34381dfd15b03b6e83",
+    "97445940e9c6d52ff7d2dfb032c80dd0cd93d91e856a0e34381dfd15b03b6e83",
+    "97445940e9c6d52ff7d2dfb032c80dd0cd93d91e856a0e34381dfd15b03b6e83"
+   ],
+   "agree": true
+  },
+  {
+   "t": 1795526517845,
+   "name": "final",
+   "agreement": true,
+   "chainLogEqualsAppLog": true,
+   "auditOk": true,
+   "auditReason": null,
+   "rootMatchesAppHash": true,
+   "entries": [
+    "checkpoint",
+    "ballot",
+    "ballot",
+    "ballot",
+    "ballot",
+    "ballot",
+    "ballot",
+    "ballot",
+    "ballot",
+    "ballot",
+    "ballot",
+    "ballot",
+    "ballot",
+    "ballot",
+    "ballot",
+    "ballot",
+    "ballot",
+    "ballot",
+    "ballot",
+    "close"
+   ],
+   "counts": [
+    18,
+    0,
+    0
+   ],
+   "expectedCounts": [
+    18,
+    0,
+    0
+   ]
+  }
+ ],
+ "delay": {
+  "0": {
+   "n": 6,
+   "min": 1159,
+   "p50": 1333,
+   "p90": 2398,
+   "p99": 2398,
+   "max": 2398,
+   "mean": 1461.8
+  },
+  "100": {
+   "n": 6,
+   "min": 1491,
+   "p50": 1662,
+   "p90": 2003,
+   "p99": 2003,
+   "max": 2003,
+   "mean": 1676.8
+  },
+  "300": {
+   "n": 6,
+   "min": 2565,
+   "p50": 4955,
+   "p90": 5211,
+   "p99": 5211,
+   "max": 5211,
+   "mean": 4521.3
+  }
+ },
+ "final": {
+  "agreement": true,
+  "chainLogEqualsAppLog": true,
+  "auditOk": true,
+  "auditReason": null,
+  "rootMatchesAppHash": true,
+  "entries": [
+   "checkpoint",
+   "ballot",
+   "ballot",
+   "ballot",
+   "ballot",
+   "ballot",
+   "ballot",
+   "ballot",
+   "ballot",
+   "ballot",
+   "ballot",
+   "ballot",
+   "ballot",
+   "ballot",
+   "ballot",
+   "ballot",
+   "ballot",
+   "ballot",
+   "ballot",
+   "close"
+  ],
+  "counts": [
+   18,
+   0,
+   0
+  ],
+  "expectedCounts": [
+   18,
+   0,
+   0
+  ]
+ },
+ "status": "completed",
+ "finished": "2026-11-24T13:21:57.846Z"
+}

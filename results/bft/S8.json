@@ -1,0 +1,202 @@
+{
+ "scenario": "S8",
+ "started": "2026-11-24T13:24:02.847Z",
+ "env": {
+  "host": "vm",
+  "cpus": 2,
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "node": "v22.23.5",
+  "cometbft": "0.38.17",
+  "topology": "single host, 4 validator processes, loopback TCP via per-link proxies"
+ },
+ "events": [
+  {
+   "t": 1795526666619,
+   "name": "ready",
+   "ms": 8760
+  },
+  {
+   "t": 1795526667876,
+   "name": "checkpoint",
+   "ok": true,
+   "ms": 1257,
+   "height": 2,
+   "checkCode": 0,
+   "checkLog": "",
+   "code": 0,
+   "log": "",
+   "node": 0
+  },
+  {
+   "t": 1795526671120,
+   "name": "revoke",
+   "ok": true,
+   "ms": 2668,
+   "height": 4,
+   "checkCode": 0,
+   "checkLog": "",
+   "code": 0,
+   "log": "",
+   "node": 0
+  },
+  {
+   "t": 1795526674481,
+   "name": "revoked_ballot_via_faulty_node3",
+   "ok": true,
+   "ms": 3361,
+   "height": 7,
+   "checkCode": 0,
+   "checkLog": "",
+   "code": 0,
+   "log": "",
+   "node": 3
+  },
+  {
+   "t": 1795526675916,
+   "name": "honest_ballot",
+   "ok": true,
+   "ms": 1435,
+   "height": 8,
+   "checkCode": 0,
+   "checkLog": "",
+   "code": 0,
+   "log": "",
+   "node": 1
+  },
+  {
+   "t": 1795526677332,
+   "name": "honest_ballot",
+   "ok": true,
+   "ms": 1414,
+   "height": 9,
+   "checkCode": 0,
+   "checkLog": "",
+   "code": 0,
+   "log": "",
+   "node": 2
+  },
+  {
+   "t": 1795526678692,
+   "name": "honest_ballot",
+   "ok": true,
+   "ms": 1360,
+   "height": 10,
+   "checkCode": 0,
+   "checkLog": "",
+   "code": 0,
+   "log": "",
+   "node": 0
+  },
+  {
+   "t": 1795526681699,
+   "name": "faulty_node_state",
+   "status": {
+    "height": 7,
+    "size": 3,
+    "appHash": "f79f2eef47389df78262ec0226bd48c697735eb275085cddb49485ae4e5a9a06"
+   },
+   "appHashMismatchLogged": true,
+   "processAlive": true
+  },
+  {
+   "t": 1795526684513,
+   "name": "close",
+   "ok": true,
+   "ms": 2809,
+   "height": 11,
+   "checkCode": 0,
+   "checkLog": "",
+   "code": 0,
+   "log": "",
+   "node": 1
+  },
+  {
+   "t": 1795526687028,
+   "name": "agreement",
+   "nodes": [
+    0,
+    1,
+    2
+   ],
+   "heights": [
+    12,
+    12,
+    12
+   ],
+   "sizes": [
+    6,
+    6,
+    6
+   ],
+   "appHashes": [
+    "8dc9a48f42304740f5fedf1f14197dbb0905f0b5940ca30d1879edcdf1f65ec2",
+    "8dc9a48f42304740f5fedf1f14197dbb0905f0b5940ca30d1879edcdf1f65ec2",
+    "8dc9a48f42304740f5fedf1f14197dbb0905f0b5940ca30d1879edcdf1f65ec2"
+   ],
+   "agree": true
+  },
+  {
+   "t": 1795526687867,
+   "name": "final",
+   "agreement": true,
+   "chainLogEqualsAppLog": true,
+   "auditOk": true,
+   "auditReason": null,
+   "rootMatchesAppHash": true,
+   "entries": [
+    "checkpoint",
+    "revoke",
+    "ballot",
+    "ballot",
+    "ballot",
+    "close"
+   ],
+   "counts": [
+    3,
+    0,
+    0
+   ],
+   "expectedCounts": [
+    3,
+    0,
+    0
+   ]
+  }
+ ],
+ "faultyNode": {
+  "status": {
+   "height": 7,
+   "size": 3,
+   "appHash": "f79f2eef47389df78262ec0226bd48c697735eb275085cddb49485ae4e5a9a06"
+  },
+  "appHashMismatchLogged": true,
+  "processAlive": true
+ },
+ "final": {
+  "agreement": true,
+  "chainLogEqualsAppLog": true,
+  "auditOk": true,
+  "auditReason": null,
+  "rootMatchesAppHash": true,
+  "entries": [
+   "checkpoint",
+   "revoke",
+   "ballot",
+   "ballot",
+   "ballot",
+   "close"
+  ],
+  "counts": [
+   3,
+   0,
+   0
+  ],
+  "expectedCounts": [
+   3,
+   0,
+   0
+  ]
+ },
+ "status": "completed",
+ "finished": "2026-11-24T13:24:47.871Z"
+}

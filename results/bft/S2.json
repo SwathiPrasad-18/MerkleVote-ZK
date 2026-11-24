@@ -1,0 +1,247 @@
+{
+ "scenario": "S2",
+ "started": "2026-11-24T13:30:09.289Z",
+ "env": {
+  "host": "vm",
+  "cpus": 2,
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "node": "v22.23.5",
+  "cometbft": "0.38.17",
+  "topology": "single host, 4 validator processes, loopback TCP via per-link proxies"
+ },
+ "events": [
+  {
+   "t": 1795527036212,
+   "name": "ready",
+   "ms": 8733
+  },
+  {
+   "t": 1795527037420,
+   "name": "checkpoint",
+   "ok": true,
+   "ms": 1208,
+   "height": 2,
+   "checkCode": 0,
+   "checkLog": "",
+   "code": 0,
+   "log": "",
+   "node": 0
+  },
+  {
+   "t": 1795527038916,
+   "name": "ballot",
+   "ok": true,
+   "ms": 1496,
+   "height": 3,
+   "checkCode": 0,
+   "checkLog": "",
+   "code": 0,
+   "log": "",
+   "node": 0
+  },
+  {
+   "t": 1795527040224,
+   "name": "ballot",
+   "ok": true,
+   "ms": 1308,
+   "height": 4,
+   "checkCode": 0,
+   "checkLog": "",
+   "code": 0,
+   "log": "",
+   "node": 1
+  },
+  {
+   "t": 1795527040230,
+   "name": "crash",
+   "node": 3
+  },
+  {
+   "t": 1795527041504,
+   "name": "ballot_with_3_of_4",
+   "ok": true,
+   "ms": 1274,
+   "height": 5,
+   "checkCode": 0,
+   "checkLog": "",
+   "code": 0,
+   "log": "",
+   "node": 2
+  },
+  {
+   "t": 1795527042888,
+   "name": "ballot_with_3_of_4",
+   "ok": true,
+   "ms": 1384,
+   "height": 6,
+   "checkCode": 0,
+   "checkLog": "",
+   "code": 0,
+   "log": "",
+   "node": 0
+  },
+  {
+   "t": 1795527044257,
+   "name": "ballot_with_3_of_4",
+   "ok": true,
+   "ms": 1369,
+   "height": 7,
+   "checkCode": 0,
+   "checkLog": "",
+   "code": 0,
+   "log": "",
+   "node": 1
+  },
+  {
+   "t": 1795527050016,
+   "name": "ballot_with_3_of_4",
+   "ok": true,
+   "ms": 5759,
+   "height": 8,
+   "checkCode": 0,
+   "checkLog": "",
+   "code": 0,
+   "log": "",
+   "node": 2
+  },
+  {
+   "t": 1795527052135,
+   "name": "revoke_while_node3_down",
+   "ok": true,
+   "ms": 1649,
+   "height": 9,
+   "checkCode": 0,
+   "checkLog": "",
+   "code": 0,
+   "log": "",
+   "node": 1
+  },
+  {
+   "t": 1795527052161,
+   "name": "restart",
+   "node": 3
+  },
+  {
+   "t": 1795527060155,
+   "name": "recovered",
+   "ms": 8019,
+   "replayedToHeight": 9
+  },
+  {
+   "t": 1795527061792,
+   "name": "ballot_after_recovery_via_node3",
+   "ok": true,
+   "ms": 1637,
+   "height": 13,
+   "checkCode": 0,
+   "checkLog": "",
+   "code": 0,
+   "log": "",
+   "node": 3
+  },
+  {
+   "t": 1795527062908,
+   "name": "close",
+   "ok": true,
+   "ms": 1112,
+   "height": 14,
+   "checkCode": 0,
+   "checkLog": "",
+   "code": 0,
+   "log": "",
+   "node": 0
+  },
+  {
+   "t": 1795527065431,
+   "name": "agreement",
+   "nodes": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "heights": [
+    15,
+    15,
+    15,
+    15
+   ],
+   "sizes": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "appHashes": [
+    "b7d565730aa25566852818ff1e92cd27e117c8ed384d140a1b916901b7d40639",
+    "b7d565730aa25566852818ff1e92cd27e117c8ed384d140a1b916901b7d40639",
+    "b7d565730aa25566852818ff1e92cd27e117c8ed384d140a1b916901b7d40639",
+    "b7d565730aa25566852818ff1e92cd27e117c8ed384d140a1b916901b7d40639"
+   ],
+   "agree": true
+  },
+  {
+   "t": 1795527066328,
+   "name": "final",
+   "agreement": true,
+   "chainLogEqualsAppLog": true,
+   "auditOk": true,
+   "auditReason": null,
+   "rootMatchesAppHash": true,
+   "entries": [
+    "checkpoint",
+    "ballot",
+    "ballot",
+    "ballot",
+    "ballot",
+    "ballot",
+    "ballot",
+    "revoke",
+    "ballot",
+    "close"
+   ],
+   "counts": [
+    2,
+    3,
+    2
+   ],
+   "expectedCounts": [
+    2,
+    3,
+    2
+   ]
+  }
+ ],
+ "recoveryMs": 8019,
+ "final": {
+  "agreement": true,
+  "chainLogEqualsAppLog": true,
+  "auditOk": true,
+  "auditReason": null,
+  "rootMatchesAppHash": true,
+  "entries": [
+   "checkpoint",
+   "ballot",
+   "ballot",
+   "ballot",
+   "ballot",
+   "ballot",
+   "ballot",
+   "revoke",
+   "ballot",
+   "close"
+  ],
+  "counts": [
+   2,
+   3,
+   2
+  ],
+  "expectedCounts": [
+   2,
+   3,
+   2
+  ]
+ },
+ "status": "completed",
+ "finished": "2026-11-24T13:31:06.330Z"
+}

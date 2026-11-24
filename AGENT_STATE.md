@@ -1,6 +1,10 @@
 # AGENT_STATE — MerkleVote-RF
 
-## Current phase (session 5, 2026-11-24)
+## Current phase (session 6, 2026-11-24)
+Step 7 DONE: real 4-validator CometBFT 0.38.17 network (separate processes, single host, loopback) with a Node ABCI app running src/statemachine.js; per-link fault proxies; scenarios S1-S9 (latency/burst, crash+restart, quorum loss, partition, delay, resets, revoke-vs-ballot race, faulty app, twin-signer equivocation). All pass agreement, chain-log=app-log, audit, root=AppHash, tally=truth. Report: research/validation/DISTRIBUTED_TEST_REPORT.md; data: results/bft/. Run in the cloud workspace (Go module proxy blocked by policy, so the ABCI server is in Node). Finding: a faulty node's RPC can report false success (S8) -> light-client receipt verification needed.
+Next: step 8 experiments with repetitions/CIs and baselines; light-client receipt check; circomspect; escrow browser client; proofs.
+
+## Previous phase (session 5)
 Step 6 DONE: TLA+ ordering model formal/tla/MVRF.tla (B0 vs SEM vs ESC), bounded TLC runs, report research/validation/FORMAL_ANALYSIS_REPORT.md. ESC satisfies HonestSafety, WitnessFree, AuditSound (corrupt board); B0 violates WitnessFree; SEM violates all three. TLC run in the cloud workspace (Java not on the device VM).
 Next: step 7 (CometBFT, user runs Docker on Windows), step 8 experiments, circomspect, escrow browser client, proofs.
 

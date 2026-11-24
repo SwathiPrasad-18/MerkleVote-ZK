@@ -1,0 +1,239 @@
+{
+ "scenario": "S6",
+ "started": "2026-11-24T13:21:58.177Z",
+ "env": {
+  "host": "vm",
+  "cpus": 2,
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "node": "v22.23.5",
+  "cometbft": "0.38.17",
+  "topology": "single host, 4 validator processes, loopback TCP via per-link proxies"
+ },
+ "events": [
+  {
+   "t": 1795526546649,
+   "name": "ready",
+   "ms": 9327
+  },
+  {
+   "t": 1795526548560,
+   "name": "checkpoint",
+   "ok": true,
+   "ms": 1910,
+   "height": 3,
+   "checkCode": 0,
+   "checkLog": "",
+   "code": 0,
+   "log": "",
+   "node": 0
+  },
+  {
+   "t": 1795526548560,
+   "name": "resets_on",
+   "p": 0.02
+  },
+  {
+   "t": 1795526559285,
+   "name": "under_resets",
+   "latency": {
+    "n": 8,
+    "min": 1215,
+    "p50": 1353,
+    "p90": 1528,
+    "p99": 1528,
+    "max": 1528,
+    "mean": 1340.6
+   },
+   "committed": 8,
+   "links": {
+    "0-1": {
+     "conns": 4,
+     "resets": 3,
+     "blockedConns": 0,
+     "bytes": 251884
+    },
+    "0-2": {
+     "conns": 4,
+     "resets": 3,
+     "blockedConns": 0,
+     "bytes": 174628
+    },
+    "0-3": {
+     "conns": 1,
+     "resets": 0,
+     "blockedConns": 0,
+     "bytes": 217222
+    },
+    "1-2": {
+     "conns": 4,
+     "resets": 3,
+     "blockedConns": 0,
+     "bytes": 268588
+    },
+    "1-3": {
+     "conns": 5,
+     "resets": 4,
+     "blockedConns": 0,
+     "bytes": 273878
+    },
+    "2-3": {
+     "conns": 2,
+     "resets": 1,
+     "blockedConns": 0,
+     "bytes": 232952
+    }
+   }
+  },
+  {
+   "t": 1795526560643,
+   "name": "close",
+   "ok": true,
+   "ms": 1355,
+   "height": 12,
+   "checkCode": 0,
+   "checkLog": "",
+   "code": 0,
+   "log": "",
+   "node": 0
+  },
+  {
+   "t": 1795526563162,
+   "name": "agreement",
+   "nodes": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "heights": [
+    13,
+    13,
+    13,
+    13
+   ],
+   "sizes": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "appHashes": [
+    "2a337454cd6fe2f7220da97195c83212e3324010529b1cb84d21f94acaf4fc8c",
+    "2a337454cd6fe2f7220da97195c83212e3324010529b1cb84d21f94acaf4fc8c",
+    "2a337454cd6fe2f7220da97195c83212e3324010529b1cb84d21f94acaf4fc8c",
+    "2a337454cd6fe2f7220da97195c83212e3324010529b1cb84d21f94acaf4fc8c"
+   ],
+   "agree": true
+  },
+  {
+   "t": 1795526563835,
+   "name": "final",
+   "agreement": true,
+   "chainLogEqualsAppLog": true,
+   "auditOk": true,
+   "auditReason": null,
+   "rootMatchesAppHash": true,
+   "entries": [
+    "checkpoint",
+    "ballot",
+    "ballot",
+    "ballot",
+    "ballot",
+    "ballot",
+    "ballot",
+    "ballot",
+    "ballot",
+    "close"
+   ],
+   "counts": [
+    0,
+    8,
+    0
+   ],
+   "expectedCounts": [
+    0,
+    8,
+    0
+   ]
+  }
+ ],
+ "resetLatency": {
+  "n": 8,
+  "min": 1215,
+  "p50": 1353,
+  "p90": 1528,
+  "p99": 1528,
+  "max": 1528,
+  "mean": 1340.6
+ },
+ "resetCommitted": 8,
+ "linkStats": {
+  "0-1": {
+   "conns": 4,
+   "resets": 3,
+   "blockedConns": 0,
+   "bytes": 251884
+  },
+  "0-2": {
+   "conns": 4,
+   "resets": 3,
+   "blockedConns": 0,
+   "bytes": 174628
+  },
+  "0-3": {
+   "conns": 1,
+   "resets": 0,
+   "blockedConns": 0,
+   "bytes": 217222
+  },
+  "1-2": {
+   "conns": 4,
+   "resets": 3,
+   "blockedConns": 0,
+   "bytes": 268588
+  },
+  "1-3": {
+   "conns": 5,
+   "resets": 4,
+   "blockedConns": 0,
+   "bytes": 273878
+  },
+  "2-3": {
+   "conns": 2,
+   "resets": 1,
+   "blockedConns": 0,
+   "bytes": 232952
+  }
+ },
+ "final": {
+  "agreement": true,
+  "chainLogEqualsAppLog": true,
+  "auditOk": true,
+  "auditReason": null,
+  "rootMatchesAppHash": true,
+  "entries": [
+   "checkpoint",
+   "ballot",
+   "ballot",
+   "ballot",
+   "ballot",
+   "ballot",
+   "ballot",
+   "ballot",
+   "ballot",
+   "close"
+  ],
+  "counts": [
+   0,
+   8,
+   0
+  ],
+  "expectedCounts": [
+   0,
+   8,
+   0
+  ]
+ },
+ "status": "completed",
+ "finished": "2026-11-24T13:22:43.839Z"
+}
