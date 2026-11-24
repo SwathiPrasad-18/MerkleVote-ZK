@@ -169,7 +169,7 @@ In H4, the ballot of `v_b` carries a uniformly random `N` and a simulated proof,
 
 Cost of the fix:
 - each issue record grows by 65 bytes;
-- the auditor verifies one REG proof per registered voter (≈40 ms each, E1), for example ≈ 11 CPU-minutes for 16,384 voters, and these checks parallelize;
+- the auditor verifies one REG proof per registered voter (measured 50.6 ms per record in E3, n = 30; extrapolated ≈ 14 CPU-minutes for 16,384 voters), and these checks parallelize;
 - the RA verifies one REG proof per revocation.
 
 ## 9. What these proofs do NOT establish
