@@ -1,0 +1,12 @@
+B0 corrupt=FALSE HonestSafety MaxLog=8: HOLDS | 5254 distinct states found | 2s
+B0 corrupt=FALSE WitnessFree MaxLog=8: VIOLATED | 108 distinct states found | 1s
+SEM corrupt=FALSE HonestSafety MaxLog=8: VIOLATED | 523 distinct states found | 0s
+SEM corrupt=FALSE WitnessFree MaxLog=8: VIOLATED | 165 distinct states found | 1s
+ESC corrupt=FALSE HonestSafety MaxLog=8: HOLDS | 20168 distinct states found | 3s
+ESC corrupt=FALSE WitnessFree MaxLog=8: HOLDS | 20168 distinct states found | 2s
+B0 corrupt=TRUE AuditSound MaxLog=5: HOLDS | 3983399 distinct states found | 144s
+SEM corrupt=TRUE AuditSound MaxLog=5: VIOLATED | 6085 distinct states found | 1s
+ESC corrupt=TRUE AuditSound MaxLog=5: HOLDS | 4012033 distinct states found | 168s
+ESC corrupt=FALSE NotRevThenBallot MaxLog=8: VIOLATED | 461 distinct states found | 1s
+ESC corrupt=FALSE NotOldWitnessVote MaxLog=8: VIOLATED | 1331 distinct states found | 1s
+ESC corrupt=FALSE NotClosedWithRev MaxLog=8: VIOLATED | 76 distinct states found | 1s

@@ -1,6 +1,10 @@
 # AGENT_STATE — MerkleVote-RF
 
-## Current phase (session 4, 2026-11-24)
+## Current phase (session 5, 2026-11-24)
+Step 6 DONE: TLA+ ordering model formal/tla/MVRF.tla (B0 vs SEM vs ESC), bounded TLC runs, report research/validation/FORMAL_ANALYSIS_REPORT.md. ESC satisfies HonestSafety, WitnessFree, AuditSound (corrupt board); B0 violates WitnessFree; SEM violates all three. TLC run in the cloud workspace (Java not on the device VM).
+Next: step 7 (CometBFT, user runs Docker on Windows), step 8 experiments, circomspect, escrow browser client, proofs.
+
+## Previous phase (session 4)
 Steps 3-5 DONE: escrow mode (H1) implemented and tested — circuits mvrf_elig_10 (7,860 c) and mvrf_reg (8,395 c), src/rf/{escrow,ra,voter,zkrf}.js, revoke/close-with-CRL entries in src/statemachine.js, monotone registry, tests/rf_escrow.test.js. npm test 26/26. Keys built in the cloud workspace (device VM too slow); ptau files not kept on device (>25 MB transfer limit) — regenerate with scripts/setup_rf.js.
 Next: step 6 TLA+ model; step 7 CometBFT (user runs Docker on Windows); step 8 experiments (build elig depths 14/17/20); escrow-mode browser client; circomspect.
 
