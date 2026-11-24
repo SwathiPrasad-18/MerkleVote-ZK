@@ -1,0 +1,63 @@
+'use strict';
+// Election orchestration: dealer-free DKG, registry, replicated board, trustees, tally and public audit.
+const g = require('./crypto/group'); const dkg = require('./crypto/dkg'); const M = require('./merkle'); const ZK = require('./zk');
+const { Registry, newCommittee, verifyCheckpoint } = require('./registry'); const { BoardCluster, verifyCert } = require('./board');
+const { Trustee, auditBallotLog, combineTally } = require('./trustee'); const LOG = require('./log');
+
+class Election {
+  static async create({ name = 'Election', candidates, depth = 10, trustees = 5, threshold = 3, f = 1, verifyEligibility = true, maxVoters = 100000, secrets = null }) {
+    await M.ready();
+    const electionId = secrets ? secrets.electionId : g.toFr(g.sha256Hex('MVZK-election|' + name + '|' + Date.now() + '|' + g.bytesToHex(g.randomBytes(8)))).toString();
+    const d = secrets ? { ...secrets.dkg, shares: Object.fromEntries(Object.entries(secrets.dkg.shares).map(([j, h]) => [j, g.hex2sc(h)])) } : dkg.runDkg(trustees, threshold, 'dkg|' + electionId);
+    const committee = secrets ? secrets.committee : newCommittee(3); const quorum = 2;
+    const base = { name, electionId, candidates, depth, n: trustees, t: threshold, Y: d.Y, publicShares: d.publicShares, committeePubs: Object.fromEntries(committee.map((m) => [m.id, m.pk])), committeeQuorum: quorum, maxVoters, dkgQualified: d.qualified };
+    const P = g.toFr(g.sha256Hex(g.canon(base))).toString(); const cfg = { ...base, P };
+    const vk = ZK.loadVk(depth);
+    const e = new Election(); e.cfg = cfg; e.vk = vk; e.dkg = d; e.committee = committee;
+    e.registry = new Registry({ depth, E: electionId, P, committee, quorum });
+    e.cluster = new BoardCluster({ config: cfg, vk, f, verifyEligibility, keys: secrets ? secrets.replicaKeys : null });
+    e.trustees = Array.from({ length: trustees }, (_, i) => new Trustee({ index: i + 1, share: d.shares[i + 1], cfg, vk, replicaPubs: e.cluster.replicaPubs(), quorum: e.cluster.q }));
+    e.phase = 'registration'; e.tally = null;
+    return e;
+  }
+  // Dev/demo persistence of key material. In production the trustee shares and committee keys live on separate hosts/HSMs.
+  exportSecrets() { return { electionId: this.cfg.electionId, dkg: { Y: this.dkg.Y, n: this.dkg.n, t: this.dkg.t, qualified: this.dkg.qualified, disqualified: this.dkg.disqualified, publicShares: this.dkg.publicShares, shares: Object.fromEntries(Object.entries(this.dkg.shares).map(([j, s]) => [j, g.sc2hex(s)])) }, committee: this.committee, replicaKeys: this.cluster.replicaKeys() }; }
+  // Registry -> board: publish a certified checkpoint (freeze policy). Returns the delta voters need.
+  openOrAdvance() {
+    const prev = this.registry.latest(); const { checkpoint, delta } = this.registry.advanceEpoch();
+    const r = this.cluster.acceptCheckpoint(checkpoint, prev ? this.registry.consistency(prev.logSize) : []);
+    if (!r.ok) throw new Error('board rejected checkpoint: ' + r.reason);
+    this.phase = 'voting'; return { checkpoint, delta };
+  }
+  publicView() { return { config: this.cfg, checkpoint: this.registry.latest(), checkpoints: this.registry.checkpoints, leaves: this.registry.publicLeaves(), deltas: this.registry.deltas, phase: this.phase, replicaPubs: this.cluster.replicaPubs(), boardQuorum: this.cluster.q }; }
+  async close() {
+    this.cluster.close(); const fin = this.cluster.finalize(); if (!fin.ok) throw new Error('no certificate: ' + fin.reason); this.phase = 'closed'; return fin.cert;
+  }
+  async finalize({ offline = [], badTrustees = [] } = {}) {
+    const cert = this.cluster.certs[this.cluster.certs.length - 1]; if (!cert || !cert.closed) throw new Error('close the election first');
+    const entries = this.cluster.entries(); const partials = []; let info = null;
+    for (const t of this.trustees) {
+      if (offline.includes(t.index)) continue;
+      const r = await t.decryptShare({ cert, entries, checkpoints: this.registry.checkpoints });
+      if (!r.ok) { info = info || r; continue; }
+      if (badTrustees.includes(t.index)) r.parts[0].d = g.enc(g.add(g.dec(r.parts[0].d), g.G)); // corrupt partial to test detection
+      partials.push(r); info = r;
+    }
+    if (!partials.length) return { ok: false, reason: info ? info.reason : 'no_trustee_released' };
+    const res = combineTally({ cfg: this.cfg, aggregate: partials[0].aggregate, partials, rootHex: cert.rootHex });
+    if (!res.ok) return res;
+    this.tally = { counts: res.counts, usedTrustees: res.used, accepted: partials[0].accepted, rejected: partials[0].rejected, aggregate: partials[0].aggregate, partials: partials.map((p) => ({ index: p.index, parts: p.parts })), certRoot: cert.rootHex, size: cert.size };
+    this.phase = 'tallied'; return { ok: true, ...this.tally };
+  }
+  // Public verifier: needs only public data (config, checkpoints, certificate, log entries, tally transcript).
+  static async verifyPublic({ cfg, vk, replicaPubs, quorum, checkpoints, cert, entries, tally }) {
+    const a = await auditBallotLog({ cfg, vk, cert, entries, replicaPubs, quorum, checkpoints });
+    if (!a.ok) return a;
+    if (JSON.stringify(a.aggregate) !== JSON.stringify(tally.aggregate)) return { ok: false, reason: 'aggregate_mismatch' };
+    const res = combineTally({ cfg, aggregate: a.aggregate, partials: tally.partials, rootHex: cert.rootHex });
+    if (!res.ok) return res;
+    if (JSON.stringify(res.counts) !== JSON.stringify(tally.counts)) return { ok: false, reason: 'counts_mismatch' };
+    return { ok: true, counts: res.counts, accepted: a.accepted, rejected: a.rejected };
+  }
+}
+module.exports = { Election };

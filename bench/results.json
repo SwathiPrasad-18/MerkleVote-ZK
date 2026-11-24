@@ -1,0 +1,731 @@
+{
+  "env": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cores": 2,
+    "node": "v22.23.5",
+    "platform": "linux x64",
+    "date": "2026-11-20T07:06:22.024Z",
+    "quick": false
+  },
+  "zk": [
+    {
+      "depth": 10,
+      "capacity": 1024,
+      "constraints": 7586,
+      "proveMs": {
+        "median": 771.5,
+        "min": 741.09,
+        "max": 796.68,
+        "n": 7
+      },
+      "verifyMs": {
+        "median": 16.29,
+        "min": 12.44,
+        "max": 26.04,
+        "n": 15
+      },
+      "proofBytes": 720,
+      "zkeyMB": 3.27,
+      "wasmMB": 2.78,
+      "validAccepted": true,
+      "tamperedBRejected": true
+    },
+    {
+      "depth": 14,
+      "capacity": 16384,
+      "constraints": 9670,
+      "proveMs": {
+        "median": 1162.6,
+        "min": 1078.64,
+        "max": 1290.69,
+        "n": 7
+      },
+      "verifyMs": {
+        "median": 14.42,
+        "min": 13.15,
+        "max": 34.38,
+        "n": 15
+      },
+      "proofBytes": 722,
+      "zkeyMB": 4.55,
+      "wasmMB": 2.79,
+      "validAccepted": true,
+      "tamperedBRejected": true
+    },
+    {
+      "depth": 17,
+      "capacity": 131072,
+      "constraints": 11233,
+      "proveMs": {
+        "median": 1207.99,
+        "min": 1152.1,
+        "max": 1284.52,
+        "n": 7
+      },
+      "verifyMs": {
+        "median": 16.18,
+        "min": 12.6,
+        "max": 38.63,
+        "n": 15
+      },
+      "proofBytes": 722,
+      "zkeyMB": 5.11,
+      "wasmMB": 2.8,
+      "validAccepted": true,
+      "tamperedBRejected": true
+    },
+    {
+      "depth": 20,
+      "capacity": 1048576,
+      "constraints": 12796,
+      "proveMs": {
+        "median": 1311.13,
+        "min": 1290.96,
+        "max": 1339.41,
+        "n": 7
+      },
+      "verifyMs": {
+        "median": 20.57,
+        "min": 14.19,
+        "max": 31.47,
+        "n": 15
+      },
+      "proofBytes": 725,
+      "zkeyMB": 5.68,
+      "wasmMB": 2.81,
+      "validAccepted": true,
+      "tamperedBRejected": true
+    }
+  ],
+  "ballot": [
+    {
+      "candidates": 2,
+      "makeMs": {
+        "median": 21.3,
+        "min": 20.16,
+        "max": 42.38,
+        "n": 5
+      },
+      "verifyMs": {
+        "median": 25.42,
+        "min": 24.87,
+        "max": 25.86,
+        "n": 5
+      },
+      "bytes": 1050
+    },
+    {
+      "candidates": 3,
+      "makeMs": {
+        "median": 29.23,
+        "min": 28.41,
+        "max": 32.54,
+        "n": 5
+      },
+      "verifyMs": {
+        "median": 41.54,
+        "min": 37.76,
+        "max": 42.07,
+        "n": 5
+      },
+      "bytes": 1486
+    },
+    {
+      "candidates": 5,
+      "makeMs": {
+        "median": 46.11,
+        "min": 44.88,
+        "max": 63.1,
+        "n": 5
+      },
+      "verifyMs": {
+        "median": 88.95,
+        "min": 57.14,
+        "max": 92.48,
+        "n": 5
+      },
+      "bytes": 2358
+    },
+    {
+      "candidates": 10,
+      "makeMs": {
+        "median": 88.93,
+        "min": 86.85,
+        "max": 92.11,
+        "n": 5
+      },
+      "verifyMs": {
+        "median": 108.44,
+        "min": 103.73,
+        "max": 124.26,
+        "n": 5
+      },
+      "bytes": 4538
+    },
+    {
+      "candidates": 20,
+      "makeMs": {
+        "median": 175.74,
+        "min": 141.54,
+        "max": 185.89,
+        "n": 5
+      },
+      "verifyMs": {
+        "median": 207.05,
+        "min": 201.09,
+        "max": 299.94,
+        "n": 5
+      },
+      "bytes": 8898
+    },
+    {
+      "candidates": 50,
+      "makeMs": {
+        "median": 434.4,
+        "min": 409.85,
+        "max": 540.5,
+        "n": 5
+      },
+      "verifyMs": {
+        "median": 511.24,
+        "min": 505.22,
+        "max": 552.49,
+        "n": 5
+      },
+      "bytes": 21978
+    }
+  ],
+  "dkg": [
+    {
+      "n": 3,
+      "t": 2,
+      "dkgMs": {
+        "median": 68.42,
+        "min": 67.82,
+        "max": 85.68,
+        "n": 3
+      },
+      "partialDecryptMs": {
+        "median": 3.68,
+        "min": 3.65,
+        "max": 4.45,
+        "n": 5
+      },
+      "partialVerifyMs": {
+        "median": 5.21,
+        "min": 4.97,
+        "max": 5.93,
+        "n": 5
+      }
+    },
+    {
+      "n": 5,
+      "t": 3,
+      "dkgMs": {
+        "median": 292.01,
+        "min": 278.9,
+        "max": 334.64,
+        "n": 3
+      },
+      "partialDecryptMs": {
+        "median": 5.46,
+        "min": 5.16,
+        "max": 6.45,
+        "n": 5
+      },
+      "partialVerifyMs": {
+        "median": 7.59,
+        "min": 7.44,
+        "max": 8.52,
+        "n": 5
+      }
+    },
+    {
+      "n": 7,
+      "t": 4,
+      "dkgMs": {
+        "median": 542.71,
+        "min": 515.47,
+        "max": 658.44,
+        "n": 3
+      },
+      "partialDecryptMs": {
+        "median": 3.06,
+        "min": 3,
+        "max": 3.91,
+        "n": 5
+      },
+      "partialVerifyMs": {
+        "median": 4.19,
+        "min": 4.08,
+        "max": 5.15,
+        "n": 5
+      }
+    },
+    {
+      "n": 10,
+      "t": 6,
+      "dkgMs": {
+        "median": 1902.62,
+        "min": 1834.05,
+        "max": 1954.84,
+        "n": 3
+      },
+      "partialDecryptMs": {
+        "median": 3.74,
+        "min": 3.54,
+        "max": 4.61,
+        "n": 5
+      },
+      "partialVerifyMs": {
+        "median": 4.98,
+        "min": 4.95,
+        "max": 6.18,
+        "n": 5
+      }
+    },
+    {
+      "n": 15,
+      "t": 8,
+      "dkgMs": {
+        "median": 5798.74,
+        "min": 5791.81,
+        "max": 6072.61,
+        "n": 3
+      },
+      "partialDecryptMs": {
+        "median": 5.34,
+        "min": 4.57,
+        "max": 7.7,
+        "n": 5
+      },
+      "partialVerifyMs": {
+        "median": 4.87,
+        "min": 4.72,
+        "max": 5.74,
+        "n": 5
+      }
+    },
+    {
+      "n": 21,
+      "t": 11,
+      "dkgMs": {
+        "median": 15481.4,
+        "min": 15244.95,
+        "max": 15549.36,
+        "n": 3
+      },
+      "partialDecryptMs": {
+        "median": 3.74,
+        "min": 3.63,
+        "max": 4.66,
+        "n": 5
+      },
+      "partialVerifyMs": {
+        "median": 5.15,
+        "min": 5.01,
+        "max": 6.66,
+        "n": 5
+      }
+    }
+  ],
+  "tally": [
+    {
+      "ballots": 100,
+      "aggregateMs": 1.9,
+      "perBallotAggUs": 19.5,
+      "partialDecryptMs": 40.4,
+      "verifyPartialsMs": 56,
+      "combineAndDlogMs": 16.9,
+      "correct": true
+    },
+    {
+      "ballots": 1000,
+      "aggregateMs": 15.8,
+      "perBallotAggUs": 15.8,
+      "partialDecryptMs": 34.5,
+      "verifyPartialsMs": 47,
+      "combineAndDlogMs": 18.4,
+      "correct": true
+    },
+    {
+      "ballots": 5000,
+      "aggregateMs": 81.2,
+      "perBallotAggUs": 16.2,
+      "partialDecryptMs": 35,
+      "verifyPartialsMs": 48.2,
+      "combineAndDlogMs": 33.3,
+      "correct": true
+    },
+    {
+      "ballots": 20000,
+      "aggregateMs": 303.4,
+      "perBallotAggUs": 15.2,
+      "partialDecryptMs": 33.6,
+      "verifyPartialsMs": 47.8,
+      "combineAndDlogMs": 84.8,
+      "correct": true
+    }
+  ],
+  "delta": [
+    {
+      "depth": 14,
+      "credentials": 16384,
+      "revokedPct": 0.1,
+      "revoked": 16,
+      "deltaNodes": 173,
+      "deltaMB": 0.006,
+      "fullTreeMB": 1.05,
+      "deltaToTreePct": 0.61,
+      "votersWithChangedPathPct": 100
+    },
+    {
+      "depth": 14,
+      "credentials": 16384,
+      "revokedPct": 1,
+      "revoked": 164,
+      "deltaNodes": 1283,
+      "deltaMB": 0.047,
+      "fullTreeMB": 1.05,
+      "deltaToTreePct": 4.53,
+      "votersWithChangedPathPct": 100
+    },
+    {
+      "depth": 14,
+      "credentials": 16384,
+      "revokedPct": 5,
+      "revoked": 819,
+      "deltaNodes": 4586,
+      "deltaMB": 0.17,
+      "fullTreeMB": 1.05,
+      "deltaToTreePct": 16.18,
+      "votersWithChangedPathPct": 100
+    },
+    {
+      "depth": 14,
+      "credentials": 16384,
+      "revokedPct": 10,
+      "revoked": 1638,
+      "deltaNodes": 7659,
+      "deltaMB": 0.283,
+      "fullTreeMB": 1.05,
+      "deltaToTreePct": 27.03,
+      "votersWithChangedPathPct": 100
+    },
+    {
+      "depth": 20,
+      "credentials": 1048576,
+      "revokedPct": 0.1,
+      "revoked": 1049,
+      "deltaNodes": 11653,
+      "deltaMB": 0.431,
+      "fullTreeMB": 67.11,
+      "deltaToTreePct": 0.64,
+      "votersWithChangedPathPct": 100
+    },
+    {
+      "depth": 20,
+      "credentials": 1048576,
+      "revokedPct": 1,
+      "revoked": 10486,
+      "deltaNodes": 81756,
+      "deltaMB": 3.025,
+      "fullTreeMB": 67.11,
+      "deltaToTreePct": 4.51,
+      "votersWithChangedPathPct": 100
+    },
+    {
+      "depth": 20,
+      "credentials": 1048576,
+      "revokedPct": 5,
+      "revoked": 52429,
+      "deltaNodes": 291509,
+      "deltaMB": 10.786,
+      "fullTreeMB": 67.11,
+      "deltaToTreePct": 16.07,
+      "votersWithChangedPathPct": 100
+    },
+    {
+      "depth": 20,
+      "credentials": 1048576,
+      "revokedPct": 10,
+      "revoked": 104858,
+      "deltaNodes": 486958,
+      "deltaMB": 18.017,
+      "fullTreeMB": 67.11,
+      "deltaToTreePct": 26.85,
+      "votersWithChangedPathPct": 100
+    }
+  ],
+  "log": [
+    {
+      "entries": 1000,
+      "rootMs": 6,
+      "inclusionProofHashes": 10,
+      "inclusionBytes": 320,
+      "inclusionVerifyMs": 0.137,
+      "consistencyProofHashes": 9,
+      "consistencyBytes": 288,
+      "consistencyVerifyMs": 0.136,
+      "validAccepted": true,
+      "wrongIndexRejected": true
+    },
+    {
+      "entries": 10000,
+      "rootMs": 32.6,
+      "inclusionProofHashes": 14,
+      "inclusionBytes": 448,
+      "inclusionVerifyMs": 0.049,
+      "consistencyProofHashes": 12,
+      "consistencyBytes": 384,
+      "consistencyVerifyMs": 0.073,
+      "validAccepted": true,
+      "wrongIndexRejected": true
+    },
+    {
+      "entries": 100000,
+      "rootMs": 353.5,
+      "inclusionProofHashes": 17,
+      "inclusionBytes": 544,
+      "inclusionVerifyMs": 0.058,
+      "consistencyProofHashes": 14,
+      "consistencyBytes": 448,
+      "consistencyVerifyMs": 0.449,
+      "validAccepted": true,
+      "wrongIndexRejected": true
+    }
+  ],
+  "registry": [
+    {
+      "enrolled": 200,
+      "issueMs": 25,
+      "firstEpochMs": 235,
+      "revoke1pctEpochMs": 4,
+      "revoke1pctDeltaNodes": 16
+    },
+    {
+      "enrolled": 1000,
+      "issueMs": 79,
+      "firstEpochMs": 932,
+      "revoke1pctEpochMs": 24,
+      "revoke1pctDeltaNodes": 31
+    },
+    {
+      "enrolled": 4000,
+      "issueMs": 376,
+      "firstEpochMs": 3603,
+      "revoke1pctEpochMs": 64,
+      "revoke1pctDeltaNodes": 89
+    }
+  ],
+  "e2e": {
+    "voters": 30,
+    "revoked": 3,
+    "accepted": 27,
+    "revokedBlocked": 3,
+    "tallyCorrect": true,
+    "publicAuditPassed": true,
+    "epochPublishMs": 22,
+    "deltaNodes": 14,
+    "clientSyncMs": {
+      "median": 23.47,
+      "min": 18.45,
+      "max": 31.1,
+      "n": 30
+    },
+    "clientProveMs": {
+      "median": 836.22,
+      "min": 795.2,
+      "max": 984.38,
+      "n": 27
+    },
+    "boardSubmitMs": {
+      "median": 242.59,
+      "min": 210.68,
+      "max": 317.7,
+      "n": 27
+    },
+    "ballotMsgBytesAvg": 2564,
+    "closeAndCertifyMs": 5,
+    "trusteeTallyMs": 8251,
+    "publicAuditMs": 1633,
+    "auditMsPerBallot": 54.4,
+    "attacks": {
+      "doubleVote": "duplicate_nullifier",
+      "ballotSwap": "ballot_digest_mismatch",
+      "wrongElection": "wrong_election",
+      "forgedProof": "invalid_eligibility_proof",
+      "duplicatePerson": "rejected",
+      "staleCheckpointAfterRevocation": "stale_or_unknown_checkpoint",
+      "revokedVoterCanProve": false,
+      "totalAttackClasses": 7,
+      "allRejected": true
+    }
+  },
+  "privacy": {
+    "sampleCredentials": 2000,
+    "elections": 3,
+    "nullifierCollisions": 0,
+    "anonymitySetBits": [
+      {
+        "active": 100,
+        "bits": 6.64
+      },
+      {
+        "active": 1000,
+        "bits": 9.97
+      },
+      {
+        "active": 10000,
+        "bits": 13.29
+      },
+      {
+        "active": 1000000,
+        "bits": 19.93
+      }
+    ],
+    "afterRevocation": [
+      {
+        "active": 1000000,
+        "revokedPct": 1,
+        "bits": 19.917
+      },
+      {
+        "active": 1000000,
+        "revokedPct": 10,
+        "bits": 19.78
+      }
+    ],
+    "note": "Anonymity set = number of active credentials; revocation of 10% costs 0.15 bits."
+  },
+  "quorum": [
+    {
+      "f": 1,
+      "replicas": 4,
+      "quorum": 3,
+      "perReplicaCompromiseProb": 0.01,
+      "probSafeAndLive": 0.999408
+    },
+    {
+      "f": 1,
+      "replicas": 4,
+      "quorum": 3,
+      "perReplicaCompromiseProb": 0.05,
+      "probSafeAndLive": 0.985981
+    },
+    {
+      "f": 1,
+      "replicas": 4,
+      "quorum": 3,
+      "perReplicaCompromiseProb": 0.1,
+      "probSafeAndLive": 0.9477
+    },
+    {
+      "f": 2,
+      "replicas": 7,
+      "quorum": 5,
+      "perReplicaCompromiseProb": 0.01,
+      "probSafeAndLive": 0.999966
+    },
+    {
+      "f": 2,
+      "replicas": 7,
+      "quorum": 5,
+      "perReplicaCompromiseProb": 0.05,
+      "probSafeAndLive": 0.996243
+    },
+    {
+      "f": 2,
+      "replicas": 7,
+      "quorum": 5,
+      "perReplicaCompromiseProb": 0.1,
+      "probSafeAndLive": 0.974309
+    },
+    {
+      "f": 3,
+      "replicas": 10,
+      "quorum": 7,
+      "perReplicaCompromiseProb": 0.01,
+      "probSafeAndLive": 0.999998
+    },
+    {
+      "f": 3,
+      "replicas": 10,
+      "quorum": 7,
+      "perReplicaCompromiseProb": 0.05,
+      "probSafeAndLive": 0.998972
+    },
+    {
+      "f": 3,
+      "replicas": 10,
+      "quorum": 7,
+      "perReplicaCompromiseProb": 0.1,
+      "probSafeAndLive": 0.987205
+    },
+    {
+      "f": 4,
+      "replicas": 13,
+      "quorum": 9,
+      "perReplicaCompromiseProb": 0.01,
+      "probSafeAndLive": 1
+    },
+    {
+      "f": 4,
+      "replicas": 13,
+      "quorum": 9,
+      "perReplicaCompromiseProb": 0.05,
+      "probSafeAndLive": 0.999713
+    },
+    {
+      "f": 4,
+      "replicas": 13,
+      "quorum": 9,
+      "perReplicaCompromiseProb": 0.1,
+      "probSafeAndLive": 0.99354
+    }
+  ],
+  "trustees": [
+    {
+      "n": 5,
+      "t": 3,
+      "perTrusteeCompromiseProb": 0.05,
+      "probPrivacyHolds": 0.998842,
+      "probTallyLive": 0.998842
+    },
+    {
+      "n": 5,
+      "t": 3,
+      "perTrusteeCompromiseProb": 0.1,
+      "probPrivacyHolds": 0.99144,
+      "probTallyLive": 0.99144
+    },
+    {
+      "n": 7,
+      "t": 4,
+      "perTrusteeCompromiseProb": 0.05,
+      "probPrivacyHolds": 0.999806,
+      "probTallyLive": 0.999806
+    },
+    {
+      "n": 7,
+      "t": 4,
+      "perTrusteeCompromiseProb": 0.1,
+      "probPrivacyHolds": 0.997272,
+      "probTallyLive": 0.997272
+    },
+    {
+      "n": 10,
+      "t": 6,
+      "perTrusteeCompromiseProb": 0.05,
+      "probPrivacyHolds": 0.999997,
+      "probTallyLive": 0.999936
+    },
+    {
+      "n": 10,
+      "t": 6,
+      "perTrusteeCompromiseProb": 0.1,
+      "probPrivacyHolds": 0.999853,
+      "probTallyLive": 0.998365
+    }
+  ]
+}
