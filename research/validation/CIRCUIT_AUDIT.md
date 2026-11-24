@@ -46,3 +46,11 @@ Tools: circomspect 0.9.0 (Trail of Bits; `cargo install circomspect`), circom 2.
 New tests `tests/rf_circuit_soundness.test.js` (3/3 pass): CS-01 every one of the 7 REG public signals is bound; CS-02 every one of K, E, N, B is bound; CS-03 a non-canonical B+p is rejected.
 
 **Limits (do not overclaim).** circomspect and `--inspect` are linters. They do not prove the absence of under-constraint. A formal check (e.g. Picus/QED² or an SMT-based witness-uniqueness check) was NOT run. In the paper, report this as "static analysis + binding tests; no formal under-constraint verification".
+
+### Formal under-constraint check — attempted 2026-11-24, NOT run
+Picus (Veridise) needs Racket 8+ plus `raco pkg install --auto`, which fetches and runs third-party Racket packages, and z3 ≥ 4.10.2 or cvc5 with finite fields. Racket 8.10 was installed. The automatic dependency install was blocked by the agent's sandbox policy, and the agent did not bypass the block. To run it on a machine you control:
+```
+git clone https://github.com/Veridise/Picus && cd Picus && raco pkg install --auto
+./run-picus --solver cvc5 <repo>/build/rf/mvrf_reg.circom      # and build/rf/mvrf_elig_10.circom
+```
+(or use the project's Docker image `veridise/picus:base`). Record the outputs here.
