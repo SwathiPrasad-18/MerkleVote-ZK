@@ -18,4 +18,4 @@ Apply 2026 delegation techniques to the voting tree. **Likely application-only**
 Most ambitious; issue blind tickets from several issuers and combine with H1's escrow. Deferred to future work unless H1's escrow is incompatible with blind issuance (to be checked in Phase 3).
 
 ## Decision
-Proceed with **H1 + H2** as one contribution. Paper framing: *a construction and formal property*, explicitly a composition of known primitives, not a new primitive. Gate = conditional pass; the searches listed in PRIOR_ART_REPORT §Q6 can still falsify H1 and will be done before implementation starts.
+Proceed with **H1 + H2** as one contribution, in the NARROWED voting-specific form (see PRIOR_ART_REPORT session 9 update: general witness-free AC revocation exists — UPPR 2025, Edalatnejad et al. 2026). Paper framing: *a construction and formal property*, explicitly a composition of known primitives, not a new primitive. Gate = conditional pass; the searches listed in PRIOR_ART_REPORT §Q6 can still falsify H1 and will be done before implementation starts.

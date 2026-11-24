@@ -49,3 +49,17 @@ ZK eligibility + nullifiers + threshold ElGamal + ordered public settlement (DAV
 
 ## 3. Decision
 The original RFB, as stated in the brief, is **not** pursued as the main contribution: its core (ordering activation with ballots) is provided by any ledger. The recommended direction is **H1 — witness-free, revocation-linearizable acceptance via escrowed election-scoped nullifier revocation over a monotone eligibility tree**, with RFB retained as its ordering component. This is a *composition* of known techniques (VLR-BU tokens, SNARK verifiable encryption, threshold decryption, BFT logs); the claimed novelty is the property, the construction that achieves it for anonymous voting, its formal treatment, and the evaluation. Gate status: **conditional pass**, pending the Q6 searches.
+
+## Session 9 update (2026-11-24) — remaining falsification searches
+| Source | Found | What it does (level) | Effect on H1 |
+|---|---|---|---|
+| Erdmanis, E-Vote-ID 2026, LNCS pp. 18–34, doi 10.1007/978-3-032-39512-2_2 | yes (paper PDF on author site, not read) | deniable vote updating with eligibility verifiability (title/venue) | different problem (coercion) — not falsifying |
+| Spadafora, PhD thesis, Trento 2025 (IRIS 11572/451451) | yes (abstract) | Vote App + Amun protocol (over-the-shoulder coercion) | not falsifying on abstract evidence |
+| World ID 4.0 spec | yes (spec summary) | threshold OPRF nullifier over (blinded leafIndex, rpId, action); credential revocation listed as FUTURE work; colluding OPRF nodes "could compute any nullifier" | not falsifying; shows our RA trust exposure is already accepted in a deployed system → cite |
+| UPPR, IEEE Blockchain 2025, ePrint 2025/1919 | yes (abstract) | per-credential VRF revocation tokens in Bloom-filter cascade on chain; holders stay offline; one ZK proof | **weakens novelty of "witness-free revocation" in general**; no ordering/voting semantics |
+| Edalatnejad et al., USENIX Security 2026, ePrint 2026/1189 | yes (abstract) | real-time AC revocation, decentralized RAs, Private Record Certification (PIR+MPC), no per-revocation updates for all users | **weakens novelty in general**; no ordering/voting; full text MUST be read |
+| ShadowPath, NDSS 2027, arXiv 2608.19937 | yes (partial) | holder-side status lookup in ZK over epoch roots; ordering of revocation vs presentation explicitly out of scope | not falsifying |
+| UQ-Vote (IEEE Access 2026), D-NTAT (TIFS 2026), BAAR (PLOS ONE 2026) | **not found** under these names | — | cannot assess; ask the user for exact references |
+| AnonCreds v1/v2 | yes (spec pages) | accumulator-based non-revocation proofs; holders fetch witnesses | supports the "witness churn" baseline |
+
+**Revised novelty statement.** "Revocation without updates for all users" is NOT novel for anonymous credentials in general (UPPR, Edalatnejad et al.). The defensible contribution is voting-specific: (1) the revocation token is the election nullifier, enforced by the board's existing uniqueness check with no extra client proof, interaction or status download; (2) exact cutover at an ordered BFT log position with RLA defined and audited against a fully corrupt board; (3) historical semantics and censorship detection at close; (4) implementation and evaluation in a voting system. H1 stands in this narrowed form; it would be falsified if a voting system with nullifier-based revocation and ordered, audited activation is found, or if Edalatnejad et al.'s full text covers ordered uses.
