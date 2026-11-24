@@ -13,6 +13,7 @@ Environment: single host, 4 validator processes, loopback TCP via per-link proxi
 | S7 | status / agreement / chain log = app log / audit / root = AppHash / tally = truth | completed / true / true / true / true / true ([0,0,9]) |
 | S8 | status / agreement / chain log = app log / audit / root = AppHash / tally = truth | completed / true / true / true / true / true ([3,0,0]) |
 | S9 | status / agreement / chain log = app log / audit / root = AppHash / tally = truth | completed / true / true / true / true / true ([0,12,0]) |
+| S10 | status / agreement / chain log = app log / audit / root = AppHash / tally = truth | completed / true / true / true / true / true ([3,0,0]) |
 | S1 | sequential ballot commit latency | p50 1321 ms, p90 1440 ms, max 1475 ms (n=29) |
 | S1 | burst | 29/29 committed in 12325 ms (2.35 tx/s, 2 blocks) |
 | S1 | revocation activation latency | 3655, 2555 ms |
@@ -30,3 +31,7 @@ Environment: single host, 4 validator processes, loopback TCP via per-link proxi
 | S7 | revoke vs same-voter ballot, concurrent, different nodes | 10 races: ballot first 9, revoke first 1; all nodes agree on every outcome |
 | S8 | faulty app (accept-all) on node 3 | revoked ballot excluded from honest logs; node 3 halted with AppHash mismatch: true; node 3 RPC still reported success: true |
 | S9 | twin validator (same key, two processes) | 1 DuplicateVoteEvidence committed (h13); chain live; tally correct |
+| S10 | light-client receipt for the revoked ballot, from faulty node 3 | no valid receipt (no_commit_available); node 3 RPC had claimed success: true |
+| S10 | light-client receipt for the revoked ballot, from honest node 0 | verified; code 10 (revoked_nullifier), accepted=false; 27 ms |
+| S10 | honest ballot receipts | 3/3 verified and accepting; 13, 12, 12 ms |
+| S10 | forged receipts (malicious RPC) | forgery_flip_result_code: rejected (results_hash_mismatch); forgery_flip_code_and_header: rejected (h+1:header_hash_mismatch); forgery_bad_signatures: rejected (h:insufficient_commit_power); forgery_inject_tx_elsewhere: rejected (data_hash_mismatch); wrong_trust_root: rejected (h:unknown_validator_set) |

@@ -200,6 +200,43 @@ const scenarios = {
     tCmt.kill('SIGKILL'); tApp.kill('SIGKILL');
     ev('close', await net.submit(1, fx.closeEntry())); await finish(net, fx, [0, 1, 2], truth); await net.stopAll();
   },
+
+  // S10 = S8 rerun with light-client receipts. The voter trusts only chain_id + genesis validators; every byte comes
+  // from the (possibly faulty) node it asks. Also: forged receipts served by a malicious RPC must be rejected.
+  async S10() {
+    const LC = require('./lightclient');
+    const fx = await build({ voters: 6, dir: OUT + '/fx-S10' }); const bs = []; for (let i = 0; i < 6; i++) bs.push(await fx.ballot(i, 0));
+    const net = new Net({ dir: '/tmp/mvrf-S10', n: 4, basePort: 39000 }).init(fx.electionFile); await net.startAll({ byzantine: { 3: 'accept-all' } }); ev('ready', { ms: await net.waitReady() });
+    const gen = JSON.parse(fs.readFileSync(path.join(net.home(0), 'config', 'genesis.json'), 'utf8')); const trust = { chainId: gen.chain_id, validators: gen.validators };
+    const via = (i, mut) => async (m, p) => { const r = await net.call(i, m, p, 10000); const x = r.result || null; return mut ? mut(m, p, x) : x; };
+    const b64 = (e) => Buffer.from(JSON.stringify(e)).toString('base64');
+    const timed = async (f) => { const t0 = Date.now(); const r = await f(); return { ...r, verifyMs: Date.now() - t0 }; };
+    ev('checkpoint', await net.submit(0, fx.ckptEntry)); ev('revoke', await net.submit(0, fx.revokeEntry(0)));
+    const sub = await net.submit(3, bs[0], 30000); ev('revoked_ballot_via_faulty_node3', sub);           // node 3 claims ok
+    const hon = []; for (const i of [1, 2, 3]) { const r = await net.submit(i % 3, bs[i]); hon.push({ i, r }); ev('honest_ballot', r); }
+    await sleep(2000); await net.waitHeight(0, Math.max(sub.height || 1, ...hon.map((x) => x.r.height || 1)) + 2, 30000);
+    const tx0 = b64(bs[0]); const H = await net.height(0);
+    // A: the voter asks the faulty node itself for a receipt at the height it claimed
+    ev('receipt_from_faulty_node_at_claimed_height', await timed(() => LC.verifyReceipt(trust, via(3), tx0, sub.height)));
+    ev('receipt_from_faulty_node_scan', await timed(() => LC.findAndVerify(trust, via(3), tx0, 1, H)));
+    // B: the voter asks an honest node
+    const recB = await timed(() => LC.findAndVerify(trust, via(0), tx0, 1, H)); ev('receipt_from_honest_node', recB);
+    // C: honest ballots get valid accepting receipts
+    for (const { i, r } of hon) ev('honest_ballot_receipt', { i, ...(await timed(() => LC.verifyReceipt(trust, via(r.node), b64(bs[i]), r.height))) });
+    // D: forgeries by a malicious RPC (served on top of honest node 0's data)
+    const hR = recB.height || sub.height;
+    const flipCode = (m, p, x) => { if (m === 'block_results' && x && x.txs_results) x.txs_results = x.txs_results.map((t) => ({ ...t, code: 0, log: '' })); return x; };
+    ev('forgery_flip_result_code', await LC.verifyReceipt(trust, via(0, flipCode), tx0, hR));
+    const flipBoth = (m, p, x) => { x = flipCode(m, p, x); if (m === 'commit' && x && Number(p.height) === hR + 1) x.signed_header.header.last_results_hash = LC.resultsHash([{ code: 0 }]).toString('hex').toUpperCase(); return x; };
+    ev('forgery_flip_code_and_header', await LC.verifyReceipt(trust, via(0, flipBoth), tx0, hR));
+    const fakeSigs = (m, p, x) => { if (m === 'commit' && x) x.signed_header.commit.signatures = x.signed_header.commit.signatures.map((s) => ({ ...s, signature: Buffer.alloc(64, 7).toString('base64') })); return x; };
+    ev('forgery_bad_signatures', await LC.verifyReceipt(trust, via(0, fakeSigs), tx0, hR));
+    const injectTx = (m, p, x) => { if (m === 'block' && x && Number(p.height) === hR - 1) x.block.data.txs = [...x.block.data.txs, tx0]; return x; };
+    ev('forgery_inject_tx_elsewhere', await LC.verifyReceipt(trust, via(0, injectTx), tx0, hR - 1));
+    const wrongTrust = { chainId: trust.chainId, validators: trust.validators.slice(0, 3) };
+    ev('wrong_trust_root', await LC.verifyReceipt(wrongTrust, via(0), tx0, hR));
+    ev('close', await net.submit(1, fx.closeEntry())); await finish(net, fx, [0, 1, 2], [3, 0, 0]); await net.stopAll();
+  },
 };
 
 (async () => {

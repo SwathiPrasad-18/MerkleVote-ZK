@@ -7,7 +7,8 @@
 - `proxy.js`: per-link TCP proxy for faults (block / delay / reset). Lower-index nodes dial higher-index nodes through the link's proxy.
 - `net.js`: creates n validators with a shared genesis, starts the proxies and processes, and provides an RPC client.
 - `fixture.js`: escrow-mode election with pre-generated proofs.
-- `experiments.js S1..S9`: scenarios (see `research/validation/DISTRIBUTED_TEST_REPORT.md`). `summarize.js` regenerates `results/bft/SUMMARY.md`.
+- `lightclient.js`: voter-side receipt verification trusting only chain_id + genesis validators (header hash, Ed25519 CanonicalVote commit signatures, data_hash, last_results_hash). Used by S10.
+- `experiments.js S1..S10`: scenarios (see `research/validation/DISTRIBUTED_TEST_REPORT.md`). `summarize.js` regenerates `results/bft/SUMMARY.md`.
 
 Run (Linux, Node ≥ 20):
 ```

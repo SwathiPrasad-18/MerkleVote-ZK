@@ -38,3 +38,21 @@ All 9 scenarios pass all five checks. Key measurements:
 - Single host and loopback; "packet loss" approximated by connection resets at the proxy; no WAN latency model.
 - The trustees' release condition uses the auditor replay plus AppHash agreement. Verification of CometBFT commit signatures by the auditor (light client) is not implemented.
 - Only crash, partition, delay, reset, faulty-application and twin-signer faults; no adversarial proposer that reorders transactions, and no view-change stress.
+
+## S10 — light-client receipts (session 9, 2026-11-24; closes the S8 gap)
+S8 showed that a faulty node's RPC can tell a voter "accepted" for a ballot the honest validators rejected. S10 reruns S8 (node 3 runs `--byzantine accept-all`). The voter now verifies a receipt with `bft/lightclient.js`, trusting only chain_id and the genesis validator set. All data comes from ONE untrusted node.
+
+| Check | Result (results/bft/S10.json) |
+|---|---|
+| node 3 RPC response for the revoked ballot | claimed success (code 0, height 6), as in S8 |
+| receipt from node 3 | **no valid receipt** (`no_commit_available`: node 3 halted on AppHash mismatch and has no 2/3-signed h+1 header) |
+| receipt from honest node 0 | verified; code 10 `revoked_nullifier`, accepted = false; 27 ms |
+| honest ballots | 3/3 receipts verified and accepting; 12–13 ms each |
+| forged result code | rejected: `results_hash_mismatch` |
+| forged code + forged header field | rejected: `header_hash_mismatch` |
+| fake signatures | rejected: `insufficient_commit_power` |
+| tx injected into another block | rejected: `data_hash_mismatch` |
+| wrong trust root (3 of 4 validators) | rejected: `unknown_validator_set` |
+
+The verifier's header, vote and results encodings were checked against real CometBFT 0.38.17 commits: valid receipts verify with 3–4 signers.
+**Limits.** The trusted validator set is fixed (no validator-set changes handled). One run. A faulty node can still withhold a receipt (liveness); the voter then asks another node. Receipt verification is sound only if fewer than 1/3 of voting power is Byzantine.
