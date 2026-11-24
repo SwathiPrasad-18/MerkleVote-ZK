@@ -47,7 +47,7 @@ class Election {
     if (!X.checkEscrowPublic(escrow)) throw new Error('invalid escrow');
     const pubs = X.regPublicSignals({ E: this.cfg.electionId, c: commitment, U: escrow.U, ct: escrow.ct, PK: this.cfg.ra.PK });
     if (!(await ZR.verify(this.regVk, pubs, proof))) throw new Error('invalid registration proof');
-    return this.registry.register({ regNo, bioTag, commitment, escrow });
+    return this.registry.register({ regNo, bioTag, commitment, escrow, proof });
   }
   // Revocation: POL signs, RA appends to the CRL and posts decryption shares, the board orders the revoke entry.
   // `opts` lets tests model faulty authorities (members) or a board that never receives the entry (submit: false).
@@ -59,7 +59,7 @@ class Election {
     this.ra.append(req, this.cfg.polPub);
     const shares = this.ra.shares(tg.index, tg.U, opts.members || null);
     const N = X.recoverNullifier({ shares, publicShares: this.cfg.ra.publicShares, t: this.cfg.ra.t, U: tg.U, ct: tg.ct, E: this.cfg.electionId, c: tg.c, ctx: X.raCtx(this.cfg.electionId, tg.index) });
-    const entry = { type: 'revoke', E: String(this.cfg.electionId), index: tg.index, c: tg.c, U: tg.U, ct: tg.ct, logIndex: tg.logIndex, logSize: tg.logSize, inclusion: tg.inclusion, req, shares, N };
+    const entry = { type: 'revoke', E: String(this.cfg.electionId), index: tg.index, c: tg.c, U: tg.U, ct: tg.ct, pd: tg.pd, logIndex: tg.logIndex, logSize: tg.logSize, inclusion: tg.inclusion, req, shares, N };
     if (opts.submit === false) return { ok: true, entry, pending: true };
     return { ...this.cluster.submitRevoke(entry), N, entry };
   }
@@ -71,7 +71,7 @@ class Election {
     const entries = this.cluster.entries(); const partials = []; let info = null;
     for (const t of this.trustees) {
       if (offline.includes(t.index)) continue;
-      const r = await t.decryptShare({ cert, entries, checkpoints: this.registry.checkpoints });
+      const r = await t.decryptShare({ cert, entries, checkpoints: this.registry.checkpoints, issuance: this.cfg.mode === 'escrow' ? this.registry.publicIssuance() : undefined });
       if (!r.ok) { info = info || r; continue; }
       if (badTrustees.includes(t.index)) r.parts[0].d = g.enc(g.add(g.dec(r.parts[0].d), g.G)); // corrupt partial to test detection
       partials.push(r); info = r;
@@ -83,8 +83,8 @@ class Election {
     this.phase = 'tallied'; return { ok: true, ...this.tally };
   }
   // Public verifier: needs only public data (config, checkpoints, certificate, log entries, tally transcript).
-  static async verifyPublic({ cfg, vk, replicaPubs, quorum, checkpoints, cert, entries, tally }) {
-    const a = await auditBallotLog({ cfg, vk, cert, entries, replicaPubs, quorum, checkpoints });
+  static async verifyPublic({ cfg, vk, replicaPubs, quorum, checkpoints, cert, entries, tally, issuance }) {
+    const a = await auditBallotLog({ cfg, vk, cert, entries, replicaPubs, quorum, checkpoints, issuance });
     if (!a.ok) return a;
     if (JSON.stringify(a.aggregate) !== JSON.stringify(tally.aggregate)) return { ok: false, reason: 'aggregate_mismatch' };
     const res = combineTally({ cfg, aggregate: a.aggregate, partials: tally.partials, rootHex: cert.rootHex });

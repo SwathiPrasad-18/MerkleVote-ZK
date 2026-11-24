@@ -50,7 +50,7 @@ class App {
     if (m === 'GET' && p.startsWith('/api/board/inclusion/')) { const i = Number(p.split('/').pop()); const b = e.cluster.leader.board; if (!(i >= 0 && i < b.entries.length)) { const er = new Error('out of range'); er.status = 404; throw er; } return { index: i, size: b.entries.length, root: b.root(), proof: b.inclusion(i), leafHash: Buffer.from(b.leafHashes[i]).toString('hex') }; }
     if (m === 'GET' && p === '/api/tally') { if (!e.tally) return { ready: false }; return { ready: true, counts: e.tally.counts, candidates: e.cfg.candidates, accepted: e.tally.accepted, rejected: e.tally.rejected.length, usedTrustees: e.tally.usedTrustees }; }
     if (m === 'GET' && p === '/api/audit') { if (!e.tally) return { ok: false, reason: 'not_tallied' }; const cert = e.cluster.certs[e.cluster.certs.length - 1];
-      const r = await Election.verifyPublic({ cfg: e.cfg, vk: e.vk, replicaPubs: e.cluster.replicaPubs(), quorum: e.cluster.q, checkpoints: e.registry.checkpoints, cert, entries: e.cluster.entries(), tally: e.tally }); return r; }
+      const r = await Election.verifyPublic({ cfg: e.cfg, vk: e.vk, replicaPubs: e.cluster.replicaPubs(), quorum: e.cluster.q, checkpoints: e.registry.checkpoints, cert, entries: e.cluster.entries(), tally: e.tally, issuance: e.cfg.mode === 'escrow' ? e.registry.publicIssuance() : undefined }); return r; }
     if (m === 'GET' && p === '/api/export') return { config: e.cfg, vk: e.vk, replicaPubs: e.cluster.replicaPubs(), quorum: e.cluster.q, checkpoints: e.registry.checkpoints, cert: e.cluster.certs[e.cluster.certs.length - 1] || null, entries: e.cluster.entries(), tally: e.tally };
 
     if (m === 'POST' && p === '/api/vote') return this.serial(async () => {

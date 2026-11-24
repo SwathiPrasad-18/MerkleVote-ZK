@@ -54,7 +54,7 @@ function validateSync(cfg, s, e) {
       if (s.revokedIdx.has(e.index)) return { ok: false, reason: 'already_revoked' };
       // bind (index, c, escrow) to the registration log of an activated checkpoint
       const cp = s.ckpts.find((x) => x.logSize === e.logSize); if (!cp) return { ok: false, reason: 'unknown_registry_size' };
-      const lf = LOG.leafH(Buffer.from(issueRecord(e.index, e.c, { U: e.U, ct: e.ct })));
+      const lf = LOG.leafH(Buffer.from(issueRecord(e.index, e.c, { U: e.U, ct: e.ct, pd: e.pd })));
       if (!LOG.verifyInclusion(lf, e.logIndex, e.logSize, (e.inclusion || []).map((x) => Buffer.from(x, 'hex')), Buffer.from(cp.Lhex, 'hex'))) return { ok: false, reason: 'escrow_not_registered' };
       const N = X.recoverNullifier({ shares: e.shares, publicShares: cfg.ra.publicShares, t: cfg.ra.t, U: e.U, ct: e.ct, E: cfg.electionId, c: e.c, ctx: X.raCtx(cfg.electionId, e.index) });
       if (N === null) return { ok: false, reason: 'insufficient_valid_shares' };

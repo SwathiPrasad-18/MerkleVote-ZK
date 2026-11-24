@@ -16,7 +16,7 @@ async function enrol(e, i) {
   v.setIndex((await e.registerEscrow({ regNo: 'R' + i, bioTag: 'T' + i, commitment: reg.commitment, escrow: reg.escrow, proof: reg.proof })).index);
   return v;
 }
-const pub = (e, cert, tally) => ({ cfg: e.cfg, vk: e.vk, replicaPubs: e.cluster.replicaPubs(), quorum: e.cluster.q, cert, entries: e.cluster.entries(), tally });
+const pub = (e, cert, tally) => ({ cfg: e.cfg, vk: e.vk, replicaPubs: e.cluster.replicaPubs(), quorum: e.cluster.q, cert, entries: e.cluster.entries(), tally, issuance: e.registry.publicIssuance() });
 const allAppend = (e, entry) => e.cluster.replicas.forEach((r) => r.board._append(entry));
 const polSign = (e, req) => ({ ...req, sig: g.bytesToHex(ed25519.sign(new TextEncoder().encode(SM.reqMessage(e.cfg.electionId, req)), g.hexToBytes(e.polKey))) });
 
@@ -100,4 +100,37 @@ test('ESC-07 offline voter: witness from epoch 1 still valid after 3 epochs of a
   assert.ok(e.revoke('R1').ok); assert.ok(e.revoke('R11').ok);
   const r = await e.cluster.submit(await vs[0].vote(0)); assert.ok(r.ok, r.reason); assert.equal(vs[0].syncs, 1);
   assert.equal(e.registry.latest().epoch, 4);
+});
+
+// Gaps G1/G2 (found while writing the RLA proof): a CORRUPT REGISTRAR skips the REG check.
+test('ESC-08 corrupt registrar gives a voter an escrow that does not encrypt its nullifier: revocation is ineffective, but audit and trustees fail closed', async () => {
+  const e = await Election.create({ candidates: ['A', 'B', 'C'], depth: 10, mode: 'escrow' });
+  const v = await RFVoter.create(); const w = await RFVoter.create(); const regW = await w.registration(e.cfg);
+  // registrar bypasses registerEscrow (no REG check) and pairs v's commitment with w's escrow + proof
+  v.setIndex(e.registry.register({ regNo: 'R0', bioTag: 'T0', commitment: v.commitment.toString(), escrow: regW.escrow, proof: regW.proof }).index);
+  const h = await enrol(e, 1);
+  e.openOrAdvance(); const view = e.publicView(); v.sync(view); h.sync(view);
+  const rv = e.revoke('R0', 'ineligible'); assert.ok(rv.ok, 'board accepts the revoke: shares decrypt the (wrong) escrow consistently');
+  assert.ok((await e.cluster.submit(await v.vote(0))).ok, 'the "revoked" voter still votes: RLA is broken at the board');
+  assert.ok((await e.cluster.submit(await h.vote(1))).ok);
+  const cert = await e.close();
+  const a = await Election.verifyPublic(pub(e, cert, {})); assert.equal(a.ok, false); assert.match(a.reason, /^issuance_invalid_registration_proof_0$/);
+  const t = await e.finalize(); assert.equal(t.ok, false); assert.match(t.reason, /^issuance_invalid_registration_proof_0$/);
+});
+
+test('ESC-09 corrupt registrar activates a leaf that is not in the issuance log: audit fails (tree_root_mismatch)', async () => {
+  const { e, vs } = await setup(2); e.registry.tree.setLeaf(7, 123456789n);        // phantom credential
+  e.openOrAdvance(); const view = e.publicView(); view.leaves = view.leaves.slice(); while (view.leaves.length < 8) view.leaves.push('0'); view.leaves[7] = '123456789'; // registrar publishes leaves consistent with its root
+  vs.forEach((v) => assert.ok(v.sync(view))); assert.ok((await e.cluster.submit(await vs[0].vote(0))).ok);
+  const cert = await e.close(); const a = await Election.verifyPublic(pub(e, cert, {}));
+  assert.equal(a.ok, false); assert.match(a.reason, /^issuance_tree_root_mismatch_epoch_1$/);
+});
+
+test('ESC-10 issuance data withheld or altered: audit fails closed', async () => {
+  const { e, vs } = await setup(2); e.openOrAdvance(); vs.forEach((v) => v.sync(e.publicView()));
+  assert.ok((await e.cluster.submit(await vs[0].vote(0))).ok); const cert = await e.close();
+  const p = pub(e, cert, {});
+  assert.match((await Election.verifyPublic({ ...p, issuance: undefined })).reason, /^issuance_log_missing$/);
+  const recs = p.issuance.records.slice(); recs[1] = recs[1].replace(/\|[0-9a-f]{64}$/, '|' + '0'.repeat(64));
+  assert.match((await Election.verifyPublic({ ...p, issuance: { ...p.issuance, records: recs } })).reason, /^issuance_log_root_mismatch_epoch_1$/);
 });
