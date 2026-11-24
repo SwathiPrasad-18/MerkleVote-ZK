@@ -1,6 +1,9 @@
 # AGENT_STATE — MerkleVote-RF
 
-## Current phase (session 7, 2026-11-24)
+## Current phase (session 8, 2026-11-24)
+Manuscript draft written (Claude Docs artifact https://claude.ai/artifact/9R4oEbSMHSKvMvR84GGJoR) with diagram + 2 charts; research/publication/{CLAIM_TO_EVIDENCE_MATRIX, MANUSCRIPT_READINESS, JISA_SUBMISSION_CHECKLIST}.md. Verdict: NOT READY (proofs are sketches, dev keys, no circuit analysis, author items, literature gaps, JISA limits unverified, artifact not pushed).
+
+## Previous phase (session 7)
 Step 8 DONE (first full campaign): E1 circuits (n=30, depths 10-20, B0 vs ESC + REG), E2 offline-voter/churn simulation (30 seeds, 3 depths x 4 rates x 4 patterns x m=1..1000), E3 per-entry board/audit costs (n=30), E4 5 repeated CometBFT runs. Stats with bootstrap CIs (bench/rf/stats.js -> results/bench/TABLES.md, STATS.json), figures (bench/rf/figures.py -> results/figures/), reports in research/experiments/. Headline: ESC proving cost = B0 within CI; ESC offline voter downloads 0 B vs B0 3.3 MB/epoch at depth 20, 1%; revocation activation ~2.9 s on BFT; revocation validation 339 ms (JS BabyJubJub) is the main cost. ELIG v2 keys for depths 14/17/20 added in build/rf/.
 Next: claim-to-evidence matrix + manuscript draft; security proofs; light-client receipt check; circomspect; faster BabyJubJub; private-witness-update baseline; independent review.
 
