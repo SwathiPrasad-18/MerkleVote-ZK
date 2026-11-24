@@ -1,4 +1,4 @@
-# Security properties (DRAFT definitions — proofs not yet written)
+# Security properties (definitions; proofs in SECURITY_PROOFS.md — unreviewed)
 
 Notation: `L = (e_1..e_n)` finalised EBL, `σ_p` state after p entries, `Valid(σ, e)` the public acceptance predicate, `Counted(L, pol)` the set of ballots the tally includes under historical policy `pol ∈ {RETAIN, EXCLUDE}`.
 
@@ -20,4 +20,4 @@ Revoking voter v in election E reveals `N_E(v)` only; for E' ≠ E, `N_{E'}(v)` 
 ## Retained from the baseline
 Ballot secrecy (< t trustees), ballot well-formedness, election-scoped uniqueness, tally correctness, log append-only consistency.
 
-Proof status for all items: **not proven**. Symbolic/state-machine checks planned in TLA+ (ordering invariants only; they do not prove the cryptography).
+Proof status: pen-and-paper reductions in SECURITY_PROOFS.md (AGM+ROM, honest CRS assumed, NOT independently reviewed).

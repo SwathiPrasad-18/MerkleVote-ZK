@@ -1,6 +1,6 @@
 # AGENT_STATE — MerkleVote-RF
 
-> Session 9 (2026-11-24): prior-art searches done (novelty narrowed); circomspect + binding tests; light-client receipts + S10. Next: game-based proofs (task #15). Nothing pushed.
+> Session 9 (2026-11-24): prior-art searches done (novelty narrowed); circomspect + binding tests; light-client receipts + S10; proofs v1 found and fixed G1 (tree vs log), G2 (unverifiable REG), G3 (RA decryption oracle). 33/33 tests. Nothing pushed.
 
 ## Current phase (session 8, 2026-11-24)
 Manuscript draft written (Claude Docs artifact https://claude.ai/artifact/9R4oEbSMHSKvMvR84GGJoR) with diagram + 2 charts; research/publication/{CLAIM_TO_EVIDENCE_MATRIX, MANUSCRIPT_READINESS, JISA_SUBMISSION_CHECKLIST}.md. Verdict: NOT READY (proofs are sketches, dev keys, no circuit analysis, author items, literature gaps, JISA limits unverified, artifact not pushed).
