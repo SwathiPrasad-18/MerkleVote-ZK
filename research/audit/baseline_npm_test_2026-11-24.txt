@@ -1,0 +1,84 @@
+
+> merklevote-zk@1.0.0 test
+> node --test --test-concurrency=1 tests/*.test.js
+
+TAP version 13
+# Subtest: ballot proofs accept valid ballots and reject malformed ones
+ok 1 - ballot proofs accept valid ballots and reject malformed ones
+  ---
+  duration_ms: 285.090703
+  type: 'test'
+  ...
+# Subtest: dealer-free DKG + threshold decryption recovers the tally
+ok 2 - dealer-free DKG + threshold decryption recovers the tally
+  ---
+  duration_ms: 906.752743
+  type: 'test'
+  ...
+# Subtest: DKG disqualifies dealers with bad shares or bad proofs of knowledge
+ok 3 - DKG disqualifies dealers with bad shares or bad proofs of knowledge
+  ---
+  duration_ms: 101.681851
+  type: 'test'
+  ...
+# Subtest: end-to-end: correct tally, public verification, no plaintext on board
+ok 4 - end-to-end: correct tally, public verification, no plaintext on board
+  ---
+  duration_ms: 7856.254105
+  type: 'test'
+  ...
+# ERROR:  4 Error in template MVZK_214 line: 56
+# Subtest: attacks: double vote, forged ballot swap, wrong election, malformed ballot, unregistered voter
+ok 5 - attacks: double vote, forged ballot swap, wrong election, malformed ballot, unregistered voter
+  ---
+  duration_ms: 3674.766149
+  type: 'test'
+  ...
+# Subtest: revocation: revoked voter cannot vote, stale-checkpoint proofs rejected, honest voters refresh via delta
+ok 6 - revocation: revoked voter cannot vote, stale-checkpoint proofs rejected, honest voters refresh via delta
+  ---
+  duration_ms: 1950.569526
+  type: 'test'
+  ...
+# Subtest: registry: duplicate person / registration number rejected
+ok 7 - registry: duplicate person / registration number rejected
+  ---
+  duration_ms: 255.756228
+  type: 'test'
+  ...
+# Subtest: board replicas: tolerate f faults; equivocating replica cannot block or forge; no quorum with f+1 down
+ok 8 - board replicas: tolerate f faults; equivocating replica cannot block or forge; no quorum with f+1 down
+  ---
+  duration_ms: 2084.132516
+  type: 'test'
+  ...
+# Subtest: board: no quorum when more than f replicas are down
+ok 9 - board: no quorum when more than f replicas are down
+  ---
+  duration_ms: 966.436192
+  type: 'test'
+  ...
+# Subtest: trustees: threshold liveness, bad partial detection, finalization binding
+ok 10 - trustees: threshold liveness, bad partial detection, finalization binding
+  ---
+  duration_ms: 6245.096577
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 24827.800336
+npm notice
+npm notice New major version of npm available! 10.9.9 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+real	0m25.243s
+user	0m35.568s
+sys	0m1.077s

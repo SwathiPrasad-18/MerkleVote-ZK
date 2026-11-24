@@ -1,0 +1,64 @@
+# AGENT_STATE — MerkleVote-RF
+
+## Current phase
+Session 2 (2026-11-24): Phase 1 novelty gate = **conditional pass** for H1+H2 (see research/novelty/NOVELTY_HYPOTHESES.md). Phase 2 protocol spec v0.1 drafted (research/protocol/). No code changed yet.
+
+## Baseline
+- `D:\Merkle\MerkleVote-ZK-system\mv` — no git. Integrity manifest: `research/audit/BASELINE_MANIFEST.sha256` (digest `4f8b8243…53f4`). **Not modified.**
+- `D:\Merkle\Merkle-Vote-main` = byte-identical copy of `mv/legacy/` (Flask/R307 prototype).
+- No research branch exists: the folders are not git repositories and the GitHub repo is not reachable without credentials.
+
+## Files created this session (all under `D:\Merkle\MerkleVote-RF\`)
+research/audit/{IMPLEMENTATION_AUDIT, CLAIM_TO_CODE_MATRIX, TEST_INVENTORY, DEPENDENCY_AUDIT, BASELINE_RESULTS}.md, BASELINE_MANIFEST.sha256, baseline_npm_test_2026-11-24.txt, probes/probe.test.js, probes/probe_output_2026-11-24.txt; research/novelty/PRIOR_ART_STATUS.md; this file.
+
+## Tests executed
+- `npm test` on an untouched copy: 10/10 pass.
+- `node --test research/audit/probes/probe.test.js`: 6/6 pass (each pass confirms a weakness: F-01, F-02, F-03, F-04, F-09; P2 confirms correct behaviour).
+- Not run: `npm run test:ui`, `npm run bench`.
+
+## Tests failed
+None.
+
+## Benchmark status
+Existing numbers (`bench/results.json`, 2026-11-20, Xeon) are from an unknown machine → unreproduced. No new benchmark run.
+
+## Unresolved security questions
+1. How to revoke a blind-issued ticket without linkage (no issuance protocol exists yet).
+2. In-flight ballot semantics at checkpoint activation and at election close.
+3. Which BFT implementation to adopt (CometBFT? a BFT-SMaRt-style library?) and how activation is expressed as a transaction.
+4. DKG replacement (Pedersen/GJKR) for ristretto255.
+
+## Research uncertainties
+RFB novelty is doubtful (Semaphore root window; on-chain census in DAVINCI and Emami). Must read DAVINCI and Emami in full before the gate.
+
+## Blockers needing the user
+1. Access to `SwathiPrasad-18/Merkle-Vote` (make it readable, or say whether the ZK code was ever pushed).
+2. The manuscript `MerkleVote-ZK_JISA_revised_draft(1).docx` and the action-plan `.xlsx`.
+3. Permission to turn the ZK folder into a git repository (git needs file-deletion rights in the connected folder), or a decision to work on a separate clone.
+4. Access to VTI Working Draft 0.2.0 and any paywalled papers (TIFS, IEEE Access, JISA full texts).
+
+## Session 2 additions
+- research/novelty/{PRIOR_ART_REPORT, COMPARISON_MATRIX, OPEN_RESEARCH_GAPS, NOVELTY_HYPOTHESES}.md, REFERENCES.bib
+- research/protocol/{SYSTEM_MODEL, THREAT_MODEL, SECURITY_PROPERTIES, RFB_SPECIFICATION, PROTOCOL_FALSIFICATION_CRITERIA, IMPLEMENTATION_PLAN}.md
+- Decision: original RFB alone = incremental (ledger ordering + Semaphore root window already exist). Chosen direction: witness-free revocation-linearizable acceptance via escrowed election-scoped nullifiers over a monotone issuance tree (H1) + formal RLA and audited ordering (H2).
+- Remaining falsification searches before coding: World ID 4.0 OPRF nullifier recomputation, Erdmanis 2026, UQ-Vote, DAVINCI census section, Küsters/Culnane bulletin-board models, D-NTAT, BAAR, Spadafora, AnonCreds v2.
+
+## Next exact actions (superseded list below kept for history)
+1. Finish remaining falsification searches; if H1 survives, freeze spec v0.1 → v0.2.
+2. Get user approval for git (deletion permission) and Docker availability.
+3. Execute IMPLEMENTATION_PLAN steps 0–5.
+
+## Next exact actions (session 1)
+1. Read the DAVINCI ePrint 2026/2282 full text (census/state transitions), Emami et al. (JISA), and the Semaphore V4 root-history code; then decide on RFB.
+2. Search items 2, 5, 6, 7, 9, 12, 14 and record the bibliographic data in `REFERENCES.bib`.
+3. Build `COMPARISON_MATRIX.md` (20 dimensions) from full texts only.
+4. Write `OPEN_RESEARCH_GAPS.md` and `NOVELTY_HYPOTHESES.md` with falsification criteria; pass or fail the gate.
+5. After the user's go-ahead: `git init` the baseline, commit, create `research/merkelevote-rf`.
+
+## Commands to continue
+```
+cd D:\Merkle\MerkleVote-ZK-system\mv
+npm test
+node --test ..\..\MerkleVote-RF\research\audit\probes\probe.test.js
+sha256sum -c ..\..\MerkleVote-RF\research\audit\BASELINE_MANIFEST.sha256   # from inside mv/, in a POSIX shell
+```

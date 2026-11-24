@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: P1 RLA gap: ballot from a REVOKED credential under the retired checkpoint, appended after activation, passes public audit
+ok 1 - P1 RLA gap: ballot from a REVOKED credential under the retired checkpoint, appended after activation, passes public audit
+  ---
+  duration_ms: 3467.202371
+  type: 'test'
+  ...
+# Subtest: P2 reattachment: fresh VALID ballot + recomputed B + old eligibility proof is rejected
+ok 2 - P2 reattachment: fresh VALID ballot + recomputed B + old eligibility proof is rejected
+  ---
+  duration_ms: 1242.402939
+  type: 'test'
+  ...
+# Subtest: P3 recovery adopts a peer checkpoint WITHOUT verifying it
+ok 3 - P3 recovery adopts a peer checkpoint WITHOUT verifying it
+  ---
+  duration_ms: 277.913251
+  type: 'test'
+  ...
+# Subtest: P4 auditor accepts two different certified checkpoints for the SAME epoch (no fork detection)
+ok 4 - P4 auditor accepts two different certified checkpoints for the SAME epoch (no fork detection)
+  ---
+  duration_ms: 1268.335053
+  type: 'test'
+  ...
+# Subtest: P5 cluster reports acceptance with only f+1 (=2 of 4) replicas accepting; replica state diverges
+ok 5 - P5 cluster reports acceptance with only f+1 (=2 of 4) replicas accepting; replica state diverges
+  ---
+  duration_ms: 1138.482171
+  type: 'test'
+  ...
+# Subtest: P6 ballot with identity c1 (r = 0, plaintext vote visible) passes ballot validity
+ok 6 - P6 ballot with identity c1 (r = 0, plaintext vote visible) passes ballot validity
+  ---
+  duration_ms: 324.459547
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12012.138192
