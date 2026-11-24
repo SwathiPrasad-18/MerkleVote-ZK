@@ -1,5 +1,31 @@
 # AGENT_STATE — MerkleVote-RF
 
+## Current phase (session 3, 2026-11-24)
+Implementation steps 1-2 DONE on branch `research/merkelevote-rf` in `D:\Merkle\MerkleVote-ZK-repo` (clone of github.com/SwathiPrasad-18/MerkleVote-ZK; GitHub holds only README.md, commits f640147, 0ffc779).
+- `6cd7aaa` baseline import (tag `baseline-local-2026-11-20`, local only)
+- `afd86d1` research documents
+- `9c19451` steps 1-2 (shared state machine, ordered checkpoints, fail-closed audit, 2f+1 commit, verified recovery, r=0 rejection)
+- npm test: 19/19 pass (research/validation/npm_test_after_step1-2.txt)
+- NOTHING has been pushed. Pushing makes the branch public: needs explicit user approval.
+- Docker: installed on the user's Windows host, NOT reachable from the device_bash VM. Step 7 needs the user to run docker commands, or a different arrangement.
+- File deletion permission granted for D:\Merkle (session-scoped) for git.
+
+## Next exact actions
+1. Step 3: circuits REG (escrow of N under BabyJubJub hashed-ElGamal, rho 250-bit) and ELIG v2 (domain-separated leaf, issuance-root checkpoint), as a second mode next to the baseline B0.
+2. Step 4: RA threshold key on BabyJubJub + DLEQ shares, CRL; `revoke` entry type in src/statemachine.js; monotone issuance tree for mode B2.
+3. Step 5: auditor v2 + attack suite for revocation (duplicate, wrong N, censorship detected at close).
+4. Then TLA+ (step 6), BFT (step 7), experiments (step 8).
+
+## Commands
+```
+cd D:\Merkle\MerkleVote-ZK-repo && git checkout research/merkelevote-rf
+npm test
+MV_ROOT=. node --test research/audit/probes/probe.test.js   # historical probes; P1,P3,P5,P6 now fail by design
+```
+
+---
+# History (sessions 1-2)
+
 ## Current phase
 Session 2 (2026-11-24): Phase 1 novelty gate = **conditional pass** for H1+H2 (see research/novelty/NOVELTY_HYPOTHESES.md). Phase 2 protocol spec v0.1 drafted (research/protocol/). No code changed yet.
 
