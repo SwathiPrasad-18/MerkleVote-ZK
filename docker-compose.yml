@@ -1,0 +1,70 @@
+# MerkleVote-RF pilot: `docker compose up -d` (see deploy/README.md).
+# All state lives in ./pilot-data on the host: back it up; never commit it.
+name: merklevote-rf
+
+x-validator: &validator
+  image: merklevote-rf:latest
+  pull_policy: never          # built locally by `docker compose build`, never pulled
+  restart: unless-stopped
+  command: ["/app/deploy/node-entry.sh"]
+  depends_on:
+    setup: { condition: service_completed_successfully }
+  networks: [chain]
+  healthcheck:
+    test: ["CMD", "curl", "-fsS", "http://127.0.0.1:26657/status"]
+    interval: 10s
+    timeout: 5s
+    retries: 12
+
+services:
+  setup:                      # one-time: keys, election, validators, TLS. Exits immediately if already done.
+    build: .
+    image: merklevote-rf:latest
+    command: ["node", "deploy/setup.js"]
+    environment:
+      ELECTION_NAME: ${ELECTION_NAME:-Pilot Election}
+      CANDIDATES: ${CANDIDATES:-Alice,Bob,Carol}
+      DEPTH: ${DEPTH:-10}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      TLS_HOSTS: ${TLS_HOSTS:-}
+      PTAU_FILE: ${PTAU_FILE:-}
+    volumes:
+      - ./pilot-data/keys:/app/build/rf
+      - ./pilot-data/secrets:/secrets
+      - ./pilot-data/shared:/shared
+      - ./pilot-data/nodes:/nodes
+      - ./pilot-data/ptau:/ptau:ro
+
+  node0: { <<: *validator, hostname: node0, volumes: ["./pilot-data/nodes/node0:/data/node", "./pilot-data/shared:/shared:ro"] }
+  node1: { <<: *validator, hostname: node1, volumes: ["./pilot-data/nodes/node1:/data/node", "./pilot-data/shared:/shared:ro"] }
+  node2: { <<: *validator, hostname: node2, volumes: ["./pilot-data/nodes/node2:/data/node", "./pilot-data/shared:/shared:ro"] }
+  node3: { <<: *validator, hostname: node3, volumes: ["./pilot-data/nodes/node3:/data/node", "./pilot-data/shared:/shared:ro"] }
+
+  coordinator:                # registrar desk, committee, POL, RA, trustees + the web app (HTTPS)
+    image: merklevote-rf:latest
+    pull_policy: never
+    restart: unless-stopped
+    command: ["node", "deploy/coordinator.js"]
+    depends_on:
+      setup: { condition: service_completed_successfully }
+      node0: { condition: service_started }
+      node1: { condition: service_started }
+      node2: { condition: service_started }
+      node3: { condition: service_started }
+    environment:
+      CHAIN_RPC: http://node0:26657,http://node1:26657,http://node2:26657,http://node3:26657
+      TLS_CERT: /secrets/tls/server.crt
+      TLS_KEY: /secrets/tls/server.key
+      PORT: "8443"
+    ports:
+      - "${HTTPS_PORT:-8443}:8443"
+    volumes:
+      - ./pilot-data/keys:/app/build/rf:ro
+      - ./pilot-data/secrets:/secrets:ro
+      - ./pilot-data/shared:/shared:ro
+      - ./pilot-data/coordinator:/data/coordinator
+    networks: [chain, public]
+
+networks:
+  chain: { internal: true }   # validators are not reachable from the LAN
+  public: {}

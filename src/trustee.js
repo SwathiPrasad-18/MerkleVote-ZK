@@ -10,9 +10,12 @@ const { verifyCert, entryLeaf } = require('./board'); const SM = require('./stat
 // machine the replicas run (src/statemachine.js) and FAILS CLOSED on the first entry that was not acceptable at its
 // position (e.g. a ballot under a checkpoint retired earlier in the log, a forked checkpoint, an entry after close).
 // `checkpoints` is accepted for API compatibility but ignored: the checkpoints that count are the ones ordered in the log.
-async function auditBallotLog({ cfg, vk, cert, entries, replicaPubs, quorum, verifyElig = true, issuance }) {
-  if (!verifyCert(cert, replicaPubs, quorum)) return { ok: false, reason: 'bad_log_certificate' };
-  if (!cert.closed) return { ok: false, reason: 'log_not_closed' };
+// `anchor` = { rootHex } of a log root the caller has authenticated itself (CometBFT: the AppHash in a header signed by
+// > 2/3 of the genesis validators, deploy/chain.js). It replaces the in-process board certificate.
+async function auditBallotLog({ cfg, vk, cert, entries, replicaPubs, quorum, verifyElig = true, issuance, anchor, regVk }) {
+  if (anchor) cert = { size: entries.length, rootHex: String(anchor.rootHex).toLowerCase(), closed: true };
+  else { if (!verifyCert(cert, replicaPubs, quorum)) return { ok: false, reason: 'bad_log_certificate' };
+    if (!cert.closed) return { ok: false, reason: 'log_not_closed' }; }
   if (entries.length !== cert.size) return { ok: false, reason: 'size_mismatch' };
   const leaves = entries.map(entryLeaf);
   const root = Buffer.from(LOG.MTH(leaves, 0, leaves.length)).toString('hex');
@@ -29,7 +32,7 @@ async function auditBallotLog({ cfg, vk, cert, entries, replicaPubs, quorum, ver
     }
   }
   if (cfg.mode === 'escrow') {   // fail closed: the issuance log must be public and every escrow must carry a valid REG proof
-    const ia = await auditIssuance({ cfg, issuance, checkpoints: entries.filter((x) => x.type === 'checkpoint').map((x) => x.ckpt) });
+    const ia = await auditIssuance({ cfg, issuance, regVk, checkpoints: entries.filter((x) => x.type === 'checkpoint').map((x) => x.ckpt) });
     if (!ia.ok) return { ok: false, reason: 'issuance_' + ia.reason };
   }
   if (!agg) agg = Array.from({ length: nC }, () => ({ c1: g.O, c2: g.O }));
@@ -38,9 +41,10 @@ async function auditBallotLog({ cfg, vk, cert, entries, replicaPubs, quorum, ver
 
 class Trustee {
   constructor({ index, share, cfg, vk, replicaPubs, quorum }) { this.index = index; this.share = share; this.cfg = cfg; this.vk = vk; this.replicaPubs = replicaPubs; this.quorum = quorum; this.releasedRoot = null; }
-  async decryptShare({ cert, entries, checkpoints, issuance }) {
+  async decryptShare({ cert, entries, checkpoints, issuance, anchor }) {
+    if (anchor) cert = { size: entries.length, rootHex: String(anchor.rootHex).toLowerCase(), closed: true };
     if (this.releasedRoot && this.releasedRoot !== cert.rootHex) return { ok: false, reason: 'already_released_for_different_log' };
-    const a = await auditBallotLog({ cfg: this.cfg, vk: this.vk, cert, entries, replicaPubs: this.replicaPubs, quorum: this.quorum, checkpoints, issuance });
+    const a = await auditBallotLog({ cfg: this.cfg, vk: this.vk, cert, entries, replicaPubs: this.replicaPubs, quorum: this.quorum, checkpoints, issuance, anchor });
     if (!a.ok) return a;
     this.releasedRoot = cert.rootHex;
     const ctx = 'dec|' + this.cfg.electionId + '|' + cert.rootHex;

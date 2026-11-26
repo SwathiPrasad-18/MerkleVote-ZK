@@ -227,7 +227,7 @@ const scenarios = {
     const hR = recB.height || sub.height;
     const flipCode = (m, p, x) => { if (m === 'block_results' && x && x.txs_results) x.txs_results = x.txs_results.map((t) => ({ ...t, code: 0, log: '' })); return x; };
     ev('forgery_flip_result_code', await LC.verifyReceipt(trust, via(0, flipCode), tx0, hR));
-    const flipBoth = (m, p, x) => { x = flipCode(m, p, x); if (m === 'commit' && x && Number(p.height) === hR + 1) x.signed_header.header.last_results_hash = LC.resultsHash([{ code: 0 }]).toString('hex').toUpperCase(); return x; };
+    const flipBoth = (m, p, x) => { x = flipCode(m, p, x); if (m === 'commit' && x && Number(p.height) === hR + 1) x.signed_header.header.last_results_hash = LC.toHex(LC.resultsHash([{ code: 0 }])); return x; };
     ev('forgery_flip_code_and_header', await LC.verifyReceipt(trust, via(0, flipBoth), tx0, hR));
     const fakeSigs = (m, p, x) => { if (m === 'commit' && x) x.signed_header.commit.signatures = x.signed_header.commit.signatures.map((s) => ({ ...s, signature: Buffer.alloc(64, 7).toString('base64') })); return x; };
     ev('forgery_bad_signatures', await LC.verifyReceipt(trust, via(0, fakeSigs), tx0, hR));

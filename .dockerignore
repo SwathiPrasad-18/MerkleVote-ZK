@@ -1,0 +1,10 @@
+node_modules
+bft/node_modules
+build
+data
+pilot-data
+results
+research
+papers
+.git
+*.log

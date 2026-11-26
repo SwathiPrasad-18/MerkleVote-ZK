@@ -1,0 +1,21 @@
+:root { --bg: #f7f7f5; --fg: #1d1d1b; --muted: #6b6b66; --line: #ddddd6; --accent: #2f5d8a; --good: #2e7d4f; --bad: #b3261e; --card: #fff; }
+@media (prefers-color-scheme: dark) { :root { --bg: #161615; --fg: #ececea; --muted: #9a9a93; --line: #33332f; --accent: #8fb6dc; --good: #7cc79a; --bad: #f08a80; --card: #1f1f1d; } }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--fg); }
+header, main, nav { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+header { padding-top: 24px; } h1 { font-size: 1.5rem; margin: 0 0 4px; } h2 { font-size: 1.15rem; margin: 20px 0 8px; } h3 { margin: 0 0 8px; font-size: 1.05rem; }
+nav { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+nav button { background: transparent; color: var(--fg); border: 1px solid var(--line); }
+nav button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+button { font: inherit; padding: 8px 14px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+button:disabled { opacity: .5; cursor: wait; } button.danger { background: transparent; color: var(--bad); border-color: var(--bad); }
+input { font: inherit; padding: 7px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--fg); max-width: 100%; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin: 16px 0; }
+.muted { color: var(--muted); } .good { color: var(--good); } .err { color: var(--bad); } .warn { color: var(--bad); font-size: .9rem; }
+.mono { font-family: ui-monospace, Menlo, Consolas, monospace; } .small { font-size: .85rem; word-break: break-all; }
+.code { font: 700 2.4rem/1.2 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .25em; margin: 8px 0; }
+.choice { display: block; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; margin: 6px 0; background: var(--card); cursor: pointer; }
+.bar { display: grid; grid-template-columns: 8rem 1fr 3rem; align-items: center; gap: 8px; margin: 6px 0; }
+.bar i { display: block; height: 14px; background: var(--accent); border-radius: 3px; width: 0; } .bar b { text-align: right; }
+.req { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.trust { font-size: .92rem; }

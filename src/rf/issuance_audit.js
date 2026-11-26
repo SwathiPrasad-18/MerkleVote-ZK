@@ -7,9 +7,9 @@
 const g = require('../crypto/group'); const M = require('../merkle'); const LOG = require('../log');
 const X = require('./escrow'); const ZR = require('./zkrf');
 let regVk = null;
-async function auditIssuance({ cfg, issuance, checkpoints }) {
+async function auditIssuance({ cfg, issuance, checkpoints, regVk: givenVk }) {
   if (!issuance || !Array.isArray(issuance.records) || !issuance.proofs) return { ok: false, reason: 'log_missing' };
-  await M.ready(); regVk = regVk || ZR.loadVk('mvrf_reg');
+  await M.ready(); const vkReg = givenVk || (regVk = regVk || ZR.loadVk('mvrf_reg'));
   const recs = issuance.records; const parsed = [];
   for (let k = 0; k < recs.length; k++) {
     const f = String(recs[k]).split('|'); if (f[0] !== 'issue' || f.length !== 7) return { ok: false, reason: `bad_record_${k}` };
@@ -27,7 +27,7 @@ async function auditIssuance({ cfg, issuance, checkpoints }) {
       if (!proof || g.sha256Hex(g.canon(proof)) !== p.pd) return { ok: false, reason: `proof_digest_mismatch_${p.index}` };
       if (!X.checkEscrowPublic({ U: p.U, ct: p.ct })) return { ok: false, reason: `invalid_escrow_${p.index}` };
       const pubs = X.regPublicSignals({ E: cfg.electionId, c: p.c, U: p.U, ct: p.ct, PK: cfg.ra.PK });
-      if (!(await ZR.verify(regVk, pubs, proof))) return { ok: false, reason: `invalid_registration_proof_${p.index}` };  // G2
+      if (!(await ZR.verify(vkReg, pubs, proof))) return { ok: false, reason: `invalid_registration_proof_${p.index}` };  // G2
       verified.add(p.index);
     }
   }

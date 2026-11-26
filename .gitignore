@@ -3,3 +3,10 @@ data/*
 !data/.gitkeep
 *.log
 build/ptau/
+
+# MerkleVote-RF pilot: election data, keys and secrets (never commit)
+pilot-data/
+.env
+# built by deploy/build_web.js
+deploy/web/mvrf.bundle.js
+deploy/web/snarkjs.min.js
