@@ -1,5 +1,5 @@
 # MerkleVote-RF pilot: `docker compose up -d` (see deploy/README.md).
-# All state lives in ./pilot-data on the host: back it up; never commit it.
+# All state lives in ./pilot-data on the host (PILOT_DATA overrides it): back it up; never commit it.
 name: merklevote-rf
 
 x-validator: &validator
@@ -29,16 +29,16 @@ services:
       TLS_HOSTS: ${TLS_HOSTS:-}
       PTAU_FILE: ${PTAU_FILE:-}
     volumes:
-      - ./pilot-data/keys:/app/build/rf
-      - ./pilot-data/secrets:/secrets
-      - ./pilot-data/shared:/shared
-      - ./pilot-data/nodes:/nodes
-      - ./pilot-data/ptau:/ptau:ro
+      - ${PILOT_DATA:-./pilot-data}/keys:/app/build/rf
+      - ${PILOT_DATA:-./pilot-data}/secrets:/secrets
+      - ${PILOT_DATA:-./pilot-data}/shared:/shared
+      - ${PILOT_DATA:-./pilot-data}/nodes:/nodes
+      - ${PILOT_DATA:-./pilot-data}/ptau:/ptau:ro
 
-  node0: { <<: *validator, hostname: node0, volumes: ["./pilot-data/nodes/node0:/data/node", "./pilot-data/shared:/shared:ro"] }
-  node1: { <<: *validator, hostname: node1, volumes: ["./pilot-data/nodes/node1:/data/node", "./pilot-data/shared:/shared:ro"] }
-  node2: { <<: *validator, hostname: node2, volumes: ["./pilot-data/nodes/node2:/data/node", "./pilot-data/shared:/shared:ro"] }
-  node3: { <<: *validator, hostname: node3, volumes: ["./pilot-data/nodes/node3:/data/node", "./pilot-data/shared:/shared:ro"] }
+  node0: { <<: *validator, hostname: node0, volumes: ["${PILOT_DATA:-./pilot-data}/nodes/node0:/data/node", "${PILOT_DATA:-./pilot-data}/shared:/shared:ro"] }
+  node1: { <<: *validator, hostname: node1, volumes: ["${PILOT_DATA:-./pilot-data}/nodes/node1:/data/node", "${PILOT_DATA:-./pilot-data}/shared:/shared:ro"] }
+  node2: { <<: *validator, hostname: node2, volumes: ["${PILOT_DATA:-./pilot-data}/nodes/node2:/data/node", "${PILOT_DATA:-./pilot-data}/shared:/shared:ro"] }
+  node3: { <<: *validator, hostname: node3, volumes: ["${PILOT_DATA:-./pilot-data}/nodes/node3:/data/node", "${PILOT_DATA:-./pilot-data}/shared:/shared:ro"] }
 
   coordinator:                # registrar desk, committee, POL, RA, trustees + the web app (HTTPS)
     image: merklevote-rf:latest
@@ -56,14 +56,25 @@ services:
       TLS_CERT: /secrets/tls/server.crt
       TLS_KEY: /secrets/tls/server.key
       PORT: "8443"
+      RATE_LIMIT: ${RATE_LIMIT:-120}   # API requests per client IP per 10 s
     ports:
       - "${HTTPS_PORT:-8443}:8443"
     volumes:
-      - ./pilot-data/keys:/app/build/rf:ro
-      - ./pilot-data/secrets:/secrets:ro
-      - ./pilot-data/shared:/shared:ro
-      - ./pilot-data/coordinator:/data/coordinator
+      - ${PILOT_DATA:-./pilot-data}/keys:/app/build/rf:ro
+      - ${PILOT_DATA:-./pilot-data}/secrets:/secrets:ro
+      - ${PILOT_DATA:-./pilot-data}/shared:/shared:ro
+      - ${PILOT_DATA:-./pilot-data}/coordinator:/data/coordinator
     networks: [chain, public]
+
+  tester:                     # automated tests only (`--profile test`); never part of an election
+    image: merklevote-rf:latest
+    pull_policy: never
+    profiles: ["test"]
+    entrypoint: ["/usr/bin/tini", "--"]
+    networks: [public]
+    volumes:
+      - ${PILOT_DATA:-./pilot-data}:/pd:ro
+      - ./results:/app/results
 
 networks:
   chain: { internal: true }   # validators are not reachable from the LAN

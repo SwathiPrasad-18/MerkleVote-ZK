@@ -72,9 +72,18 @@ function validateSync(cfg, s, e) {
   } catch (x) { return { ok: false, reason: 'malformed_entry' }; }
 }
 
-async function validate(cfg, vk, s, e, { verifyElig = true } = {}) {
+// `cache` (optional Map) memoises the CRYPTOGRAPHIC verdict of a ballot per entry `key`: it depends only on (cfg, entry),
+// never on the log state, so a replica that sees a tx at CheckTx, recheck and FinalizeBlock verifies its proofs once.
+// The state rules (validateSync: checkpoint known, nullifier unused, not revoked, election open) always run.
+async function validate(cfg, vk, s, e, { verifyElig = true, cache = null, key = null } = {}) {
   const v = validateSync(cfg, s, e);
   if (!v.ok || !v.pending) return v;
+  if (cache && key && cache.has(key)) return cache.get(key);
+  const r = await verifyBallotCrypto(cfg, vk, e, verifyElig);
+  if (cache && key) { if (cache.size >= 200000) cache.delete(cache.keys().next().value); cache.set(key, r); }
+  return r;
+}
+async function verifyBallotCrypto(cfg, vk, e, verifyElig) {
   try {
     const ctx = ballotCtx(e.E, e.N);
     if (String(e.B) !== el.ballotDigestFr(e.ballot, ctx).toString()) return { ok: false, reason: 'ballot_digest_mismatch' };

@@ -89,10 +89,10 @@ async function verifyReceipt(trust, fetch, txB64, height) {
   const v1 = verifyCommit(trust, c1.signed_header); if (!v1.ok) return { ok: false, reason: 'h:' + v1.reason };
   const v2 = verifyCommit(trust, c2.signed_header); if (!v2.ok) return { ok: false, reason: 'h+1:' + v2.reason };
   if (c2.signed_header.header.last_block_id.hash.toUpperCase() !== v1.hash) return { ok: false, reason: 'chain_link_mismatch' };
-  const blk = await fetch('block', { height: String(h) }); const txs = (blk && blk.block.data.txs) || [];
+  const blk = await fetch('block', { height: String(h) }); if (!blk) return { ok: false, reason: 'no_block_available' }; const txs = blk.block.data.txs || [];
   if (!eq(dataHash(txs), hex(c1.signed_header.header.data_hash))) return { ok: false, reason: 'data_hash_mismatch' };
   const idx = txs.indexOf(txB64); if (idx < 0) return { ok: false, reason: 'tx_not_in_block' };
-  const br = await fetch('block_results', { height: String(h) }); const rs = (br && br.txs_results) || [];
+  const br = await fetch('block_results', { height: String(h) }); if (!br) return { ok: false, reason: 'no_results_available' }; const rs = br.txs_results || [];
   if (rs.length !== txs.length || !eq(resultsHash(rs), hex(c2.signed_header.header.last_results_hash))) return { ok: false, reason: 'results_hash_mismatch' };
   const code = rs[idx].code || 0;
   return { ok: true, height: h, index: idx, code, accepted: code === 0, log: rs[idx].log || '', blockHash: v1.hash, appHashAfter: c2.signed_header.header.app_hash, signers: [v1.signers, v2.signers] };

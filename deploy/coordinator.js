@@ -34,6 +34,7 @@ class Coordinator {
     c.chain = new Chain(env('CHAIN_RPC', 'http://node0:26657,http://node1:26657,http://node2:26657,http://node3:26657').split(','));
     c.eventsFile = path.join(DATA, 'events.jsonl'); c.requestsFile = path.join(DATA, 'requests.json');
     c.requests = fs.existsSync(c.requestsFile) ? readJ(c.requestsFile) : {};
+    c.rateLimit = Number(env('RATE_LIMIT', 120));   // API requests per IP per 10 s
     c.phase = 'registration'; c.tally = null; c.audit = null; c.sessions = new Map(); c.hits = new Map(); c.queue = Promise.resolve(); c.ballots = 0;
     const events = fs.existsSync(c.eventsFile) ? fs.readFileSync(c.eventsFile, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)) : [];
     for (const ev of events) await c.replay(ev);
@@ -139,12 +140,15 @@ class Coordinator {
       return { id, code };
     }
     if (m === 'GET' && p.startsWith('/api/enroll/status/')) { const r = this.requests[p.split('/').pop()]; if (!r) throw fail(404, 'unknown request'); return { state: r.state, index: r.index, code: r.code, reason: r.reason }; }
-    if (m === 'POST' && p === '/api/vote') return this.serial(async () => {
+    // Ballots are NOT serialised here: ordering is the validators' job (CometBFT mempool + consensus).
+    if (m === 'POST' && p === '/api/vote') {
       if (this.phase !== 'voting') throw fail(409, 'voting is not open');
       const msg = (body && body.msg) || body; let entry; try { entry = SM.ballotEntry(msg); } catch (x) { throw fail(400, 'malformed ballot'); }
-      const r = await this.chain.submit(entry); if (r.ok) this.ballots++;
+      if (this.inflight >= 200) throw fail(503, 'busy, retry in a few seconds');
+      this.inflight = (this.inflight || 0) + 1; let r; try { r = await this.chain.submit(entry); } finally { this.inflight--; }
+      if (r.ok) this.ballots++;
       return { ok: r.ok, reason: r.reason, height: r.height, txB64: r.txB64, stage: r.stage };
-    });
+    }
     // ---- admin
     if (m === 'POST' && p === '/api/admin/login') return this.login(body && body.password);
     if (p.startsWith('/api/admin/')) this.requireAdmin(req);
@@ -198,7 +202,7 @@ class Coordinator {
         const url = new URL(req.url, 'http://x');
         if (url.pathname.startsWith('/api/')) {
           const ip = req.socket.remoteAddress; const now = Date.now(); const h = (this.hits.get(ip) || []).filter((t) => now - t < 10000); h.push(now); this.hits.set(ip, h);
-          if (h.length > 120) return send(429, { error: 'too many requests' });
+          if (h.length > this.rateLimit) return send(429, { error: 'too many requests' });
           if (url.pathname === '/api/admin/login' && h.length > 10) return send(429, { error: 'too many login attempts, wait 10 s' });
           let body = null;
           if (req.method === 'POST') { const chunks = []; let n = 0; for await (const c of req) { n += c.length; if (n > 2e6) return send(413, { error: 'request too large' }); chunks.push(c); } try { body = chunks.length ? JSON.parse(Buffer.concat(chunks).toString('utf8')) : {}; } catch (x) { return send(400, { error: 'invalid JSON' }); } }

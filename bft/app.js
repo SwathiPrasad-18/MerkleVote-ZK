@@ -20,13 +20,14 @@ const CODES = {}; let nextCode = 10; const codeFor = (reason) => (CODES[reason] 
   const st = { state: SM.initState(), entries: [], leaves: [], height: 0, appHash: '', txLog: [] };
   const rootHex = () => (st.leaves.length ? Buffer.from(LOG.MTH(st.leaves, 0, st.leaves.length)).toString('hex') : '');
   const parse = (b64) => { try { return JSON.parse(Buffer.from(b64, 'base64').toString('utf8')); } catch (e) { return null; } };
-  async function check(e, s) { if (byz === 'accept-all') return { ok: true }; return SM.validate(cfg, vk, s, e); }
+  const cryptoCache = new Map();   // per-replica memo of ballot proof checks (see statemachine.validate)
+  async function check(e, s, key) { if (byz === 'accept-all') return { ok: true }; return SM.validate(cfg, vk, s, e, { cache: cryptoCache, key }); }
   const handlers = {
     info: async () => ({ data: 'mvrf', version: '0.1', appVersion: 1, lastBlockHeight: st.height, lastBlockAppHash: Buffer.from(st.appHash, 'hex') }),
     initChain: async () => ({}),
     query: async () => ({ code: 0 }),
     checkTx: async (req) => { const e = parse(Buffer.from(req.tx).toString('base64')); if (!e) return { code: 1, log: 'malformed_entry' };
-      const v = await check(e, st.state); return v.ok ? { code: 0 } : { code: codeFor(v.reason), log: v.reason }; },
+      const v = await check(e, st.state, Buffer.from(req.tx).toString('base64')); return v.ok ? { code: 0 } : { code: codeFor(v.reason), log: v.reason }; },
     prepareProposal: async (req) => { let n = 0; const txs = []; for (const t of req.txs) { n += t.length; if (n > req.maxTxBytes) break; txs.push(t); } return { txs }; },
     processProposal: async () => ({ status: 1 }),
     extendVote: async () => ({}),
@@ -36,7 +37,7 @@ const CODES = {}; let nextCode = 10; const codeFor = (reason) => (CODES[reason] 
       for (const t of req.txs) {
         const e = parse(Buffer.from(t).toString('base64')); let r;
         if (!e) r = { code: 1, log: 'malformed_entry' };
-        else { const v = await check(e, st.state);
+        else { const v = await check(e, st.state, Buffer.from(t).toString('base64'));
           if (v.ok) { SM.apply(st.state, e); st.entries.push(e); st.leaves.push(LOG.leafH(Buffer.from(g.canon(e)))); r = { code: 0 }; }
           else r = { code: codeFor(v.reason), log: v.reason }; }
         txResults.push(r); st.txLog.push({ height: Number(req.height), code: r.code, log: r.log || '', type: e && e.type });

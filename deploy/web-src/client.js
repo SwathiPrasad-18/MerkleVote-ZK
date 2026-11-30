@@ -37,7 +37,7 @@ async function verifyReceipt(trust, msg, txB64, height) {
   if (e.type !== 'ballot' || e.N !== msg.N || e.B !== msg.B || e.K !== msg.K) return { ok: false, reason: 'server_submitted_a_different_ballot' };
   const fetchRpc = async (m, p) => { const r = await fetch('/api/chain/' + m, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(p || {}) }); return r.ok ? r.json() : null; };
   for (let k = 0; k < 20; k++) {                                     // the results of block h are committed in header h+1
-    const r = await LC.verifyReceipt(trust, fetchRpc, txB64, height); if (r.ok || r.reason !== 'no_commit_available') return r;
+    const r = await LC.verifyReceipt(trust, fetchRpc, txB64, height); if (r.ok || !/^no_(commit|block|results)_available$/.test(r.reason)) return r;   // missing data = retry; wrong data = fail
     await new Promise((res) => setTimeout(res, 2000));
   }
   return { ok: false, reason: 'no_commit_available' };
