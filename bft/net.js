@@ -7,9 +7,9 @@ const { LinkProxy } = require('./proxy');
 const CMT = process.env.CMT_BIN || 'cometbft';
 const port = (base, i) => base + i * 10;
 class Net {
-  constructor({ dir, n = 4, basePort = 30000, chainId = 'mvrf-test', commitTimeout = '1s' }) { Object.assign(this, { dir, n, basePort, chainId, commitTimeout }); this.procs = {}; this.links = {}; }
+  constructor({ dir, n = 4, basePort = 21000, chainId = 'mvrf-test', commitTimeout = '1s' }) { Object.assign(this, { dir, n, basePort, chainId, commitTimeout }); this.procs = {}; this.links = {}; }
   p2p(i) { return port(this.basePort, i); } rpc(i) { return port(this.basePort + 1, i); } abci(i) { return port(this.basePort + 2, i); } statusPort(i) { return port(this.basePort + 3, i); }
-  link(i, j) { return this.basePort + 5000 + i * 100 + j; }
+  link(i, j) { return this.basePort - 10000 + i * 100 + j; }   // 11000-20303: below the ephemeral range
   home(i) { return path.join(this.dir, `node${i}`); }
   init(electionFile) {
     this.electionFile = electionFile; fs.rmSync(this.dir, { recursive: true, force: true }); fs.mkdirSync(this.dir, { recursive: true });

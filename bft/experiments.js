@@ -77,7 +77,7 @@ const scenarios = {
   async L() {
     const run = Number(process.env.RUN || 0); const V = Number(process.env.V || 24); const nRev = Math.floor(V / 3);
     const fx = await build({ voters: V, dir: OUT + `/fx-L${run}` }); const bs = {}; for (let i = nRev; i < V; i++) bs[i] = await fx.ballot(i, i % 3);
-    const net = new Net({ dir: `/tmp/mvrf-L${run}`, n: 4, basePort: 40000 + 1000 * run }).init(fx.electionFile); await net.startAll(); ev('ready', { ms: await net.waitReady() });
+    const net = new Net({ dir: `/tmp/mvrf-L${run}`, n: 4, basePort: 30000 + 1000 * run }).init(fx.electionFile); await net.startAll(); ev('ready', { ms: await net.waitReady() });
     ev('checkpoint', await net.submit(0, fx.ckptEntry)); const ballotMs = [], revokeMs = []; const truth = [0, 0, 0]; let r = 0, b = nRev, k = 0;
     while (r < nRev || b < V) {
       if (r < nRev && (k % 3 === 2 || b >= V)) { const x = await net.submit(k % 4, await fx.revokeEntry(r)); if (!x.ok) ev('reject', x); revokeMs.push(x.ms); r++; }
@@ -90,7 +90,7 @@ const scenarios = {
   // S2 crash and restart (block replay through full validation)
   async S2() {
     const fx = await build({ voters: 8, dir: OUT + '/fx-S2' }); const bs = []; for (let i = 0; i < 8; i++) bs.push(await fx.ballot(i, i % 3));
-    const net = new Net({ dir: '/tmp/mvrf-S2', n: 4, basePort: 31000 }).init(fx.electionFile); await net.startAll(); ev('ready', { ms: await net.waitReady() });
+    const net = new Net({ dir: '/tmp/mvrf-S2', n: 4, basePort: 21000 }).init(fx.electionFile); await net.startAll(); ev('ready', { ms: await net.waitReady() });
     ev('checkpoint', await net.submit(0, fx.ckptEntry)); for (const i of [0, 1]) ev('ballot', await net.submit(i, bs[i]));
     net.crash(3); ev('crash', { node: 3 });
     for (const i of [2, 3, 4, 5]) ev('ballot_with_3_of_4', await net.submit(i % 3, bs[i]));
@@ -104,7 +104,7 @@ const scenarios = {
   // S3 loss of quorum (2 of 4 down): no commit; liveness returns with quorum
   async S3() {
     const fx = await build({ voters: 4, dir: OUT + '/fx-S3' }); const b0 = await fx.ballot(0, 1), b1 = await fx.ballot(1, 1);
-    const net = new Net({ dir: '/tmp/mvrf-S3', n: 4, basePort: 32000 }).init(fx.electionFile); await net.startAll(); ev('ready', { ms: await net.waitReady() });
+    const net = new Net({ dir: '/tmp/mvrf-S3', n: 4, basePort: 22000 }).init(fx.electionFile); await net.startAll(); ev('ready', { ms: await net.waitReady() });
     ev('checkpoint', await net.submit(0, fx.ckptEntry)); ev('ballot', await net.submit(0, b0));
     const h0 = await net.height(0); net.crash(2); net.crash(3); ev('crash', { nodes: [2, 3] });
     const pending = net.submit(0, b1, 120000); await sleep(15000); const h1 = await net.height(0);
@@ -116,7 +116,7 @@ const scenarios = {
   // S4 partition: isolate node 0; majority continues; node 0 cannot commit alone; heal and catch up
   async S4() {
     const fx = await build({ voters: 6, dir: OUT + '/fx-S4' }); const bs = []; for (let i = 0; i < 6; i++) bs.push(await fx.ballot(i, i % 2));
-    const net = new Net({ dir: '/tmp/mvrf-S4', n: 4, basePort: 33000 }).init(fx.electionFile); await net.startAll(); ev('ready', { ms: await net.waitReady() });
+    const net = new Net({ dir: '/tmp/mvrf-S4', n: 4, basePort: 23000 }).init(fx.electionFile); await net.startAll(); ev('ready', { ms: await net.waitReady() });
     ev('checkpoint', await net.submit(1, fx.ckptEntry)); net.isolate(0); ev('partition', { isolated: 0 });
     for (const i of [0, 1, 2]) ev('ballot_majority_side', await net.submit(1 + (i % 3), bs[i]));
     ev('revoke_majority_side', await net.submit(2, await fx.revokeEntry(5)));
@@ -132,7 +132,7 @@ const scenarios = {
   // S5 link delay 0 / 100 / 300 ms
   async S5() {
     const per = 6; const fx = await build({ voters: per * 3, dir: OUT + '/fx-S5' }); const bs = []; for (let i = 0; i < per * 3; i++) bs.push(await fx.ballot(i, 0));
-    const net = new Net({ dir: '/tmp/mvrf-S5', n: 4, basePort: 34000 }).init(fx.electionFile); await net.startAll(); ev('ready', { ms: await net.waitReady() });
+    const net = new Net({ dir: '/tmp/mvrf-S5', n: 4, basePort: 24000 }).init(fx.electionFile); await net.startAll(); ev('ready', { ms: await net.waitReady() });
     ev('checkpoint', await net.submit(0, fx.ckptEntry)); R.delay = {};
     for (const [k, ms] of [[0, 0], [1, 100], [2, 300]]) {
       net.allLinks(ms ? { kind: 'delay', ms } : { kind: 'pass' }); await sleep(3000);
@@ -144,7 +144,7 @@ const scenarios = {
   // S6 connection resets (models loss at the transport level: each chunk resets its link with probability p)
   async S6() {
     const fx = await build({ voters: 8, dir: OUT + '/fx-S6' }); const bs = []; for (let i = 0; i < 8; i++) bs.push(await fx.ballot(i, 1));
-    const net = new Net({ dir: '/tmp/mvrf-S6', n: 4, basePort: 35000 }).init(fx.electionFile); await net.startAll(); ev('ready', { ms: await net.waitReady() });
+    const net = new Net({ dir: '/tmp/mvrf-S6', n: 4, basePort: 25000 }).init(fx.electionFile); await net.startAll(); ev('ready', { ms: await net.waitReady() });
     ev('checkpoint', await net.submit(0, fx.ckptEntry)); net.allLinks({ kind: 'reset', p: 0.02 }); ev('resets_on', { p: 0.02 });
     const lat = []; let ok = 0; for (let j = 0; j < 8; j++) { const r = await net.submit(j % 4, bs[j], 90000); lat.push(r.ms); if (r.ok) ok++; else ev('reject_or_timeout', r); }
     R.resetLatency = quantiles(lat); R.resetCommitted = ok; R.linkStats = Object.fromEntries(Object.entries(net.links).map(([k, p]) => [k, p.stats])); ev('under_resets', { latency: R.resetLatency, committed: ok, links: R.linkStats });
@@ -153,7 +153,7 @@ const scenarios = {
   // S7 revocation concurrent with the same voter's ballot, submitted to different nodes at the same instant
   async S7() {
     const K = Number(process.env.K || 10); const fx = await build({ voters: K, dir: OUT + '/fx-S7' }); const bs = []; for (let i = 0; i < K; i++) bs.push(await fx.ballot(i, 2));
-    const net = new Net({ dir: '/tmp/mvrf-S7', n: 4, basePort: 36000 }).init(fx.electionFile); await net.startAll(); ev('ready', { ms: await net.waitReady() });
+    const net = new Net({ dir: '/tmp/mvrf-S7', n: 4, basePort: 26000 }).init(fx.electionFile); await net.startAll(); ev('ready', { ms: await net.waitReady() });
     ev('checkpoint', await net.submit(0, fx.ckptEntry)); R.races = []; let counted = 0;
     for (let i = 0; i < K; i++) {
       const rv = await fx.revokeEntry(i); const [a, b] = await Promise.all([net.submit(i % 4, rv), net.submit((i + 2) % 4, bs[i])]);
@@ -167,7 +167,7 @@ const scenarios = {
   // S8 one validator runs a faulty app that accepts everything; a revoked voter's ballot is sent to it
   async S8() {
     const fx = await build({ voters: 6, dir: OUT + '/fx-S8' }); const bs = []; for (let i = 0; i < 6; i++) bs.push(await fx.ballot(i, 0));
-    const net = new Net({ dir: '/tmp/mvrf-S8', n: 4, basePort: 37000 }).init(fx.electionFile); await net.startAll({ byzantine: { 3: 'accept-all' } }); ev('ready', { ms: await net.waitReady() });
+    const net = new Net({ dir: '/tmp/mvrf-S8', n: 4, basePort: 27000 }).init(fx.electionFile); await net.startAll({ byzantine: { 3: 'accept-all' } }); ev('ready', { ms: await net.waitReady() });
     ev('checkpoint', await net.submit(0, fx.ckptEntry)); ev('revoke', await net.submit(0, await fx.revokeEntry(0)));
     ev('revoked_ballot_via_faulty_node3', await net.submit(3, bs[0], 30000));
     for (const i of [1, 2, 3]) ev('honest_ballot', await net.submit(i % 3, bs[i]));
@@ -179,11 +179,11 @@ const scenarios = {
   // S9 equivocation attempt: a second process signs with validator 3's key ("twin"), connected to nodes 0-2
   async S9() {
     const fx = await build({ voters: 12, dir: OUT + '/fx-S9' }); const bs = []; for (let i = 0; i < 12; i++) bs.push(await fx.ballot(i, 1));
-    const net = new Net({ dir: '/tmp/mvrf-S9', n: 4, basePort: 38000 }).init(fx.electionFile);
+    const net = new Net({ dir: '/tmp/mvrf-S9', n: 4, basePort: 28000 }).init(fx.electionFile);
     // twin: copy node3's home (same validator key), new node key, own ports; it dials nodes 0..2 directly
     const twin = path.join(net.dir, 'twin'); fs.cpSync(net.home(3), twin, { recursive: true }); fs.rmSync(path.join(twin, 'config', 'node_key.json'));
     require('child_process').execFileSync(process.env.CMT_BIN || 'cometbft', ['gen-node-key', '--home', twin], { stdio: 'ignore' });
-    let c = fs.readFileSync(path.join(twin, 'config', 'config.toml'), 'utf8'); const tp = 38900;
+    let c = fs.readFileSync(path.join(twin, 'config', 'config.toml'), 'utf8'); const tp = 28900;   // below the Linux ephemeral range (32768-60999)
     c = c.replace(/proxy_app = .*/, `proxy_app = "tcp://127.0.0.1:${tp + 2}"`).replace(/laddr = "tcp:\/\/127\.0\.0\.1:\d+"\n/, `laddr = "tcp://127.0.0.1:${tp + 1}"\n`);
     c = c.replace(/(\[p2p\][\s\S]*?\n)laddr = .*/, `$1laddr = "tcp://127.0.0.1:${tp}"`).replace(/persistent_peers = .*/, `persistent_peers = "${[0, 1, 2].map((j) => `${net.ids[j]}@127.0.0.1:${net.p2p(j)}`).join(',')}"`);
     fs.writeFileSync(path.join(twin, 'config', 'config.toml'), c);
@@ -206,7 +206,7 @@ const scenarios = {
   async S10() {
     const LC = require('./lightclient');
     const fx = await build({ voters: 6, dir: OUT + '/fx-S10' }); const bs = []; for (let i = 0; i < 6; i++) bs.push(await fx.ballot(i, 0));
-    const net = new Net({ dir: '/tmp/mvrf-S10', n: 4, basePort: 39000 }).init(fx.electionFile); await net.startAll({ byzantine: { 3: 'accept-all' } }); ev('ready', { ms: await net.waitReady() });
+    const net = new Net({ dir: '/tmp/mvrf-S10', n: 4, basePort: 29000 }).init(fx.electionFile); await net.startAll({ byzantine: { 3: 'accept-all' } }); ev('ready', { ms: await net.waitReady() });
     const gen = JSON.parse(fs.readFileSync(path.join(net.home(0), 'config', 'genesis.json'), 'utf8')); const trust = { chainId: gen.chain_id, validators: gen.validators };
     const via = (i, mut) => async (m, p) => { const r = await net.call(i, m, p, 10000); const x = r.result || null; return mut ? mut(m, p, x) : x; };
     const b64 = (e) => Buffer.from(JSON.stringify(e)).toString('base64');
