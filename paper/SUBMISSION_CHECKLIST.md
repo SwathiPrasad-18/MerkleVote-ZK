@@ -17,7 +17,7 @@ numbered references, `elsarticle-num`).
 - [ ] **Generative-AI declaration.** Confirm or adjust the drafted statement. It must say truthfully how AI was used; it was used extensively.
 - [ ] **Competing interests, funding, CRediT roles**
 - [ ] **Code availability.** Approve pushing branch `research/merkelevote-rf` to GitHub, make a Zenodo release, and put the DOI in the Data availability statement.
-- [ ] **Independent check of the security arguments (Section 6).** They are unreviewed pen-and-paper reductions. Without a check, reviewers are likely to question them.
+- [x] **Check of the security arguments (Section 6), circuit code and test outputs** by a reviewer outside the author team (reported 2026-11-30: all fine). **To do:** put her name, title and affiliation in the Acknowledgements (`\TODO` in main.tex) and get her consent to be named. If she wrote notes, keep them; reviewers may ask.
 - [ ] **Read the full texts** of the works marked as read only in part: DAVINCI (in part), Emami et al., FiltrumVote, DeVoS, Bringer–Patey, BLAC, PEREA, S-Cred, PAPR, He et al., Flamini et al., Seres, UPPR, ShadowPath, Erdmanis.
 - [ ] **UQ-Vote, D-NTAT, BAAR.** These were named in the original brief but could not be found, so they are not cited. Send the exact references if they exist.
 - [ ] **Formal circuit check.** Run Picus (`research/validation/CIRCUIT_AUDIT.md`), or keep Limitation 3 as written.

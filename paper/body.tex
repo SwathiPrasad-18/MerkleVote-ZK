@@ -616,11 +616,11 @@ The design trades one new trust assumption and a per-revocation computation for 
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  The proofs (Section 6) are pen-and-paper reductions in the AGM and ROM, and are neither machine-checked nor reviewed. Model checking is bounded and assumes the cryptography (Section 6.5).
+  The proofs (Section 6) are pen-and-paper reductions in the AGM and ROM, and are not machine-checked. They were read by one reviewer outside the author team (see Acknowledgements); this is not a substitute for peer review or a formal proof. Model checking is bounded and assumes the cryptography (Section 6.5).
 \item
   Groth16 keys come from a single local contribution. A multi-party ceremony, or a transparent proof system, is required before any real use.
 \item
-  The circuits have been checked only with linters (circomspect 0.9.0 and circom `--inspect`), plus tests showing that every public signal is bound. The only finding in our code was the intentionally unconstrained public input B, which Groth16 binds through the verification key. No formal under-constraint verification (e.g.~Picus) and no independent review has been done.
+  The circuits have been checked only with linters (circomspect 0.9.0 and circom `--inspect`), plus tests showing that every public signal is bound. The only finding in our code was the intentionally unconstrained public input B, which Groth16 binds through the verification key. The circuit code was also read by one reviewer outside the author team (see Acknowledgements), but no formal under-constraint verification (e.g.~Picus) has been done.
 \item
   All experiments ran on single hosts (Section 8.6). No WAN or multi-machine deployment was tested, and throughput is CPU-bound by four validators sharing the host's cores.
 \item
