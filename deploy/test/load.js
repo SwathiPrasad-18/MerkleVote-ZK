@@ -16,7 +16,7 @@ const log = (...a) => console.log('[load]', ...a); const now = () => performance
 const agent = new https.Agent({ keepAlive: true, maxSockets: 64, rejectUnauthorized: false });
 function request(method, url, body, headers = {}) {
   return new Promise((resolve, reject) => { const u = new URL(url, BASE); const mod = u.protocol === 'https:' ? https : http;
-    const r = mod.request(u, { method, agent: u.protocol === 'https:' ? agent : undefined, headers: { 'content-type': 'application/json', ...headers }, rejectUnauthorized: false, timeout: 120000 }, (res) => { const ch = []; res.on('data', (c) => ch.push(c)); res.on('end', () => resolve({ status: res.statusCode, body: Buffer.concat(ch) })); });
+    const r = mod.request(u, { method, agent: u.protocol === 'https:' ? agent : undefined, headers: { 'content-type': 'application/json', ...headers }, rejectUnauthorized: false, timeout: 300000 }, (res) => { const ch = []; res.on('data', (c) => ch.push(c)); res.on('end', () => resolve({ status: res.statusCode, body: Buffer.concat(ch) })); });
     r.on('error', reject); r.on('timeout', () => r.destroy(new Error('timeout'))); r.end(body ? JSON.stringify(body) : undefined); });
 }
 const api = async (p, body, tok) => { const r = await request(body ? 'POST' : 'GET', p, body, tok ? { authorization: 'Bearer ' + tok } : {}); const j = JSON.parse(r.body.toString() || '{}'); if (r.status >= 400) throw Object.assign(new Error(`${p} -> ${r.status} ${j.error}`), { status: r.status }); return j; };
@@ -62,10 +62,11 @@ const r1 = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, typeo
   const tV = now();
   await pool(voters, C, async (v) => {
     let r; const t0 = now();
-    for (let k = 0; k < 3; k++) { try { r = await api('/api/vote', { msg: v.msg }); break; } catch (e) { if (k === 2) { outcome.errors++; return; } await new Promise((s) => setTimeout(s, 1500)); } }
+    // retry only when the server said it was busy (nothing submitted); any other error is recorded, never resubmitted
+    for (let k = 0; k < 5; k++) { try { r = await api('/api/vote', { msg: v.msg }); break; } catch (e) { if (e.status === 503 && k < 4) { await new Promise((s) => setTimeout(s, 2000)); continue; } outcome.errors++; outcome.errorKinds = outcome.errorKinds || {}; outcome.errorKinds[String(e.message).slice(0, 60)] = (outcome.errorKinds[String(e.message).slice(0, 60)] || 0) + 1; return; } }
     submitMs.push(now() - t0);
     if (!r.ok) { outcome.refused[r.reason] = (outcome.refused[r.reason] || 0) + 1; return; }
-    outcome.accepted++; const t1 = now(); const rc = await MV.verifyReceipt(trust, v.msg, r.txB64, r.height); receiptMs.push(now() - t1);
+    outcome.accepted++; const t1 = now(); let rc; try { rc = await MV.verifyReceipt(trust, v.msg, r.txB64, r.height); } catch (e) { rc = { ok: false, reason: 'transport: ' + String(e.message).slice(0, 40) }; } receiptMs.push(now() - t1);
     if (rc.ok && rc.accepted) outcome.receiptsVerified++; else outcome.receiptFailures[rc.reason || rc.log] = (outcome.receiptFailures[rc.reason || rc.log] || 0) + 1;
   });
   const voteWallS = (now() - tV) / 1000; if (fault) clearTimeout(fault);

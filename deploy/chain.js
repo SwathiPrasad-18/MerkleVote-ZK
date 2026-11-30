@@ -32,13 +32,28 @@ class Chain {
     }
     const e = new Error(`chain ${method}: ${last && (last.data || last.message)}`); e.chain = last; throw e;
   }
-  async submit(entry) {
-    const txB64 = Buffer.from(JSON.stringify(entry)).toString('base64');
-    const r = await this.call('broadcast_tx_commit', { tx: txB64 });
-    const ct = r.check_tx || {}, tr = r.tx_result || r.deliver_tx || {};
+  // Submit with broadcast_tx_sync (returns after CheckTx), then poll the tx index for the committed result.
+  // broadcast_tx_commit is avoided: it holds a subscription per request and times out under load (CometBFT docs advise
+  // against it in production). Fail-over re-broadcasts are harmless: a duplicate is answered "already in cache".
+  async submit(entry, { waitMs = 120000 } = {}) {
+    const raw = Buffer.from(JSON.stringify(entry)); const txB64 = raw.toString('base64');
+    const hash = require('crypto').createHash('sha256').update(raw).digest(); const hashB64 = hash.toString('base64');
+    let ct;
+    try { ct = await this.call('broadcast_tx_sync', { tx: txB64 }, 30000); }
+    catch (e) { if (!/already exists in cache/i.test(e.message)) throw e; ct = { code: 0 }; }
     if (ct.code) return { ok: false, stage: 'check', code: ct.code, reason: ct.log || 'rejected', txB64 };
-    if (tr.code) return { ok: false, stage: 'deliver', code: tr.code, reason: tr.log || 'rejected', height: Number(r.height), txB64 };
-    return { ok: true, height: Number(r.height), hash: r.hash, txB64 };
+    const t0 = Date.now();
+    for (let k = 0; Date.now() - t0 < waitMs; k++) {
+      const url = this.urls[(this.next + k) % this.urls.length];
+      const r = await this._post(url, 'tx', { hash: hashB64, prove: false }, 10000);
+      if (r && r.result) {
+        const tr = r.result.tx_result || {}; const height = Number(r.result.height);
+        if (tr.code) return { ok: false, stage: 'deliver', code: tr.code, reason: tr.log || 'rejected', height, txB64 };
+        return { ok: true, height, hash: hash.toString('hex').toUpperCase(), txB64 };
+      }
+      await new Promise((res) => setTimeout(res, Math.min(250 * (k + 1), 1000)));
+    }
+    return { ok: false, stage: 'timeout', reason: 'not_committed_within_' + Math.round(waitMs / 1000) + 's', txB64 };
   }
   async height() { const s = await this.call('status', {}, 10000); return Number(s.sync_info.latest_block_height); }
   async trust() { const gr = await this.call('genesis', {}, 10000); return { chainId: gr.genesis.chain_id, validators: gr.genesis.validators }; }
