@@ -1,0 +1,96 @@
+{
+ "label": "restart-pre",
+ "voters": 20,
+ "concurrency": 8,
+ "revokedBeforeVoting": 1,
+ "startedAt": "2026-11-30T08:49:16.150Z",
+ "host": {
+  "cpus": 2,
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "memGB": 7.8
+ },
+ "client": {
+  "registrationProofMs": {
+   "n": 20,
+   "p50": 1472.8,
+   "p90": 1613.9,
+   "p99": 3003.2,
+   "max": 3003.2
+  },
+  "ballotProofMs": {
+   "n": 20,
+   "p50": 1185.2,
+   "p90": 1266,
+   "p99": 1358.7,
+   "max": 1358.7
+  },
+  "note": "single-threaded browser bundle in Node; a phone is slower (see README)"
+ },
+ "server": {
+  "enrolRequestMs": {
+   "n": 20,
+   "p50": 181.9,
+   "p90": 2032.1,
+   "p99": 2224.2,
+   "max": 2224.2
+  },
+  "approveMs": {
+   "n": 20,
+   "p50": 462,
+   "p90": 721.4,
+   "p99": 738.8,
+   "max": 738.8
+  },
+  "enrolWallS": 3.5,
+  "checkpointMs": 860,
+  "revokeMs": {
+   "n": 1,
+   "p50": 3774.3,
+   "p90": 3774.3,
+   "p99": 3774.3,
+   "max": 3774.3
+  },
+  "voteSubmitToCommitMs": {
+   "n": 20,
+   "p50": 2615,
+   "p90": 3870.7,
+   "p99": 4377.5,
+   "max": 4377.5
+  },
+  "receiptVerifyMs": {
+   "n": 19,
+   "p50": 2047.2,
+   "p90": 2178.8,
+   "p99": 2255.4,
+   "max": 2255.4
+  },
+  "voteWallS": 14.5,
+  "ballotsPerSecond": 1.31,
+  "closeMs": 773,
+  "finalizeMs": 16695,
+  "auditMs": 3216
+ },
+ "outcome": {
+  "accepted": 19,
+  "refused": {
+   "revoked_nullifier": 1
+  },
+  "errors": 0,
+  "receiptsVerified": 19,
+  "receiptFailures": {}
+ },
+ "tally": [
+  6,
+  7,
+  6
+ ],
+ "expectedTally": [
+  6,
+  7,
+  6
+ ],
+ "tallyCorrect": true,
+ "auditOk": true,
+ "auditEntries": 22,
+ "finishedAt": "2026-11-30T08:50:54.416Z"
+}

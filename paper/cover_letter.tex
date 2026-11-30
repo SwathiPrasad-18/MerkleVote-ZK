@@ -1,0 +1,22 @@
+\documentclass[11pt]{letter}
+\usepackage[T1]{fontenc}\usepackage{lmodern,xcolor}\usepackage[margin=2.5cm]{geometry}
+\newcommand{\TODO}[1]{\textcolor{red}{[#1]}}
+\signature{B. Swathi Prasad\\ on behalf of all authors \TODO{confirm}}
+\address{\TODO{Department}\\ \TODO{Institution}\\ \TODO{City, India}\\ \TODO{e-mail}}
+\begin{document}
+\begin{letter}{The Editor-in-Chief\\ Journal of Information Security and Applications}
+\opening{Dear Editor,}
+
+We submit the manuscript \emph{``Witness-Free Revocation for Anonymous E-Voting: Escrowed Election Nullifiers with Revocation-Linearizable Acceptance on a BFT Bulletin Board''} for consideration as a research article in the Journal of Information Security and Applications.
+
+Anonymous e-voting systems that prove eligibility by Merkle membership cannot revoke a voter during an election both exactly and without forcing every honest voter to refresh their witness. The manuscript defines the property that is missing, revocation-linearizable acceptance, and presents a construction that achieves it. Each voter's election nullifier is escrowed to threshold revocation authorities, and a revocation takes effect at one position of a Byzantine fault-tolerant ballot log that any auditor can re-check against a fully corrupt board.
+
+The work fits the journal's interest in cryptographic protection in the context of systems and applications. It includes an open implementation on unmodified CometBFT, bounded TLA+ model checking of three designs, game-based security arguments, a measured comparison with the strict-cutover baseline, and a containerised pilot deployment with an in-browser client, light-client receipts and an automated end-to-end, fault-injection and load-test campaign. Code, circuits, the formal model, raw results and scripts are available in the repository cited in the manuscript.
+
+The manuscript has not been published and is not under consideration elsewhere. All authors have approved the submission \TODO{confirm}. The use of an AI assistant in preparing the work is declared in the manuscript, as the journal requires. \TODO{If you posted a preprint, name it here.}
+
+\TODO{Optional: suggested reviewers with no conflict of interest.}
+
+\closing{Yours sincerely,}
+\end{letter}
+\end{document}

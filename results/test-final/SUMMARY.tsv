@@ -1,0 +1,17 @@
+bft-S1	PASS	238s
+bft-S2	PASS	70s
+bft-S3	PASS	57s
+bft-S4	PASS	64s
+bft-S5	PASS	119s
+bft-S6	PASS	55s
+bft-S7	PASS	114s
+bft-S8	PASS	56s
+bft-S9	PASS	80s
+bft-S10	PASS	61s
+deploy-e2e	PASS	63s
+deploy-e2e-one-validator-down	PASS	83s
+deploy-load-baseline	PASS	802s
+deploy-load-crash	PASS	448s
+deploy-load-one-down	PASS	864s
+deploy-restart-recovery	PASS	130s
+unit-tests	PASS	205s
