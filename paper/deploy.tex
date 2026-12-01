@@ -1,0 +1,74 @@
+\subsection{Deployed system and automated end-to-end evaluation}\label{sec:deploy}
+
+The prototype is packaged as a deployable system for small pilot elections (Fig.~\ref{fig:deploy}). One \texttt{docker compose} command runs a one-time setup job and then four validators, each an unmodified CometBFT node with the MerkleVote-RF application, on an internal network. A coordinator serves the web application over HTTPS. The setup job generates per-deployment Groth16 keys (a fresh phase~2 contribution and a random beacon, with the phase~1 transcript either generated locally or supplied by the operator), one key file per election role, the validator keys and a TLS certificate. The coordinator runs the registrar desk, checkpoint committee, POL, revocation authorities and trustees, each from its own key file, and submits every log entry to the validators. In the browser, a voter's device creates the credential and the REG proof; the secret never leaves the device, and the registrar approves a 6-character code after an identity check. The device then builds the ballot and the ELIG proof and verifies its own receipt as a light client: the block containing the ballot and the result of that block must be signed by more than two thirds of the pinned genesis validators. Trustees decrypt only after an audit anchored in the same signed state. The audit walks back from one signed header through the hash-linked headers, replays every entry through the shared predicate and re-verifies the issuance log (the G1--G3 fixes of Section~6.4). An auditor command-line tool repeats the whole check from public data, with pinned validator and verification-key fingerprints.
+
+\begin{figure}[tbp]\centering\footnotesize
+\begin{tikzpicture}[b/.style={draw,rounded corners=2pt,align=center,inner sep=4pt,text width=30mm,minimum height=9mm},>={Stealth[length=2mm]}]
+\node[b] (v) at (0,0) {Voter browser\\ REG + ELIG proofs,\\ light-client receipt};
+\node[b] (a) at (0,-2.0) {Registrar / admin\\ browser (desk)};
+\node[b] (u) at (0,-4.0) {Auditor CLI\\ (pinned fingerprints)};
+\node[b,text width=36mm] (c) at (4.8,-2.0) {Coordinator (HTTPS)\\ registrar, committee, POL,\\ RA (3 of 5), trustees (3 of 5)\\ one key file per role};
+\node[b,text width=34mm] (n) at (9.8,-2.0) {4 validators\\ CometBFT + MerkleVote-RF app\\ (internal network)};
+\draw[->] (v)--(c); \draw[->] (a)--(c); \draw[->] (u)--(c); \draw[<->] (c)--(n) node[midway,above,align=center]{entries,\\ read-only RPC};
+\end{tikzpicture}
+\caption{Pilot deployment. Only the coordinator is reachable from the network. Receipts and audits are verified against the validators' signatures, not against the coordinator.}\label{fig:deploy}\end{figure}
+
+An automated campaign (\texttt{scripts/test\_all.sh} on Linux, \texttt{RUN\_ALL\_TESTS.bat} on Windows) rebuilds and resets everything and runs every test without human input. Simulated voters run the same browser bundle that real voters load; their proofs are generated first and timed separately, because in an election that work happens on each voters device. A configurable per-address rate limit is raised for the campaign, since all simulated voters share one address. Hosts: Linux workspace: Linux, Intel(R) Xeon(R) Processor @ 2.10GHz, 2 vCPU, 7.8 GB RAM, Docker Engine. Table~\ref{tab:campaign} lists every stage and Table~\ref{tab:load} the load tests.
+
+\begin{table}[tbp]\centering\small\caption{Automated test campaign: result and duration in seconds per stage.}\label{tab:campaign}
+
+\begin{tabular}{lc}\toprule Stage & Linux workspace \\\midrule
+
+Unit, attack and circuit-binding tests (33) & PASS (205s) \\
+
+CometBFT scenario S1 & PASS (238s) \\
+
+CometBFT scenario S2 & PASS (70s) \\
+
+CometBFT scenario S3 & PASS (57s) \\
+
+CometBFT scenario S4 & PASS (64s) \\
+
+CometBFT scenario S5 & PASS (119s) \\
+
+CometBFT scenario S6 & PASS (55s) \\
+
+CometBFT scenario S7 & PASS (114s) \\
+
+CometBFT scenario S8 & PASS (56s) \\
+
+CometBFT scenario S9 & PASS (80s) \\
+
+CometBFT scenario S10 & PASS (61s) \\
+
+Deployed stack: end-to-end election & PASS (63s) \\
+
+Deployed stack: end-to-end, one validator stopped & PASS (83s) \\
+
+Load test, all validators & PASS (802s) \\
+
+Load test, one validator stopped & PASS (864s) \\
+
+Load test, validator killed and restarted & PASS (448s) \\
+
+Whole-stack restart, then independent audit & PASS (130s) \\
+
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[tbp]\centering\footnotesize\caption{Load tests on the deployed stack with simulated voters, 16 ballots in flight. 5\% of the voters were revoked before voting. Ballots: accepted / refused as \texttt{revoked\_nullifier} / errors. Receipts: accepted ballots whose receipt the browser code verified. Latency: submission to commit, p50 / p90 / p99, in seconds.}\label{tab:load}
+
+\resizebox{\linewidth}{!}{\begin{tabular}{lrcrrcc}\toprule Validators & Voters & Ballots & Receipts & Ballots/s & Latency (s) & Tally, audit \\\midrule
+
+all 4 validators & 200 & 190 / 10 / 0 & 190 & 3.44 & 1.94 / 3.08 / 5.61 & yes \\
+
+1 of 4 stopped & 200 & 190 / 10 / 0 & 190 & 2.30 & 2.84 / 6.61 / 6.85 & yes \\
+
+1 killed mid-vote, restarted & 100 & 95 / 5 / 0 & 95 & 1.81 & 3.10 / 20.25 / 20.30 & yes \\
+
+\bottomrule\end{tabular}}\end{table}
+
+On the client side, the browser bundle (single-threaded, run under Node.js on the Linux host) needed a median of 1.33~s for a registration proof and 1.21~s to build a ballot with its eligibility proof; phones will be slower. Throughput is bounded by the host CPU: every validator verifies every ballot's proofs, and all four validators, the coordinator and the load generator share the host's cores. Each validator memoises the cryptographic verdict of a transaction between mempool admission and block execution; the state rules are always re-evaluated. These figures characterise a pilot on one machine, not a distributed deployment.
+
+The coordinator submits entries with \texttt{broadcast\_tx\_sync} and polls the transaction index for the committed result. A first campaign used \texttt{broadcast\_tx\_commit}, which holds every request open until its block commits; under 16 concurrent ballots on the 2-vCPU host those requests timed out, so it was replaced. In the crash test a validator was killed during voting and restarted 15~s later. Every ballot was still committed and its receipt verified, but ballots submitted around the crash waited up to about 20~s (the p90 and p99 of that run); we did not analyse the cause of that delay further.
+
+This deployment has the same trust limitation as the prototype, made explicit to voters by the setup notice: while all authorities run on one host, its operator can link ballots to voters. Real phone browsers and a study with human participants were not part of this evaluation.

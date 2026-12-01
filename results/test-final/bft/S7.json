@@ -1,0 +1,414 @@
+{
+ "scenario": "S7",
+ "started": "2026-11-30T07:36:52.461Z",
+ "env": {
+  "host": "vm",
+  "cpus": 2,
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "node": "v22.23.5",
+  "cometbft": "0.38.17",
+  "topology": "single host, 4 validator processes, loopback TCP via per-link proxies"
+ },
+ "events": [
+  {
+   "t": 1796024258298,
+   "name": "ready",
+   "ms": 8761
+  },
+  {
+   "t": 1796024259511,
+   "name": "checkpoint",
+   "ok": true,
+   "ms": 1212,
+   "height": 2,
+   "checkCode": 0,
+   "checkLog": "",
+   "code": 0,
+   "log": "",
+   "node": 0
+  },
+  {
+   "t": 1796024265226,
+   "name": "race",
+   "voter": 0,
+   "revoke": {
+    "ok": true,
+    "height": 5
+   },
+   "ballot": {
+    "ok": true,
+    "height": 4
+   }
+  },
+  {
+   "t": 1796024270858,
+   "name": "race",
+   "voter": 1,
+   "revoke": {
+    "ok": true,
+    "height": 8
+   },
+   "ballot": {
+    "ok": true,
+    "height": 7
+   }
+  },
+  {
+   "t": 1796024276652,
+   "name": "race",
+   "voter": 2,
+   "revoke": {
+    "ok": true,
+    "height": 11
+   },
+   "ballot": {
+    "ok": true,
+    "height": 10
+   }
+  },
+  {
+   "t": 1796024281640,
+   "name": "race",
+   "voter": 3,
+   "revoke": {
+    "ok": true,
+    "height": 14
+   },
+   "ballot": {
+    "ok": true,
+    "height": 13
+   }
+  },
+  {
+   "t": 1796024286794,
+   "name": "race",
+   "voter": 4,
+   "revoke": {
+    "ok": true,
+    "height": 17
+   },
+   "ballot": {
+    "ok": true,
+    "height": 16
+   }
+  },
+  {
+   "t": 1796024292199,
+   "name": "race",
+   "voter": 5,
+   "revoke": {
+    "ok": true,
+    "height": 20
+   },
+   "ballot": {
+    "ok": true,
+    "height": 19
+   }
+  },
+  {
+   "t": 1796024298282,
+   "name": "race",
+   "voter": 6,
+   "revoke": {
+    "ok": true,
+    "height": 23
+   },
+   "ballot": {
+    "ok": true,
+    "height": 22
+   }
+  },
+  {
+   "t": 1796024303810,
+   "name": "race",
+   "voter": 7,
+   "revoke": {
+    "ok": true,
+    "height": 26
+   },
+   "ballot": {
+    "ok": true,
+    "height": 25
+   }
+  },
+  {
+   "t": 1796024309238,
+   "name": "race",
+   "voter": 8,
+   "revoke": {
+    "ok": true,
+    "height": 29
+   },
+   "ballot": {
+    "ok": true,
+    "height": 28
+   }
+  },
+  {
+   "t": 1796024315159,
+   "name": "race",
+   "voter": 9,
+   "revoke": {
+    "ok": true,
+    "height": 32
+   },
+   "ballot": {
+    "ok": true,
+    "height": 31
+   }
+  },
+  {
+   "t": 1796024316982,
+   "name": "close",
+   "ok": true,
+   "ms": 1813,
+   "height": 34,
+   "checkCode": 0,
+   "checkLog": "",
+   "code": 0,
+   "log": "",
+   "node": 1
+  },
+  {
+   "t": 1796024319510,
+   "name": "agreement",
+   "nodes": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "heights": [
+    35,
+    35,
+    35,
+    35
+   ],
+   "sizes": [
+    22,
+    22,
+    22,
+    22
+   ],
+   "appHashes": [
+    "c6a04caece37a8b00a687f112ec982a039458707828718e29e6154bda2189058",
+    "c6a04caece37a8b00a687f112ec982a039458707828718e29e6154bda2189058",
+    "c6a04caece37a8b00a687f112ec982a039458707828718e29e6154bda2189058",
+    "c6a04caece37a8b00a687f112ec982a039458707828718e29e6154bda2189058"
+   ],
+   "agree": true
+  },
+  {
+   "t": 1796024325145,
+   "name": "final",
+   "agreement": true,
+   "chainLogEqualsAppLog": true,
+   "auditOk": true,
+   "auditReason": null,
+   "rootMatchesAppHash": true,
+   "entries": [
+    "checkpoint",
+    "ballot",
+    "revoke",
+    "ballot",
+    "revoke",
+    "ballot",
+    "revoke",
+    "ballot",
+    "revoke",
+    "ballot",
+    "revoke",
+    "ballot",
+    "revoke",
+    "ballot",
+    "revoke",
+    "ballot",
+    "revoke",
+    "ballot",
+    "revoke",
+    "ballot",
+    "revoke",
+    "close"
+   ],
+   "counts": [
+    0,
+    0,
+    10
+   ],
+   "expectedCounts": [
+    0,
+    0,
+    10
+   ]
+  },
+  {
+   "t": 1796024325146,
+   "name": "race_summary",
+   "races": 10,
+   "ballotFirst": 10,
+   "revokeFirst": 0,
+   "allRevocationsActivated": true
+  }
+ ],
+ "races": [
+  {
+   "voter": 0,
+   "revoke": {
+    "ok": true,
+    "height": 5
+   },
+   "ballot": {
+    "ok": true,
+    "height": 4
+   }
+  },
+  {
+   "voter": 1,
+   "revoke": {
+    "ok": true,
+    "height": 8
+   },
+   "ballot": {
+    "ok": true,
+    "height": 7
+   }
+  },
+  {
+   "voter": 2,
+   "revoke": {
+    "ok": true,
+    "height": 11
+   },
+   "ballot": {
+    "ok": true,
+    "height": 10
+   }
+  },
+  {
+   "voter": 3,
+   "revoke": {
+    "ok": true,
+    "height": 14
+   },
+   "ballot": {
+    "ok": true,
+    "height": 13
+   }
+  },
+  {
+   "voter": 4,
+   "revoke": {
+    "ok": true,
+    "height": 17
+   },
+   "ballot": {
+    "ok": true,
+    "height": 16
+   }
+  },
+  {
+   "voter": 5,
+   "revoke": {
+    "ok": true,
+    "height": 20
+   },
+   "ballot": {
+    "ok": true,
+    "height": 19
+   }
+  },
+  {
+   "voter": 6,
+   "revoke": {
+    "ok": true,
+    "height": 23
+   },
+   "ballot": {
+    "ok": true,
+    "height": 22
+   }
+  },
+  {
+   "voter": 7,
+   "revoke": {
+    "ok": true,
+    "height": 26
+   },
+   "ballot": {
+    "ok": true,
+    "height": 25
+   }
+  },
+  {
+   "voter": 8,
+   "revoke": {
+    "ok": true,
+    "height": 29
+   },
+   "ballot": {
+    "ok": true,
+    "height": 28
+   }
+  },
+  {
+   "voter": 9,
+   "revoke": {
+    "ok": true,
+    "height": 32
+   },
+   "ballot": {
+    "ok": true,
+    "height": 31
+   }
+  }
+ ],
+ "final": {
+  "agreement": true,
+  "chainLogEqualsAppLog": true,
+  "auditOk": true,
+  "auditReason": null,
+  "rootMatchesAppHash": true,
+  "entries": [
+   "checkpoint",
+   "ballot",
+   "revoke",
+   "ballot",
+   "revoke",
+   "ballot",
+   "revoke",
+   "ballot",
+   "revoke",
+   "ballot",
+   "revoke",
+   "ballot",
+   "revoke",
+   "ballot",
+   "revoke",
+   "ballot",
+   "revoke",
+   "ballot",
+   "revoke",
+   "ballot",
+   "revoke",
+   "close"
+  ],
+  "counts": [
+   0,
+   0,
+   10
+  ],
+  "expectedCounts": [
+   0,
+   0,
+   10
+  ]
+ },
+ "raceSummary": {
+  "races": 10,
+  "ballotFirst": 10,
+  "revokeFirst": 0,
+  "allRevocationsActivated": true
+ },
+ "status": "completed",
+ "finished": "2026-11-30T07:38:45.149Z"
+}

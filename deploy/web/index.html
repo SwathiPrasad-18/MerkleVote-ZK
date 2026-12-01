@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MerkleVote-RF</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1 id="elname">MerkleVote-RF</h1>
+  <p id="phase" class="muted">Loading…</p>
+</header>
+<nav id="tabs"><button data-tab="enrol" class="on">1 · Enrol</button><button data-tab="vote">2 · Vote</button><button data-tab="results">Results &amp; audit</button></nav>
+<main>
+  <section id="tab-enrol" class="tab">
+    <h2>Enrol</h2>
+    <div id="enrolbox"></div>
+  </section>
+  <section id="tab-vote" class="tab" hidden>
+    <h2>Vote</h2>
+    <div id="votebox"></div>
+    <div id="receipt" class="card" hidden></div>
+  </section>
+  <section id="tab-results" class="tab" hidden>
+    <h2>Results</h2>
+    <div id="tally"></div>
+    <h2>Public audit</h2>
+    <p class="muted">Re-checks every log entry against the validators' signed state, every registration proof, and the trustees' decryption proofs.</p>
+    <button id="auditBtn">Run the audit</button>
+    <p id="auditMsg"></p>
+  </section>
+  <aside class="card trust">
+    <h3>Check before you trust this page</h3>
+    <p>Validator set fingerprint: <b id="fp" class="mono">…</b></p>
+    <p class="muted">Compare it with the fingerprint published by the election organisers. Your browser verifies your receipt against these validators' signatures, not against this server.</p>
+    <p id="notice" class="warn"></p>
+  </aside>
+</main>
+<script src="/snarkjs.min.js"></script>
+<script src="/mvrf.bundle.js"></script>
+<script src="/voter.js"></script>
+</body>
+</html>

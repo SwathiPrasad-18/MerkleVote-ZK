@@ -1,0 +1,15 @@
+{
+  "name": "mvrf-bft",
+  "version": "1.0.0",
+  "description": "[Byzantine-Fault Tolerant][bft] [State Machine Replication][smr]. Or [Blockchain], for short.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "protobufjs": "^7.4.0"
+  }
+}

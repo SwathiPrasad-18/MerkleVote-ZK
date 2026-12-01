@@ -1,0 +1,102 @@
+%% MerkleVote-RF -- manuscript for the Journal of Information Security and Applications (Elsevier), elsarticle class.
+%% Build: latexmk -pdf main.tex   (pdflatex + bibtex, elsarticle-num style)
+%% Items in \TODO{...} can be supplied only by the authors and are printed in red until done.
+\documentclass[preprint,12pt]{elsarticle}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,graphicx,booktabs,longtable,array,calc,xcolor,microtype,newunicodechar}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tikz}\usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds}
+\newunicodechar{·}{\ensuremath{\cdot}}\newunicodechar{×}{\ensuremath{\times}}\newunicodechar{Σ}{\ensuremath{\Sigma}}
+\newunicodechar{λ}{\ensuremath{\lambda}}\newunicodechar{ρ}{\ensuremath{\rho}}\newunicodechar{σ}{\ensuremath{\sigma}}
+\newunicodechar{‖}{\ensuremath{\|}}\newunicodechar{′}{\ensuremath{'}}\newunicodechar{ℓ}{\ensuremath{\ell}}
+\newunicodechar{∈}{\ensuremath{\in}}\newunicodechar{−}{\ensuremath{-}}\newunicodechar{≤}{\ensuremath{\le}}
+% pandoc table/list helpers
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\real}[1]{#1}
+\makeatletter\def\fps@figure{tbp}\makeatother
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\usepackage{etoolbox}\AtBeginEnvironment{longtable}{\small}\setlength{\emergencystretch}{3em}\setlength{\tabcolsep}{4pt}
+\newcommand{\TODO}[1]{\textcolor{red}{[#1]}}
+\journal{Journal of Information Security and Applications\qquad}
+
+% ------------------------------------------------------------------------------------------------ figures
+\newcommand{\FIGFLOW}{%
+\begin{figure}[tbp]\centering\small
+\begin{tikzpicture}[box/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=3pt,font=\footnotesize,text width=24mm},
+  >={Stealth[length=2mm]}, lane/.style={font=\footnotesize\bfseries,anchor=west,text width=17mm}]
+\node[lane] at (-1.2,0) {Voter};\node[lane] at (-1.2,-1.7) {Registrar};\node[lane] at (-1.2,-3.4) {Ballot log\\ (BFT)};\node[lane] at (-1.2,-5.1) {RA\\ ($t_R$ of $m$)};
+\node[box] (reg) at (2.0,0) {sample $s,r,\rho$; escrow $(U,ct)$ of $N_E$; REG proof};
+\node[box] (il) at (2.0,-1.7) {verify REG, append to IL};
+\node[box] (ck) at (5.0,-1.7) {sign checkpoint (monotone tree)};
+\node[box] (wit) at (5.0,0) {take the witness \emph{once}};
+\node[box] (vote) at (8.0,0) {ballot + ELIG proof with $N_E$};
+\node[box] (e1) at (2.0,-3.4) {\texttt{checkpoint}};
+\node[box] (e2) at (5.0,-3.4) {\texttt{ballot} $N_a$ accepted};
+\node[box,very thick] (e3) at (8.0,-3.4) {\texttt{revoke} $N_b$: cutover point};
+\node[box] (e4) at (11.0,-3.4) {\texttt{ballot} $N_b$ rejected};
+\node[box] (crl) at (5.0,-5.1) {POL request to CRL; check record and REG};
+\node[box] (dec) at (8.0,-5.1) {$t_R$ DLEQ shares; recover $N_E$};
+\draw[->] (reg)--(il); \draw[->] (il)--(ck); \draw[->] (ck)--(wit); \draw[->] (wit)--(vote);
+\draw[->] (ck.south west) ++(0.3,0) -- ++(0,-0.35) -| (e1.north);
+\draw[->] (vote.east) -| (e4.north);
+\draw[->] (e1)--(e2); \draw[->] (e2)--(e3); \draw[->] (e3)--(e4);
+\draw[->] (crl)--(dec); \draw[->] (dec)--(e3);
+\end{tikzpicture}
+\caption{MerkleVote-RF protocol flow: registration with an escrowed nullifier, a one-time witness, and one revocation applied at an exact position of the ordered ballot log. Ballots with $N_b$ ordered before the \texttt{revoke} entry stay counted; later ones are rejected.}\label{fig:flow}
+\end{figure}}
+\newcommand{\FIGEONE}{\begin{figure}[tbp]\centering\includegraphics[width=0.72\linewidth]{figs/fig_e1_prove_vs_depth.pdf}
+\caption{Eligibility proving time against tree depth (capacity $2^{d}$), ESC versus the strict-cutover baseline B0; medians with 95\% bootstrap confidence intervals, $n=30$ per point (E1).}\label{fig:e1}\end{figure}}
+\newcommand{\FIGETWO}{\begin{figure}[tbp]\centering\includegraphics[width=\linewidth]{figs/fig_e2_offline_bytes.pdf}
+\caption{Bytes an honest voter must download after missing epochs, by design and revocation rate (E2, exact index-level simulation, 30 seeds). ESC needs 0 bytes in every configuration.}\label{fig:e2}\end{figure}}
+\newcommand{\FIGEFOUR}{\begin{figure}[tbp]\centering\includegraphics[width=0.72\linewidth]{figs/fig_e4_latency_ecdf.pdf}
+\caption{Empirical CDF of ballot commit latency and revocation activation latency on a 4-validator CometBFT network, 5 independent networks.}\label{fig:e4}\end{figure}}
+\newcommand{\DEPLOYSECTION}{{\sloppy\input{deploy.tex}\par}}
+
+\begin{document}
+\begin{frontmatter}
+\title{Witness-Free Revocation for Anonymous E-Voting: Escrowed Election Nullifiers with Revocation-Linearizable Acceptance on a BFT Bulletin Board}
+
+\author[a]{S. Vijay Abraham}\ead{vijayabraham17@gmail.com}
+\author[a]{B. Swathi Prasad}\ead{bswathiprasad22@gmail.com}
+\author[b]{Shanthi Thangam M\corref{cor}}\ead{mshanthithangam@gmail.com}
+\cortext[cor]{Corresponding author.}
+\affiliation[a]{organization={Department of Computer Science and Engineering with Cyber Security, Sathyabama Institute of Science and Technology},city={Chennai},postcode={600119},state={Tamil Nadu},country={India}}
+\affiliation[b]{organization={Department of Computer Science and Engineering, Sathyabama Institute of Science and Technology},city={Chennai},postcode={600119},state={Tamil Nadu},country={India}}
+
+\begin{abstract}
+Anonymous e-voting systems that prove eligibility by Merkle membership face a dilemma when a credential is revoked during an election. If verifiers accept only the newest registry root, every honest voter must refresh their witness after each change. If they accept recent roots for a window, a revoked voter can still vote inside that window. We separate eligibility from revocation. Eligibility is membership in a monotone issuance tree, so any certified root stays valid. At registration each voter escrows their election nullifier to a threshold of revocation authorities, with a zero-knowledge proof that the escrow is correct. Revoking a voter decrypts only that nullifier and records it as an ordered entry in the BFT-ordered ballot log, from which position the board rejects it. We define revocation-linearizable acceptance (RLA), give game-based reductions, and implement the design with Circom/Groth16, ristretto255 ballots and CometBFT. Bounded TLA+ model checking finds RLA or witness-freeness violations in strict-cutover and root-window designs, and none in ours. Eligibility proving costs the same as the baseline within 95\% confidence intervals; an offline voter downloads 0 bytes, against 3.3 MB per missed epoch for the baseline at $2^{20}$ capacity and 1\% revocation. On four validators a revocation takes effect about 2.9 s after submission. A containerised deployment with an in-browser client and light-client receipts passed automated end-to-end, fault-injection and load tests.
+\end{abstract}
+
+\begin{highlights}
+\item Revocation of anonymous voters at an exact, publicly auditable log position.
+\item Honest voters never refresh witnesses; offline voters download nothing.
+\item Escrowed election nullifier proven correct in a Groth16 registration circuit.
+\item TLA+ finds violations in strict-cutover and root-window designs, none in ours.
+\item Open deployment on CometBFT with light-client receipts and automated testing.
+\end{highlights}
+
+\begin{keyword}
+electronic voting \sep anonymous credentials \sep credential revocation \sep zero-knowledge proofs \sep nullifiers \sep Byzantine fault tolerance \sep TLA+
+\end{keyword}
+\end{frontmatter}
+
+\input{body.tex}
+
+\section*{Declarations}
+\paragraph{Data and code availability} Code, circuits, the formal model, the deployment, raw results and analysis scripts are in the repository \url{https://github.com/SwathiPrasad-18/MerkleVote-ZK}, branch \texttt{research/merkelevote-rf}. \TODO{Push the branch and archive a release on Zenodo; insert the DOI here.}
+
+\section*{Acknowledgements}
+We are grateful to the School of Computing at Sathyabama Institute of Science and Technology, and in particular its Department of Computer Science and Engineering, for supporting this research.
+
+\paragraph{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process} During the preparation of this work the authors used Claude (Anthropic), an AI assistant, to audit the predecessor code, implement and test the changes, run the experiments, draft the security arguments and draft this text. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article. The use of AI in the research itself is also described in Sections~7--8.
+
+\paragraph{Declaration of competing interest} None of the authors has a financial or non-financial interest related to this work.
+\paragraph{Funding} No external funding was obtained for this study.
+\paragraph{CRediT authorship contribution statement} \textbf{S. Vijay Abraham:} Conceptualization, Methodology, Software, Investigation, Writing -- original draft. \textbf{B. Swathi Prasad:} Conceptualization, Methodology, Software, Investigation, Writing -- original draft. \textbf{Shanthi Thangam M:} Supervision, Validation, Writing -- review \& editing. All authors read and approved the final manuscript.
+\paragraph{Ethics approval} Not required: the study involved no human participants and no personal data, and every experiment ran on synthetic inputs.
+
+\bibliographystyle{elsarticle-num}
+\bibliography{refs}
+\end{document}

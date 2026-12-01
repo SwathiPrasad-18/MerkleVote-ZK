@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MerkleVote-RF · Registrar &amp; admin</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>Registrar &amp; election admin</h1>
+  <p id="status" class="muted">Loading…</p>
+</header>
+<main>
+  <section id="login" class="card">
+    <h2>Sign in</h2>
+    <input type="password" id="pw" placeholder="Admin password" autocomplete="current-password"> <button id="loginBtn">Sign in</button>
+    <p id="loginMsg"></p>
+  </section>
+  <div id="panels" hidden>
+    <section class="card">
+      <h2>1 · Approve voters at the desk</h2>
+      <p class="muted">Check the person's ID. Ask them for the 6-character code on their screen, type it and their registration number, then approve. Each registration number can enrol once.</p>
+      <div id="requests"></div>
+      <button id="reloadReq">Refresh list</button>
+    </section>
+    <section class="card">
+      <h2>2 · Publish a checkpoint</h2>
+      <p class="muted">Newly approved voters can vote only after a checkpoint that includes them. The first checkpoint opens voting. Voters never need to update anything after they enrol.</p>
+      <button id="ckptBtn">Publish checkpoint</button>
+    </section>
+    <section class="card">
+      <h2>3 · Revoke a voter (during voting)</h2>
+      <p class="muted">Takes effect at an exact position in the validators' log: this voter's ballots ordered after it are rejected; a ballot already cast stays counted. Revocation reveals whether this voter has voted (not how).</p>
+      <input id="revNo" placeholder="Registration number"> <input id="revReason" placeholder="Reason (recorded)"> <button id="revBtn" class="danger">Revoke</button>
+    </section>
+    <section class="card">
+      <h2>4 · Close and tally</h2>
+      <button id="closeBtn" class="danger">Close voting</button> <button id="finBtn">Audit &amp; compute tally</button> <button id="resyncBtn">Resync with validators</button>
+    </section>
+    <p id="adminMsg"></p>
+  </div>
+</main>
+<script src="/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,640 @@
+\section{Introduction}
+
+Revoking an anonymous voter's eligibility in the middle of an election is either inexact or forces every honest voter to re-prove. Zero-knowledge (ZK) voting systems usually encode eligibility as membership of a commitment in a Merkle tree and prevent double voting with an election-scoped nullifier \cite{semaphore,emami2023,davinci2026}. Revocation then means changing the tree. The verifier must decide which roots it still accepts, and both answers in use have a cost:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Strict cutover} (accept only the newest root): exact, but every honest voter must refresh their Merkle path after every change. Ballots proved just before a change are rejected, and offline voters must download deltas or the whole leaf list.
+\item
+  \textbf{Root window} (accept the last W roots or a time window): honest voters keep working, but a revoked member can still produce accepted proofs until the window passes. Semaphore V4's group contract, for example, keeps superseded roots valid for \texttt{merkleTree\-Duration}, by default one hour.
+\end{itemize}
+
+A second problem is auditability. In the MerkleVote-ZK prototype that this work extends, the board enforced the strict cutover, but the public audit accepted any certified root. A board quorum could therefore count a revoked credential's ballot and still pass the audit (audit finding F-01, reproduced by an automated test).
+
+\textbf{This paper.} We separate eligibility from revocation:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Eligibility is membership in a \textbf{monotone issuance tree}: leaves are never changed, so a proof against any certified root stays sound.
+\item
+  At registration each voter escrows their \textbf{election nullifier} to t-of-m revocation authorities (RA), with a Groth16 proof that the escrow encrypts the nullifier of the committed credential.
+\item
+  To revoke, the RA threshold-decrypt that single escrow and the result is posted as an \textbf{ordered \texttt{revoke} entry} in the BFT-ordered ballot log. Every later ballot with that nullifier is rejected.
+\item
+  Board replicas, trustees and public auditors run \textbf{one shared acceptance function} over the ordered log. A ballot counts if and only if it was acceptable at its log position.
+\end{enumerate}
+
+\textbf{Contributions.} The building blocks are known. Per-period revocation tokens with backward unlinkability come from verifier-local revocation (VLR) group signatures. SNARK-verifiable encryption, threshold decryption with Chaum--Pedersen proofs and BFT logs are standard. Revocation for general anonymous credentials without updates to every user also exists \cite{uppr2025,edalatnejad2026}. Our contribution is therefore specific to voting. The revocation token is the election nullifier itself, so the board's existing double-vote check enforces it with no extra client proof, interaction or status download. The cutover is defined at a position of a BFT-ordered ballot log and audited against a corrupt board. We contribute the property, a construction that achieves it for anonymous voting, and its evaluation:
+
+\begin{itemize}
+\tightlist
+\item
+  C1. A definition of \textbf{revocation-linearizable acceptance (RLA)} and \textbf{witness-freeness}, and evidence that the two designs in use each violate one of them (bounded TLA+ model checking, Section 6).
+\item
+  C2. A construction that satisfies both, against a fully corrupt board for RLA. Its costs are the registration proof, one threshold decryption per revocation, and a new trust assumption on the RA (Section 5).
+\item
+  C3. An open implementation on unmodified CometBFT, with fault injection (crash, quorum loss, partition, delay, resets, faulty application, double-signing). There is also a regression suite of attacks, including the audit gap found in the predecessor system (Sections 7--8).
+\item
+  C4. A measured comparison with a strict-cutover baseline and a root-window design: proving cost, what offline voters must download, per-entry validation cost and revocation latency, with 95\% bootstrap confidence intervals (Section 8).
+\end{itemize}
+
+We do not claim coercion resistance, receipt-freeness, cast-as-intended verifiability or network anonymity.
+
+\section{Related work}
+
+No inspected voting system offers mid-election revocation that is both exact and witness-free. Table~\ref{tab:related} summarises the closest designs.
+
+\begin{table}[tbp]\centering\footnotesize
+\caption{Revocation during an election in related voting designs.}\label{tab:related}
+\begin{tabular}{@{}*{5}{>{\raggedright\arraybackslash}p{0.172\linewidth}}@{}}\toprule
+System & Eligibility & Revocation during the election & Stale-root rule & Public audit of the cutover\\\midrule
+MerkleVote-ZK (predecessor) & Groth16 Merkle membership, certified checkpoint & leaf zeroed at the next epoch & newest root only & no (finding F-01)\\
+Semaphore V4 \cite{semaphore} & Groth16 Merkle membership & \texttt{removeMember} & superseded roots valid for \texttt{merkleTree\-Duration} (default 1 h) & on-chain checks\\
+DAVINCI \cite{davinci2026} & Merkle census or CSP signature; ZK-rollup state transitions & not supported for Merkle censuses; CSP credentials not revocable & origin-dependent & transitions proven; analysis stated as informal\\
+Emami et al. \cite{emami2023} & zk-SNARK, Ethereum & not established & -- & --\\
+MACI \cite{maci} & key registration & voter-initiated key change (anti-bribery), not authority revocation & -- & coordinator proofs\\
+This work & monotone issuance tree + escrowed nullifier & ordered \texttt{revoke} entry & any certified root & yes, replay of the shared predicate\\\bottomrule
+\end{tabular}\end{table}
+
+\textbf{Revocation for anonymous credentials.} Verifier-local revocation (VLR) group signatures publish per-user tokens that verifiers check locally \cite{boneh2004}. Backward-unlinkable variants scope tokens to time periods so that earlier signatures stay unlinkable \cite{nakanishi2005,libert2009}. Bringer and Patey make the check efficient \cite{bringer2012}. Our election-scoped nullifier plays the role of a per-period VLR token, with the election as the period. The board's existing nullifier lookup then becomes the revocation check. BLAC and PEREA blacklist misbehaving anonymous users without a TTP, based on a past session's ticket \cite{blac2010,perea2011}, which is a different trigger. Accountable and auditable revocation with threshold openers appears in PAPR \cite{papr2023}, ZEBRA \cite{zebra2022} and S-Cred \cite{scred2024}. SNARK credentials built from existing identity appear in zk-creds \cite{zkcreds2023}.
+
+\textbf{Accumulators and witness updates.} Dynamic accumulators and Merkle registries require holders to update witnesses after changes. Recent work reduces the cost through outsourced or delegated, privacy-preserving updates \cite{he2026,seres2026,flamini2026}. These approaches lower the cost of updating; ours removes revocation-driven updates altogether, at the price of a revocation-authority trust assumption (Section 3).
+
+\textbf{Real-time revocation for general anonymous credentials.} Two recent schemes remove per-revocation updates for all holders:
+
+\begin{itemize}
+\tightlist
+\item
+  UPPR publishes per-credential VRF tokens in a Bloom-filter cascade on a blockchain. Holders prove non-revocation with one ZK proof and can stay offline \cite{uppr2025}.
+\item
+  Edalatnejad et al.~build real-time revocation with decentralized revocation authorities on Private Record Certification, using PIR and MPC \cite{edalatnejad2026}.
+\end{itemize}
+
+Both target general credentials. They do not define when a revocation takes effect relative to an ordered log of uses, nor what happens to uses that occurred before the revocation. ShadowPath \cite{shadowpath2027} moves status lookup to the holder but leaves the ordering of revocation and presentation outside its threat model. World ID 4.0 \cite{worldid4} computes nullifiers with a threshold OPRF over the leaf index. Its specification lists credential revocation as future work and notes that colluding OPRF nodes could compute any user's nullifier. That is the same exposure our RA assumption creates. \textbf{Comparison with Edalatnejad et al.~(full text).} A client contacts the n revocation authorities before \emph{every} presentation, in six interaction rounds. It obtains a threshold-signed, timestamped certificate that its hidden record is valid. Verifiers accept certificates within an application-specific freshness window, targeted at a few seconds. There is no public log and no defined cutover point, and a certificate obtained just before revocation stays valid until it expires.
+
+MerkleVote-RF differs in three ways:
+
+\begin{itemize}
+\tightlist
+\item
+  It needs no client interaction or extra proof at voting time.
+\item
+  The cutover is an exact log position that a public auditor re-checks.
+\item
+  Revocation exploits the one-show nature of a ballot.
+\end{itemize}
+
+Their design has the stronger privacy property: the credential index stays hidden unless \emph{all} n authorities collude. In ours, $t_{R}$ authorities together with the registrar can link ballots to persons. We therefore position the two as complementary: theirs fits repeated presentations, ours fits one-shot, publicly audited uses such as voting. For UPPR, ShadowPath and World ID we read only the abstracts or specifications.
+
+\textbf{Coercion and vote updating.} DeVoS \cite{devos2024}, FiltrumVote \cite{filtrumvote} and trapdoor-chain vote updating \cite{erdmanis2026} address deniable vote updating, and enhanced credentials for e-voting have been proposed for related settings \cite{truderung2025}. This is orthogonal to revocation and outside our scope.
+
+\section{System and threat model}
+
+RLA must hold even when every board replica is corrupt. Privacy of non-revoked voters needs fewer than $t_{R}$ corrupt revocation authorities. The ballot choice needs fewer than t corrupt trustees.
+
+\textbf{Parties.}
+
+\begin{itemize}
+\tightlist
+\item
+  Voters hold a credential secret s and blinding r.
+\item
+  The registrar (REG) checks identity, appends commitments to the issuance log and signs registry checkpoints. In the prototype this is a 2-of-3 committee.
+\item
+  A revocation-policy key (POL) signs revocation requests.
+\item
+  Revocation authorities $\mathrm{RA}_{1}$..$\mathrm{RA}_{m}$ (threshold $t_{R}$) hold shares of a BabyJubJub key and keep an append-only credential revocation log (CRL).
+\item
+  n = 3f + 1 board replicas order the election ballot log (EBL) with CometBFT \cite{cometbft}.
+\item
+  Trustees (threshold t) hold shares of the ristretto255 ballot key.
+\item
+  Auditors are anyone holding public data.
+\end{itemize}
+
+\textbf{Logs.}
+
+\begin{itemize}
+\tightlist
+\item
+  Issuance log (IL): RFC 6962 log of \texttt{(index,\ c,\ escrow)}.
+\item
+  CRL: RFC 6962 log of POL-signed requests.
+\item
+  EBL: totally ordered entries \texttt{checkpoint\ \textbar{}\ ballot\ \textbar{}\ revoke\ \textbar{}\ close}.
+\end{itemize}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Party
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Corruption considered
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Consequence if exceeded
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Voters & any number, colluding & -- (credential transfer is not prevented) \\
+Registrar & malicious for audit claims (forks and rewritten history are detected); can enrol fake voters & fake enrolment is detectable in the IL, not preventable \\
+POL & malicious & can revoke anyone; every revocation is signed and public \\
+RA & fewer than $t_{R}$ corrupt & $t_{R}$ or more RA plus REG can link every ballot to a leaf index (not to the vote choice) \\
+Board & all replicas corrupt (RLA safety); at most f corrupt (liveness, no censorship) & censorship of a \texttt{revoke} entry is detected at \texttt{close}, not prevented \\
+Trustees & fewer than t corrupt & ballot secrecy lost \\
+Network & asynchronous, adversarial scheduling; eventual delivery for liveness & -- \\
+\end{longtable}
+
+Out of scope: coercion resistance, receipt-freeness, cast-as-intended verification, client-device compromise, network-level anonymity and identity fraud at enrolment. The RA assumption is the main trust cost of the design. It is absent from the strict-cutover baseline and must be weighed against the witness churn it removes (Section 9).
+
+\section{Preliminaries}
+
+All primitives are standard; the notation below is used in Sections 5 and 6.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Fields and groups.} $\mathbb{F}_p$ is the BN254 scalar field. BabyJubJub is the twisted Edwards curve over $\mathbb{F}_p$, with base point B8 and prime subgroup order ℓ. Ballots use ristretto255, a prime-order group.
+\item
+  \textbf{Hashes.} Poseidon H over $\mathbb{F}_p$.~Domain tags are $\mathrm{DOM}_{x}$ = SHA-256(``MVRF/v1/'' ‖ x) mod p for x in \{leaf, nullifier, escrow-mask, checkpoint, param\}. RFC 6962 \cite{rfc6962} Merkle logs use SHA-256 with leaf/node prefixes.
+\item
+  \textbf{Credential, nullifier, checkpoint digest:}
+\end{itemize}
+
+\begin{gather*}c = H(\mathrm{DOM_{leaf}}, s, r), \qquad N_E = H(\mathrm{DOM_{nul}}, s, E),\\ K = H\big(\mathrm{DOM_{ckpt}}, R_h, L_h, h, H(\mathrm{DOM_{param}}, E, P)\big)\end{gather*}
+
+Here $R_{h}$ is the issuance-tree root and $L_{h}$ the issuance-log root at checkpoint h. E is the election identifier and P the digest of the election manifest. The manifest includes the RA public key and the POL key.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Escrow} (hashed ElGamal on BabyJubJub with a Poseidon mask), with ρ \textless{} $2^{250}$ \textless{} ℓ:
+\end{itemize}
+
+\[U = \rho \cdot B_8, \qquad Z = \rho \cdot PK_{RA}, \qquad ct = N_E + H(\mathrm{DOM_{esc}}, Z_x, Z_y, E, c) \bmod p\]
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Threshold decryption.} Each $\mathrm{RA}_{j}$ publishes $D_{j}$ = $\mathit{sk}_{j}$ · U with a Chaum--Pedersen proof that $\log_{B_8}$($\mathit{PK}_{j}$) = $\log_{U}$($D_{j}$). Then Z = Σ $\lambda_{j}$ $D_{j}$ over any $t_{R}$ valid shares, and $N_{E}$ = ct − H($\mathrm{DOM}_{\mathrm{esc}}$, Z, E, c).
+\item
+  \textbf{Proof system.} Groth16 over BN254 (circom 2.2.3, snarkjs 0.7.6). The prototype uses development keys from a single local contribution.
+\item
+  \textbf{Ballots.} Exponential ElGamal over ristretto255 under a t-of-n trustee key from Feldman-VSS DKG. Each ballot carries Cramer--Damgård--Schoenmakers 0/1 proofs and a Chaum--Pedersen sum-to-one proof, Fiat--Shamir-bound to (E, $N_{E}$). Its digest B is a public input of the eligibility proof. These components are inherited from MerkleVote-ZK and are not a contribution.
+\end{itemize}
+
+\section{Construction}
+
+Eligibility never changes after issuance; revocation is a deterministic, publicly verifiable function of a registered escrow, applied at one log position.
+
+\FIGFLOW
+
+The voter's witness comes from the first checkpoint and is never refreshed. The \texttt{revoke} entry is the only thing that changes whether ballots with nullifier $N_{b}$ are accepted.
+
+\subsection{Registration}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The voter samples s, r ∈ $\mathbb{F}_p$ and ρ \textless{} $2^{250}$, computes c, $N_{E}$ and the escrow (U, ct), and proves the REG relation. The public inputs are (E, c, U, ct, $\mathit{PK}_{\mathrm{RA}}$) and the private witness is (s, r, ρ). The circuit enforces all of Section 4's equations and the 250-bit range of ρ, in 8,395 constraints.
+\item
+  The registrar checks identity and one-person uniqueness (outside the cryptography). It then checks that U is a subgroup point other than the identity and that ct \textless{} p, verifies the REG proof against the manifest key $\mathit{PK}_{\mathrm{RA}}$, and appends \texttt{issue\ \textbar{}\ index\ \textbar{}\ c\ \textbar{}\ U\ \textbar{}\ ct} to the issuance log.
+\item
+  At each checkpoint the registrar committee signs \texttt{(E,\ h,\ R\_h,\ IL\ root,\ IL\ size,\ P)}. The checkpoint enters the EBL as an ordered \texttt{checkpoint} entry, valid only if it extends the previous one (RFC 6962 consistency).
+\end{enumerate}
+
+\subsection{Voting}
+
+The voter takes a Merkle witness once, from any activated checkpoint containing c.~The ELIG relation has public inputs (K, E, $N_{E}$, B) and proves leaf membership under $R_{h}$, the opening of K, and the nullifier. It is 13,070 constraints at depth 20. B is bound through the Groth16 verification equation; the circuit uses no dummy constraint. Because leaves never change, the witness stays valid for the whole election.
+
+\subsection{Revocation}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  POL signs \texttt{req\ =\ (E,\ serial,\ index,\ reasonDigest)}. RA append it to the CRL in serial order.
+\item
+  Each RA member posts $D_{j}$ with a DLEQ proof. Anyone combines $t_{R}$ valid shares and recovers $N_{E}$.
+\item
+  The \texttt{revoke} entry carries the request, the issuance-log inclusion proof of \texttt{(index,\ c,\ U,\ ct)} against an activated checkpoint, the shares and $N_{E}$. Its EBL position is the \textbf{effective revocation point}.
+\end{enumerate}
+
+\subsection{Shared acceptance predicate}
+
+Replicas (in CheckTx and FinalizeBlock), trustees and auditors run the same deterministic \texttt{Valid(σ,\ e)} and \texttt{Apply(σ,\ e)} over the EBL, where σ is the state after the prefix.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Entry
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Valid iff (in addition to: election open, correct E)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Apply
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{checkpoint} & committee quorum signature; digest opens; epoch = previous + 1; IL consistency proof & add K to the activated set \\
+\texttt{ballot} & K activated; $N_{E}$ not used; \textbf{$N_{E}$ not revoked}; B matches the ballot; ballot proofs and ELIG proof verify & mark $N_{E}$ used \\
+\texttt{revoke} & POL signature; serial = number of revocations + 1; index not revoked; IL inclusion of (index, c, U, ct) under an activated checkpoint; at least $t_{R}$ valid DLEQ shares; recovered $N_{E}$ equals the posted $N_{E}$ & add $N_{E}$ to the revoked set \\
+\texttt{close} & $t_{R}$-signed CRL head; its size and root equal the revocations already applied & close the election \\
+\end{longtable}
+
+\textbf{Historical semantics.} A ballot ordered before the \texttt{revoke} entry of its nullifier stays counted (RETAIN). A ballot ordered after it is invalid. An EXCLUDE policy, which drops earlier ballots at tally, is a one-line variant that we have not evaluated.
+
+\subsection{Tally and audit}
+
+Trustees decrypt only the homomorphic aggregate of a closed log. First they replay the log through \texttt{Valid}, failing closed on the first invalid entry, and check that its RFC 6962 root equals the committed application hash. Auditors repeat the same replay and verify the trustees' Chaum--Pedersen decryption proofs.
+
+\section{Security analysis}
+
+We give game-based definitions and reductions; the full proofs are in the artifact (\texttt{research/\allowbreak{}protocol/\allowbreak{}SECURITY\_PROOFS.md}). \textbf{They are pen-and-paper proofs in the algebraic group model (AGM) and random-oracle model (ROM). They have not been machine-checked or independently reviewed, and they assume an honestly generated Groth16 CRS, which the prototype does not have.}
+
+\subsection{Assumptions and trust}
+
+We assume the following:
+
+\begin{itemize}
+\tightlist
+\item
+  Groth16 is knowledge-sound in the AGM \cite{fkl2018} and weakly simulation-extractable \cite{bksv2021}.
+\item
+  Poseidon is collision-resistant, and its domain-separated instances behave as random oracles where needed for privacy.
+\item
+  SHA-256 is collision-resistant, and Ed25519 is EUF-CMA.
+\item
+  The Chaum--Pedersen DLEQ proof is sound and zero-knowledge in the ROM.
+\item
+  CDH is hard in the BabyJubJub subgroup.
+\end{itemize}
+
+The escrowed nullifier of credential i is $N_{i}$ := $\mathit{ct}_{i}$ − H($\mathrm{DOM}_{\mathrm{esc}}$, sk·$U_{i}$, E, $c_{i}$). It is fixed by public data and the RA key.
+
+For RLA the adversary controls every board replica, the registrar, the checkpoint committee, POL and any number of voters. Only item (c) of the RLA game below also needs fewer than $t_{R}$ corrupt RA members.
+
+\subsection{Revocation-linearizable acceptance}
+
+\textbf{Game.} The adversary interacts with honest voters and the honest RA members and outputs a transcript: the ballot log L, the issuance log I with its REG proofs, and the tally. It wins if the auditor accepts and one of these holds:
+
+\begin{itemize}
+\item
+  \begin{enumerate}
+  \def\labelenumi{(\alph{enumi})}
+  \tightlist
+  \item
+    a counted ballot carries $N_{i}$ of a credential whose revoke entry is ordered before it;
+  \end{enumerate}
+\item
+  (a′) a counted ballot's nullifier equals no $N_{i}$ of a credential activated before it;
+\item
+  \begin{enumerate}
+  \def\labelenumi{(\alph{enumi})}
+  \setcounter{enumi}{1}
+  \tightlist
+  \item
+    a revoke entry for index i inserts a value other than $N_{i}$;
+  \end{enumerate}
+\item
+  \begin{enumerate}
+  \def\labelenumi{(\alph{enumi})}
+  \setcounter{enumi}{2}
+  \tightlist
+  \item
+    a request in the RA's CRL up to the signed close head has no revoke entry in L.
+  \end{enumerate}
+\end{itemize}
+
+\textbf{Theorem 1.} For every PPT adversary,
+\begin{multline*}\Pr[\mathrm{win}] \le \mathsf{Adv}^{\mathrm{ks}}_{\mathrm{ELIG}} + \mathsf{Adv}^{\mathrm{ks}}_{\mathrm{REG}} + 2\,\mathsf{Adv}^{\mathrm{cr}}_{\mathrm{Poseidon}}\\ + 2\,\mathsf{Adv}^{\mathrm{cr}}_{\mathrm{SHA256}} + t_R\,\mathsf{Adv}^{\mathrm{sound}}_{\mathrm{DLEQ}} + \mathsf{Adv}^{\mathrm{euf}}_{\mathrm{Ed25519}}.\end{multline*}
+
+\emph{Proof outline.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{(a′) Attribution.} Extract (s, r, path, R, \ldots) from the ballot's ELIG proof. The K ∈ Kset check pins R to a certified checkpoint. The issuance audit shows that R is the tree of the logged commitments, so c = $c_{i}$ for a logged record. The record's published REG proof yields (s*, r*, ρ). Poseidon collision resistance gives s = s*. Since sk·$U_{i}$ = ρ·PK, it follows that $N_{\mathrm{ballot}}$ = $N_{i}$.
+\item
+  \textbf{(b) Correct recovery.} The record is bound by an RFC 6962 inclusion proof. Every accepted share satisfies $D_{j}$ = $\mathit{sk}_{j}$·U by DLEQ soundness, and Lagrange interpolation gives sk·U, so the recovered value is $N_{i}$.
+\item
+  \textbf{(c) CRL completeness.} Any $t_{R}$ signers of the close head include an honest member, who signs only its own append-only CRL.
+\item
+  \textbf{(a) itself.} By (b), $N_{i}$ is in revoked($\sigma_{p-1}$). The auditor replays Valid($\sigma_{p-1}$, $e_{p}$), which rejects.
+\end{itemize}
+
+None of this depends on the board's honesty.
+
+\subsection{Witness-freeness and privacy}
+
+\textbf{Theorem 2 (WF).} An honest voter activated at checkpoint h, and not revoked, obtains an accepted ballot at every later position from the witness fetched once at h, whatever happens to other credentials.
+
+The argument has three parts:
+
+\begin{itemize}
+\tightlist
+\item
+  The tree is monotone and Kset only grows.
+\item
+  The revoked set contains only $N_{j}$ of other credentials, which equal $N_{i}$ with negligible probability.
+\item
+  $N_{i}$ can enter the used set only through someone who knows $s_{i}$.
+\end{itemize}
+
+\textbf{Theorem 3 (index-unlinkability).} Assume at most $t_{R}$ − 1 corrupt RA members, and let the registrar and board be corrupt. Then the ballot of an unrevoked voter cannot be linked to that voter's index, except with advantage
+\[\le 2\big(\mathsf{Adv}^{\mathrm{zk}} + \mathsf{Adv}^{\mathrm{wse}}_{\mathrm{REG}} + q_{\mathrm{RO}}\,\mathsf{Adv}^{\mathrm{cdh}} + \mathsf{Adv}^{\mathrm{zk}}_{\mathrm{DLEQ}}\big).\]
+
+The reduction goes through four hybrids:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Simulate the honest proofs.
+\item
+  Answer revocation queries by extracting ρ′ from the adversary's REG proofs, without sk.
+\item
+  Replace the victim's escrow mask with randomness, which costs a CDH break.
+\item
+  Replace the victim's commitment and nullifier with random values.
+\end{enumerate}
+
+\textbf{Theorem 4.} In the ROM, a voter's nullifiers in different elections are independent.
+
+Some leakage is by design. Revoking a voter publishes $N_{i}$, which reveals whether, and with which ballot ciphertext, that voter voted, but not the vote. $t_{R}$ colluding RA members plus the registrar can link all ballots to persons.
+
+\subsection{Three gaps found by the proofs}
+
+Writing these reductions exposed three gaps in our earlier design. All three are now fixed and covered by attack tests.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Gap
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Attack on the earlier design
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Fix
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+G1 & A corrupt registrar activates a leaf that is not in the issuance log & The auditor and trustees recompute every checkpoint's tree root from the log (ESC-09, ESC-10) \\
+G2 & A corrupt registrar pairs a commitment with an escrow that does not encrypt its nullifier, creating an unrevocable voter; the audit passed & Issue records commit to the REG proof digest, proofs are published, and the auditor re-verifies them (ESC-08) \\
+G3 & Revocation acted as a decryption oracle: shares for U′ = $U_{\mathrm{victim}}$ + x·B8 reveal the victim's nullifier, with no RA collusion & Honest RA members release shares only for a CRL-listed index whose certified record carries a valid REG proof, once per index (ESC-11) \\
+\end{longtable}
+
+The fixes have three costs:
+
+\begin{itemize}
+\tightlist
+\item
+  each issue record grows by 65 B;
+\item
+  the RA verifies one REG proof per revocation;
+\item
+  the auditor verifies one REG proof per registered voter (50.6 ms per record measured in E3; extrapolated, about 14 CPU-minutes for 16,384 voters, parallelizable).
+\end{itemize}
+
+\subsection{Bounded model checking (TLA+)}
+
+One TLA+ model runs the same predicate over three designs: the strict cutover (B0), a root window with W = 1 (SEM) and ours (ESC). Voters take their witness once (offline voters). The properties are stated independently of the predicate. TLC checked 2 voters, 3 checkpoints, logs of at most 8 entries with an honest board and at most 5 with a corrupt one.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Design
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Honest-board safety (RLA, uniqueness, close completeness)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Witness-freeness
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Audit soundness, corrupt board
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+B0 strict cutover & holds (5,254 states) & \textbf{violated} & holds (3,983,399 states) \\
+SEM root window & \textbf{violated} & \textbf{violated} & \textbf{violated} \\
+ESC (ours) & holds (20,168 states) & holds (20,168 states) & holds (4,012,033 states) \\
+\end{longtable}
+
+The shortest SEM counterexample: v1 is registered and its revocation is requested; v1 takes its witness; the next checkpoint drops v1; v1 then votes against the previous root, inside the window, and an honest board accepts. Three vacuity checks confirm that the ESC scenarios of interest are reachable. \textbf{Limits:} bounded parameters only; cryptography is assumed; consensus is abstracted to one agreed log; the match between model and code is manual.
+
+\section{Implementation}
+
+The prototype is Node.js and Circom, with one acceptance module shared by replicas, trustees and auditors. It extends the MerkleVote-ZK baseline, which is kept as a separate mode (B0) for comparison.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Component
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Location
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Notes
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Shared state machine & \texttt{src/\allowbreak{}statemachine.js} & \texttt{validateSync}, \texttt{validate}, \texttt{apply}; B0 and escrow modes \\
+Circuits & \texttt{circuits/\allowbreak{}rf/\allowbreak{}mvrf\_elig.circom}, \texttt{mvrf\_reg.circom} & circom 2.2.3; dev keys in \texttt{build/\allowbreak{}rf/\allowbreak{}} with constraint and compile records \\
+Escrow, RA, DLEQ & \texttt{src/\allowbreak{}rf/\allowbreak{}escrow.js}, \texttt{src/\allowbreak{}rf/\allowbreak{}ra.js} & BabyJubJub via circomlibjs; in-process Feldman DKG for the RA \\
+Voter client & \texttt{src/\allowbreak{}rf/\allowbreak{}voter.js} & registration proof, one-time witness, ballot + ELIG proof \\
+BFT application & \texttt{bft/\allowbreak{}app.js}, \texttt{bft/\allowbreak{}abci.js} & ABCI 2.0 socket server (CometBFT v0.38.17 protobufs); AppHash = RFC 6962 root of accepted entries \\
+Fault injection & \texttt{bft/\allowbreak{}proxy.js}, \texttt{bft/\allowbreak{}net.js}, \texttt{bft/\allowbreak{}experiments.js} & per-link block/delay/reset; separate OS processes \\
+Formal model & \texttt{formal/\allowbreak{}tla/\allowbreak{}MVRF.tla} & TLC configs, raw outputs and \texttt{run.sh} \\
+Tests & \texttt{tests/\allowbreak{}}, \texttt{deploy/\allowbreak{}test/\allowbreak{}} & 33 automated tests, end-to-end and load tests (Section 8) \\
+\end{longtable}
+
+Three weaknesses of the predecessor were fixed first:
+
+\begin{itemize}
+\tightlist
+\item
+  Ballot acceptance required only f + 1 agreeing replicas.
+\item
+  Crash recovery adopted a peer's checkpoint without verifying it.
+\item
+  Ciphertexts with zero randomness were accepted.
+\end{itemize}
+
+Each fix has a regression test (RF-03, RF-05, RF-06). Invalid transactions stay in CometBFT blocks with a non-zero code and never enter the ballot log. After a restart, a node replays every stored block through full validation.
+
+\section{Evaluation}
+
+The design costs the same as the baseline to vote. It removes all revocation-driven downloads for honest voters. It enforces a revocation about 2.9 s after submission on a real BFT network. The price is 328 ms to validate each revocation on each replica.
+
+\textbf{Setup.} Measurements ran in a cloud workspace with 2 vCPU (Intel Xeon @ 2.10 GHz), Node v22.23.5 and snarkjs 0.7.6, with development keys. Timings are medians with 95\% percentile-bootstrap confidence intervals (10,000 resamples, fixed seed), n = 30 unless stated. Raw samples, scripts and generated tables are in \texttt{results/\allowbreak{}} and \texttt{bench/\allowbreak{}rf/\allowbreak{}}.
+
+\subsection{Correctness and attack suite}
+
+All 33 automated tests pass. They comprise 10 inherited tests, 8 hardening regressions (RF-01 to RF-08), a server smoke test, 3 circuit-binding tests (CS-01 to CS-03) and 11 escrow-mode tests (ESC-01 to ESC-11). Among the attacks rejected:
+
+\begin{itemize}
+\tightlist
+\item
+  a revoked voter's ballot inserted by a corrupt board quorum (the audit fails closed and the trustees refuse to decrypt);
+\item
+  a revocation that frames another voter;
+\item
+  too few or corrupted DLEQ shares, and an unsigned or out-of-order request;
+\item
+  an escrow not in the issuance log;
+\item
+  a censored revocation (\texttt{close} is refused, and a corrupt close fails the audit);
+\item
+  escrows that encrypt a different nullifier;
+\item
+  proof reattachment to a fresh valid ballot;
+\item
+  a corrupt registrar's unrevocable escrow, a leaf outside the issuance log, and the decryption-oracle attack of Section 6.4 (ESC-08 to ESC-11).
+\end{itemize}
+
+\subsection{Circuit cost}
+
+The eligibility circuit grows by 274 constraints (2.1--3.6\%). Its median proving time is 1.006--1.038 times the baseline at depths 10--20, and every 95\% CI of the ratio contains 1. At depth 20 (capacity 1,048,576): 1,354 ms {[}1,286, 1,385{]} against 1,304 ms {[}1,277, 1,339{]}. Verification takes 13--18 ms for both, and proofs are 256 bytes. The registration proof (8,395 constraints, once per voter) takes 1,192 ms {[}1,151, 1,218{]}, and the registrar's check of it, including proof verification, takes 41.4 ms [38.2, 45.1]. Proving cost does not depend on how many leaves are populated, so depth denotes capacity, not an active population.
+
+\FIGEONE
+
+\subsection{Offline voters and revocation churn}
+
+This is an exact, index-level simulation of a full tree at depths 14/17/20. Revocation rates are 0.1/1/5/10\% of the registry per epoch, under uniform, clustered, bursty and adversarially spread patterns, with 30 seeds each. Under ESC an honest voter needs \textbf{0 bytes and no refresh} in all 48 configurations. Under B0, and under SEM once more than W epochs are missed, one epoch with any revocation changed the Merkle path of 100\% of voters in every measured seed. At depth 20 with 1\% revoked per epoch, one missed epoch costs 3.3 MB of deltas, and ten cost 32.7 MB, close to the 33.6 MB full leaf list. Clustered revocations shrink deltas 2.3--5.2× and spread ones enlarge them by 7--13\%. A private or delegated witness-update service could cut the baseline's bytes. We have not evaluated one.
+
+\FIGETWO
+
+\subsection{Per-entry cost on replicas and auditors (depth 10)}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Entry
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+ESC validate, median ms {[}95\% CI{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+B0 validate, median ms
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Size, bytes
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+checkpoint & 4.27 {[}4.15, 4.48{]} & 4.68 & 1,111 \\
+ballot & 53.0 {[}52.0, 55.2{]} & 55.6 {[}53.8, 59.1{]} & 2,580 \\
+revoke & 328 {[}312, 337{]} & -- & 2,919 \\
+close & 9.06 (n = 1) & -- & 953 \\
+\end{longtable}
+
+Revocation validation is dominated by 5 DLEQ checks in pure-JavaScript BabyJubJub (circomlibjs), and it is the design's main computational cost. Faster curve code should reduce it; this has not been measured. Preparing a revocation takes 575 ms {[}548, 607{]}. This covers the RA's check of the target record and its REG proof (the G3 fix), the POL signature, the CRL append, 5 shares and recovery. The public issuance audit (the G1/G2 fix) costs 50.6 ms per record (n = 30 records, 30 checkpoints). For comparison, B0's epoch publication with 1\% revocations at depth 14 (16,384 credentials) takes 246 ms {[}219, 268{]}.
+
+\subsection{Real BFT network}
+
+\FIGEFOUR
+
+Four unmodified CometBFT 0.38.17 validators run as separate processes on one host, connected through per-link proxies. Every scenario ends with five checks: all live nodes agree on log and AppHash; the log rebuilt from blocks equals the application's log; the audit replay passes; the RFC 6962 root equals the AppHash; and the decrypted tally equals the ground truth. All ten scenarios (S1 to S10) pass all five. Over 5 independent networks (Fig.\textasciitilde{}\ref{fig:e4}), a ballot commits in a median of 1,323 ms {[}1,299, 1,360{]} (n = 80). A revocation is enforced in a median of 2,904 ms {[}2,841, 3,088{]} (n = 40).
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Scenario
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Outcome
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Crash 1 of 4, restart & 3 of 4 keep committing; the restarted node replays every block and matches the AppHash in 8.0 s \\
+Crash 2 of 4 & no block for 15 s; a pending ballot commits 7.9 s after quorum returns \\
+Isolate 1 node & majority reaches height 10 while the isolated node stays at 2; it catches up in 4.7 s after healing \\
+Link delay 100 / 300 ms & ballot commit median 1.66 / 4.96 s (n = 6 each) \\
+Link resets, p = 0.02 per chunk & 8/8 ballots committed despite 14 resets \\
+Revoke and same voter's ballot sent concurrently (×10) & ordered by consensus: ballot first 9, revoke first 1; all nodes agree \\
+Faulty accept-all application & revoked ballot excluded from honest logs; faulty node halts on AppHash mismatch, its RPC reported success to the client. With light-client receipts (S10), that node can give no valid receipt, and an honest node's receipt proves the rejection (code \texttt{revoked\_nullifier}, 27 ms). Five forged receipts were all rejected. \\
+Twin validator (same key, two processes) & 1 DuplicateVoteEvidence committed; chain stays live; tally correct \\
+\end{longtable}
+
+\DEPLOYSECTION
+
+\section{Discussion and limitations}
+
+The design trades one new trust assumption and a per-revocation computation for exact, auditable revocation without witness churn. Whether that trade is worth making depends on how often credentials are revoked and on who can serve as revocation authorities.
+
+\textbf{When it pays.} Witness churn in a strict-cutover registry is all-or-nothing. A single revocation changes every voter's path, so voters who are offline for even one epoch must download deltas or the full leaf list (Section 8.3). Root windows avoid that only by accepting revoked voters for the length of the window (Section 6.3). Where revocations happen during voting (deaths, fraud, court orders, staff leaving an organisation), ESC keeps voters' devices passive.
+
+\textbf{What it costs.}
+
+\begin{itemize}
+\tightlist
+\item
+  RA collusion ($t_{R}$ or more members) with the registrar links ballots to leaf indices. The vote choice stays secret.
+\item
+  A revoked voter's earlier ballot becomes linkable to them.
+\item
+  Each revocation costs 328 ms of validation per replica in our JavaScript implementation.
+\item
+  Registration needs an extra 1.2 s proof.
+\item
+  Censorship of a revocation by a corrupt board is detected at close, not prevented.
+\end{itemize}
+
+\textbf{Limitations of this work.}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The proofs (Section 6) are pen-and-paper reductions in the AGM and ROM, and are not machine-checked. They have been checked within the author team but not by an independent reviewer. Model checking is bounded and assumes the cryptography (Section 6.5).
+\item
+  Groth16 keys come from a single local contribution. A multi-party ceremony, or a transparent proof system, is required before any real use.
+\item
+  The circuits have been checked only with linters (circomspect 0.9.0 and circom `--inspect`), plus tests showing that every public signal is bound. The only finding in our code was the intentionally unconstrained public input B, which Groth16 binds through the verification key. The circuit code has also been reviewed within the author team, but no formal under-constraint verification (e.g.~Picus) and no independent review has been done.
+\item
+  All experiments ran on single hosts (Section 8.6). No WAN or multi-machine deployment was tested, and throughput is CPU-bound by four validators sharing the host's cores.
+\item
+  Light-client receipts (S10) assume a fixed validator set and fewer than 1/3 Byzantine voting power. A faulty node can still withhold a receipt; the voter must then ask another node.
+\item
+  Ballot and RA keys come from in-process Feldman DKGs, which are not bias-resistant. Pedersen or GJKR is future work.
+\item
+  The SEM design exists only in the model and the simulation, not as code. No private witness-update baseline was measured.
+\item
+  The deployment of Section 8.6 is a single-machine pilot: every authority runs on one host, so whoever controls it can link ballots to voters. The web client was exercised by automated tests, not on real phones, and no study with human participants was done.
+\item
+  Coercion resistance, receipt-freeness and cast-as-intended verification are out of scope.
+\end{enumerate}
+
+\section{Conclusion}
+
+Separating monotone eligibility from escrowed, ordered revocation gives anonymous voting an exact revocation point that a public auditor can check against a corrupt board. Honest voters never refresh their witness, and voting costs the same as the baseline. The remaining work before deployment is to have the proofs independently checked and to run a multi-party setup. The circuits also need formal under-constraint checks, and the curve code needs speeding up. The design also needs to be evaluated across multiple hosts and compared with private witness-update services.

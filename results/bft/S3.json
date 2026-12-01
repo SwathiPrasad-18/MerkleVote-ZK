@@ -1,0 +1,171 @@
+{
+ "scenario": "S3",
+ "started": "2026-11-24T13:18:24.923Z",
+ "env": {
+  "host": "vm",
+  "cpus": 2,
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "node": "v22.23.5",
+  "cometbft": "0.38.17",
+  "topology": "single host, 4 validator processes, loopback TCP via per-link proxies"
+ },
+ "events": [
+  {
+   "t": 1795526323178,
+   "name": "ready",
+   "ms": 9572
+  },
+  {
+   "t": 1795526324405,
+   "name": "checkpoint",
+   "ok": true,
+   "ms": 1226,
+   "height": 2,
+   "checkCode": 0,
+   "checkLog": "",
+   "code": 0,
+   "log": "",
+   "node": 0
+  },
+  {
+   "t": 1795526325884,
+   "name": "ballot",
+   "ok": true,
+   "ms": 1479,
+   "height": 3,
+   "checkCode": 0,
+   "checkLog": "",
+   "code": 0,
+   "log": "",
+   "node": 0
+  },
+  {
+   "t": 1795526325887,
+   "name": "crash",
+   "nodes": [
+    2,
+    3
+   ]
+  },
+  {
+   "t": 1795526340891,
+   "name": "no_progress_check",
+   "heightBefore": 3,
+   "heightAfter15s": 3,
+   "stalled": true
+  },
+  {
+   "t": 1795526340937,
+   "name": "restart",
+   "nodes": [
+    2,
+    3
+   ]
+  },
+  {
+   "t": 1795526348776,
+   "name": "pending_ballot_result",
+   "ok": true,
+   "ms": 22889,
+   "height": 4,
+   "checkCode": 0,
+   "checkLog": "",
+   "code": 0,
+   "log": "",
+   "node": 0,
+   "msAfterRestart": 7884
+  },
+  {
+   "t": 1795526350052,
+   "name": "close",
+   "ok": true,
+   "ms": 1265,
+   "height": 5,
+   "checkCode": 0,
+   "checkLog": "",
+   "code": 0,
+   "log": "",
+   "node": 1
+  },
+  {
+   "t": 1795526352583,
+   "name": "agreement",
+   "nodes": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "heights": [
+    6,
+    6,
+    6,
+    6
+   ],
+   "sizes": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "appHashes": [
+    "59972a70e4c8ff7cd1c39e28da1a80087122b2d5347e96f334b0c5560686116e",
+    "59972a70e4c8ff7cd1c39e28da1a80087122b2d5347e96f334b0c5560686116e",
+    "59972a70e4c8ff7cd1c39e28da1a80087122b2d5347e96f334b0c5560686116e",
+    "59972a70e4c8ff7cd1c39e28da1a80087122b2d5347e96f334b0c5560686116e"
+   ],
+   "agree": true
+  },
+  {
+   "t": 1795526352914,
+   "name": "final",
+   "agreement": true,
+   "chainLogEqualsAppLog": true,
+   "auditOk": true,
+   "auditReason": null,
+   "rootMatchesAppHash": true,
+   "entries": [
+    "checkpoint",
+    "ballot",
+    "ballot",
+    "close"
+   ],
+   "counts": [
+    0,
+    2,
+    0
+   ],
+   "expectedCounts": [
+    0,
+    2,
+    0
+   ]
+  }
+ ],
+ "quorumRestoreToCommitMs": 7884,
+ "final": {
+  "agreement": true,
+  "chainLogEqualsAppLog": true,
+  "auditOk": true,
+  "auditReason": null,
+  "rootMatchesAppHash": true,
+  "entries": [
+   "checkpoint",
+   "ballot",
+   "ballot",
+   "close"
+  ],
+  "counts": [
+   0,
+   2,
+   0
+  ],
+  "expectedCounts": [
+   0,
+   2,
+   0
+  ]
+ },
+ "status": "completed",
+ "finished": "2026-11-24T13:19:12.915Z"
+}

@@ -1,0 +1,297 @@
+{
+ "scenario": "S10",
+ "started": "2026-11-30T08:04:14.073Z",
+ "env": {
+  "host": "vm",
+  "cpus": 2,
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "node": "v22.23.5",
+  "cometbft": "0.38.17",
+  "topology": "single host, 4 validator processes, loopback TCP via per-link proxies"
+ },
+ "events": [
+  {
+   "t": 1796025889208,
+   "name": "ready",
+   "ms": 8554
+  },
+  {
+   "t": 1796025891566,
+   "name": "checkpoint",
+   "ok": true,
+   "ms": 2356,
+   "height": 4,
+   "checkCode": 0,
+   "checkLog": "",
+   "code": 0,
+   "log": "",
+   "node": 0
+  },
+  {
+   "t": 1796025895065,
+   "name": "revoke",
+   "ok": true,
+   "ms": 2731,
+   "height": 6,
+   "checkCode": 0,
+   "checkLog": "",
+   "code": 0,
+   "log": "",
+   "node": 0
+  },
+  {
+   "t": 1796025898338,
+   "name": "revoked_ballot_via_faulty_node3",
+   "ok": true,
+   "ms": 3273,
+   "height": 9,
+   "checkCode": 0,
+   "checkLog": "",
+   "code": 0,
+   "log": "",
+   "node": 3
+  },
+  {
+   "t": 1796025899891,
+   "name": "honest_ballot",
+   "ok": true,
+   "ms": 1553,
+   "height": 10,
+   "checkCode": 0,
+   "checkLog": "",
+   "code": 0,
+   "log": "",
+   "node": 1
+  },
+  {
+   "t": 1796025901227,
+   "name": "honest_ballot",
+   "ok": true,
+   "ms": 1336,
+   "height": 11,
+   "checkCode": 0,
+   "checkLog": "",
+   "code": 0,
+   "log": "",
+   "node": 2
+  },
+  {
+   "t": 1796025902614,
+   "name": "honest_ballot",
+   "ok": true,
+   "ms": 1387,
+   "height": 12,
+   "checkCode": 0,
+   "checkLog": "",
+   "code": 0,
+   "log": "",
+   "node": 0
+  },
+  {
+   "t": 1796025909661,
+   "name": "receipt_from_faulty_node_at_claimed_height",
+   "ok": false,
+   "reason": "no_commit_available",
+   "verifyMs": 2
+  },
+  {
+   "t": 1796025909672,
+   "name": "receipt_from_faulty_node_scan",
+   "ok": false,
+   "reason": "no_commit_available",
+   "verifyMs": 11
+  },
+  {
+   "t": 1796025909713,
+   "name": "receipt_from_honest_node",
+   "ok": true,
+   "height": 9,
+   "index": 0,
+   "code": 10,
+   "accepted": false,
+   "log": "revoked_nullifier",
+   "blockHash": "1FC42D34CE4B70577BE03D0469837D77976AB2BE664EAAB536E3685BC84FAAD2",
+   "appHashAfter": "28FD006ECD9309507AE5E2E5C298207A9A26CFF2427EB9C5B0A3AB93000767B3",
+   "signers": [
+    4,
+    3
+   ],
+   "verifyMs": 41
+  },
+  {
+   "t": 1796025909730,
+   "name": "honest_ballot_receipt",
+   "i": 1,
+   "ok": true,
+   "height": 10,
+   "index": 0,
+   "code": 0,
+   "accepted": true,
+   "log": "",
+   "blockHash": "EFC8558240E7F2EEC38D8FA4C5678165A86DB7C29A971406991CEA3D4202B9F9",
+   "appHashAfter": "D4B8D672C6BB04C9A6DA774BE9C681E636DE837B871F9419E100A26094CA8649",
+   "signers": [
+    3,
+    3
+   ],
+   "verifyMs": 17
+  },
+  {
+   "t": 1796025909745,
+   "name": "honest_ballot_receipt",
+   "i": 2,
+   "ok": true,
+   "height": 11,
+   "index": 0,
+   "code": 0,
+   "accepted": true,
+   "log": "",
+   "blockHash": "EAC821EBF920C5E89D7FD919802BA38FEBE570B8F34815F659CED50890E39D57",
+   "appHashAfter": "5B8956BA70BFF9D4E51E39D5B6F446119F6FCF48D24519E6761229B476A9F894",
+   "signers": [
+    3,
+    3
+   ],
+   "verifyMs": 15
+  },
+  {
+   "t": 1796025909766,
+   "name": "honest_ballot_receipt",
+   "i": 3,
+   "ok": true,
+   "height": 12,
+   "index": 0,
+   "code": 0,
+   "accepted": true,
+   "log": "",
+   "blockHash": "BCF43B9583891D90202051A9FDE2CEEB7559E0F438439D9519B3D4935A53651B",
+   "appHashAfter": "B413957A4C3831B8A2112B72BFC1DD5DD8B3F7BBF779129661C8251266C2065C",
+   "signers": [
+    3,
+    3
+   ],
+   "verifyMs": 21
+  },
+  {
+   "t": 1796025909788,
+   "name": "forgery_flip_result_code",
+   "ok": false,
+   "reason": "results_hash_mismatch"
+  },
+  {
+   "t": 1796025909798,
+   "name": "forgery_flip_code_and_header",
+   "ok": false,
+   "reason": "h+1:header_hash_mismatch"
+  },
+  {
+   "t": 1796025909801,
+   "name": "forgery_bad_signatures",
+   "ok": false,
+   "reason": "h:insufficient_commit_power"
+  },
+  {
+   "t": 1796025909817,
+   "name": "forgery_inject_tx_elsewhere",
+   "ok": false,
+   "reason": "data_hash_mismatch"
+  },
+  {
+   "t": 1796025909819,
+   "name": "wrong_trust_root",
+   "ok": false,
+   "reason": "h:unknown_validator_set"
+  },
+  {
+   "t": 1796025910861,
+   "name": "close",
+   "ok": true,
+   "ms": 1040,
+   "height": 15,
+   "checkCode": 0,
+   "checkLog": "",
+   "code": 0,
+   "log": "",
+   "node": 1
+  },
+  {
+   "t": 1796025913382,
+   "name": "agreement",
+   "nodes": [
+    0,
+    1,
+    2
+   ],
+   "heights": [
+    16,
+    16,
+    16
+   ],
+   "sizes": [
+    6,
+    6,
+    6
+   ],
+   "appHashes": [
+    "8382dec19b06b5692e98fd88a1ddfc86f6d0a2eb193c4902102aeb08c82de36d",
+    "8382dec19b06b5692e98fd88a1ddfc86f6d0a2eb193c4902102aeb08c82de36d",
+    "8382dec19b06b5692e98fd88a1ddfc86f6d0a2eb193c4902102aeb08c82de36d"
+   ],
+   "agree": true
+  },
+  {
+   "t": 1796025914577,
+   "name": "final",
+   "agreement": true,
+   "chainLogEqualsAppLog": true,
+   "auditOk": true,
+   "auditReason": null,
+   "rootMatchesAppHash": true,
+   "entries": [
+    "checkpoint",
+    "revoke",
+    "ballot",
+    "ballot",
+    "ballot",
+    "close"
+   ],
+   "counts": [
+    3,
+    0,
+    0
+   ],
+   "expectedCounts": [
+    3,
+    0,
+    0
+   ]
+  }
+ ],
+ "final": {
+  "agreement": true,
+  "chainLogEqualsAppLog": true,
+  "auditOk": true,
+  "auditReason": null,
+  "rootMatchesAppHash": true,
+  "entries": [
+   "checkpoint",
+   "revoke",
+   "ballot",
+   "ballot",
+   "ballot",
+   "close"
+  ],
+  "counts": [
+   3,
+   0,
+   0
+  ],
+  "expectedCounts": [
+   3,
+   0,
+   0
+  ]
+ },
+ "status": "completed",
+ "finished": "2026-11-30T08:05:14.589Z"
+}

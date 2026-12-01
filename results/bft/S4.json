@@ -1,0 +1,222 @@
+{
+ "scenario": "S4",
+ "started": "2026-11-24T13:31:06.648Z",
+ "env": {
+  "host": "vm",
+  "cpus": 2,
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "node": "v22.23.5",
+  "cometbft": "0.38.17",
+  "topology": "single host, 4 validator processes, loopback TCP via per-link proxies"
+ },
+ "events": [
+  {
+   "t": 1795527090105,
+   "name": "ready",
+   "ms": 8543
+  },
+  {
+   "t": 1795527091440,
+   "name": "checkpoint",
+   "ok": true,
+   "ms": 1334,
+   "height": 2,
+   "checkCode": 0,
+   "checkLog": "",
+   "code": 0,
+   "log": "",
+   "node": 1
+  },
+  {
+   "t": 1795527091441,
+   "name": "partition",
+   "isolated": 0
+  },
+  {
+   "t": 1795527092912,
+   "name": "ballot_majority_side",
+   "ok": true,
+   "ms": 1471,
+   "height": 3,
+   "checkCode": 0,
+   "checkLog": "",
+   "code": 0,
+   "log": "",
+   "node": 1
+  },
+  {
+   "t": 1795527094348,
+   "name": "ballot_majority_side",
+   "ok": true,
+   "ms": 1436,
+   "height": 4,
+   "checkCode": 0,
+   "checkLog": "",
+   "code": 0,
+   "log": "",
+   "node": 2
+  },
+  {
+   "t": 1795527100159,
+   "name": "ballot_majority_side",
+   "ok": true,
+   "ms": 5811,
+   "height": 5,
+   "checkCode": 0,
+   "checkLog": "",
+   "code": 0,
+   "log": "",
+   "node": 3
+  },
+  {
+   "t": 1795527103273,
+   "name": "revoke_majority_side",
+   "ok": true,
+   "ms": 2448,
+   "height": 7,
+   "checkCode": 0,
+   "checkLog": "",
+   "code": 0,
+   "log": "",
+   "node": 2
+  },
+  {
+   "t": 1795527111276,
+   "name": "during_partition",
+   "heightIsolated": 2,
+   "heightMajority": 10
+  },
+  {
+   "t": 1795527111276,
+   "name": "heal"
+  },
+  {
+   "t": 1795527115928,
+   "name": "isolated_tx_result",
+   "ok": true,
+   "ms": 12655,
+   "height": 11,
+   "checkCode": 0,
+   "checkLog": "",
+   "code": 0,
+   "log": "",
+   "node": 0,
+   "msAfterHeal": 4652
+  },
+  {
+   "t": 1795527115936,
+   "name": "caught_up",
+   "ms": 4660
+  },
+  {
+   "t": 1795527115938,
+   "name": "revoked_after_heal",
+   "ok": false,
+   "ms": 1,
+   "height": 0,
+   "checkCode": 10,
+   "checkLog": "revoked_nullifier",
+   "code": 0,
+   "log": "",
+   "node": 0
+  },
+  {
+   "t": 1795527117576,
+   "name": "close",
+   "ok": true,
+   "ms": 1635,
+   "height": 13,
+   "checkCode": 0,
+   "checkLog": "",
+   "code": 0,
+   "log": "",
+   "node": 3
+  },
+  {
+   "t": 1795527120088,
+   "name": "agreement",
+   "nodes": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "heights": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "sizes": [
+    7,
+    7,
+    7,
+    7
+   ],
+   "appHashes": [
+    "719c292ea343e924f6154fd747aa207dff2d3ecfd30c7e034133f7bb47a5216c",
+    "719c292ea343e924f6154fd747aa207dff2d3ecfd30c7e034133f7bb47a5216c",
+    "719c292ea343e924f6154fd747aa207dff2d3ecfd30c7e034133f7bb47a5216c",
+    "719c292ea343e924f6154fd747aa207dff2d3ecfd30c7e034133f7bb47a5216c"
+   ],
+   "agree": true
+  },
+  {
+   "t": 1795527120766,
+   "name": "final",
+   "agreement": true,
+   "chainLogEqualsAppLog": true,
+   "auditOk": true,
+   "auditReason": null,
+   "rootMatchesAppHash": true,
+   "entries": [
+    "checkpoint",
+    "ballot",
+    "ballot",
+    "ballot",
+    "revoke",
+    "ballot",
+    "close"
+   ],
+   "counts": [
+    2,
+    2,
+    0
+   ],
+   "expectedCounts": [
+    2,
+    2,
+    0
+   ]
+  }
+ ],
+ "catchUpMs": 4660,
+ "final": {
+  "agreement": true,
+  "chainLogEqualsAppLog": true,
+  "auditOk": true,
+  "auditReason": null,
+  "rootMatchesAppHash": true,
+  "entries": [
+   "checkpoint",
+   "ballot",
+   "ballot",
+   "ballot",
+   "revoke",
+   "ballot",
+   "close"
+  ],
+  "counts": [
+   2,
+   2,
+   0
+  ],
+  "expectedCounts": [
+   2,
+   2,
+   0
+  ]
+ },
+ "status": "completed",
+ "finished": "2026-11-24T13:32:00.771Z"
+}

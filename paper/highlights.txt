@@ -1,0 +1,5 @@
+Revocation of anonymous voters at an exact, publicly auditable log position.
+Honest voters never refresh witnesses; offline voters download nothing.
+Escrowed election nullifier proven correct in a Groth16 registration circuit.
+TLA+ finds violations in strict-cutover and root-window designs, none in ours.
+Open deployment on CometBFT with light-client receipts and automated testing.

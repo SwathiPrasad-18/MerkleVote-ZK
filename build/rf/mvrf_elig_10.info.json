@@ -1,0 +1,12 @@
+{
+ "circuit": "mvrf_elig_10",
+ "compiler": "circom2 npm package 0.2.23\ncircom compiler 2.2.3",
+ "constraints": 7860,
+ "privateInputs": 26,
+ "publicInputs": 4,
+ "wires": 7878,
+ "ptauPower": 14,
+ "setupMs": 10461,
+ "devKeysOnly": true,
+ "generated": "2026-11-24T10:37:18.231Z"
+}

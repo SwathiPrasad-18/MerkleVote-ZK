@@ -1,0 +1,5175 @@
+{
+ "generated": "2026-11-24T16:22:39.608Z",
+ "bootstrap": {
+  "resamples": 10000,
+  "seed": 20261124,
+  "method": "percentile"
+ },
+ "E1": [
+  {
+   "design": "B0 (MerkleVote-ZK)",
+   "circuit": "mvzk_10",
+   "depth": 10,
+   "capacity": 1024,
+   "constraints": 7586,
+   "prove": {
+    "n": 30,
+    "median": 777.1,
+    "medianCI95": [
+     751.9585,
+     789.6975
+    ],
+    "mean": 770.3204333333331,
+    "meanCI95": [
+     752.5449666666665,
+     788.3953666666667
+    ],
+    "sd": 50.37691443555398,
+    "min": 676.305,
+    "p90": 816.26,
+    "max": 878.356
+   },
+   "verify": {
+    "n": 30,
+    "median": 16.9635,
+    "medianCI95": [
+     15.445,
+     19.0995
+    ],
+    "mean": 17.97686666666667,
+    "meanCI95": [
+     16.776433333333333,
+     19.262433333333327
+    ],
+    "sd": 3.518665173371694,
+    "min": 12.646,
+    "p90": 22.957,
+    "max": 24.207
+   },
+   "proofBinaryBytes": 256,
+   "proofJsonBytes": 721,
+   "zkeyBytes": 3268023
+  },
+  {
+   "design": "ESC (MerkleVote-RF)",
+   "circuit": "mvrf_elig_10",
+   "depth": 10,
+   "capacity": 1024,
+   "constraints": 7860,
+   "prove": {
+    "n": 30,
+    "median": 792.3195000000001,
+    "medianCI95": [
+     770.7035000000001,
+     805.701
+    ],
+    "mean": 792.0329333333335,
+    "meanCI95": [
+     778.0637000000003,
+     806.3877666666666
+    ],
+    "sd": 40.85747520507518,
+    "min": 721.819,
+    "p90": 834.247,
+    "max": 889.7
+   },
+   "verify": {
+    "n": 30,
+    "median": 15.212499999999999,
+    "medianCI95": [
+     14.027,
+     15.7685
+    ],
+    "mean": 16.230433333333334,
+    "meanCI95": [
+     15.089999999999998,
+     17.50746666666667
+    ],
+    "sd": 3.4559997473991504,
+    "min": 11.919,
+    "p90": 21.731,
+    "max": 25.415
+   },
+   "proofBinaryBytes": 256,
+   "proofJsonBytes": 723,
+   "zkeyBytes": 3361421
+  },
+  {
+   "design": "B0 (MerkleVote-ZK)",
+   "circuit": "mvzk_14",
+   "depth": 14,
+   "capacity": 16384,
+   "constraints": 9670,
+   "prove": {
+    "n": 30,
+    "median": 1145.3609999999999,
+    "medianCI95": [
+     1109.5845,
+     1190.7725
+    ],
+    "mean": 1156.0819000000004,
+    "meanCI95": [
+     1127.0381999999997,
+     1187.4023666666665
+    ],
+    "sd": 86.09136403377839,
+    "min": 988.975,
+    "p90": 1248.014,
+    "max": 1369.301
+   },
+   "verify": {
+    "n": 30,
+    "median": 14.8285,
+    "medianCI95": [
+     14.565000000000001,
+     15.468499999999999
+    ],
+    "mean": 15.659766666666668,
+    "meanCI95": [
+     14.879133333333332,
+     16.51383333333333
+    ],
+    "sd": 2.3361598564123653,
+    "min": 12.661,
+    "p90": 19.911,
+    "max": 20.799
+   },
+   "proofBinaryBytes": 256,
+   "proofJsonBytes": 725,
+   "zkeyBytes": 4547063
+  },
+  {
+   "design": "ESC (MerkleVote-RF)",
+   "circuit": "mvrf_elig_14",
+   "depth": 14,
+   "capacity": 16384,
+   "constraints": 9944,
+   "prove": {
+    "n": 30,
+    "median": 1152.4645,
+    "medianCI95": [
+     1136.512,
+     1207.482
+    ],
+    "mean": 1173.0580666666672,
+    "meanCI95": [
+     1148.8190666666667,
+     1198.5310333333332
+    ],
+    "sd": 71.65082442576606,
+    "min": 1045.915,
+    "p90": 1274.055,
+    "max": 1310.74
+   },
+   "verify": {
+    "n": 30,
+    "median": 17.981,
+    "medianCI95": [
+     17.054,
+     19.2775
+    ],
+    "mean": 18.4335,
+    "meanCI95": [
+     17.058833333333332,
+     20.071800000000003
+    ],
+    "sd": 4.250137537328281,
+    "min": 12.784,
+    "p90": 22.96,
+    "max": 33.975
+   },
+   "proofBinaryBytes": 256,
+   "proofJsonBytes": 717,
+   "zkeyBytes": 4640461
+  },
+  {
+   "design": "B0 (MerkleVote-ZK)",
+   "circuit": "mvzk_17",
+   "depth": 17,
+   "capacity": 131072,
+   "constraints": 11233,
+   "prove": {
+    "n": 30,
+    "median": 1202.976,
+    "medianCI95": [
+     1178.3525,
+     1246.4095
+    ],
+    "mean": 1217.5047666666665,
+    "meanCI95": [
+     1187.3753333333334,
+     1249.8998999999997
+    ],
+    "sd": 88.71025472101753,
+    "min": 1037.22,
+    "p90": 1317.776,
+    "max": 1487.031
+   },
+   "verify": {
+    "n": 30,
+    "median": 13.361999999999998,
+    "medianCI95": [
+     12.835,
+     14.095500000000001
+    ],
+    "mean": 14.482966666666666,
+    "meanCI95": [
+     13.417633333333333,
+     15.718300000000005
+    ],
+    "sd": 3.2858721771194657,
+    "min": 11.156,
+    "p90": 20.489,
+    "max": 24.906
+   },
+   "proofBinaryBytes": 256,
+   "proofJsonBytes": 720,
+   "zkeyBytes": 5113127
+  },
+  {
+   "design": "ESC (MerkleVote-RF)",
+   "circuit": "mvrf_elig_17",
+   "depth": 17,
+   "capacity": 131072,
+   "constraints": 11507,
+   "prove": {
+    "n": 30,
+    "median": 1249.2145,
+    "medianCI95": [
+     1214.433,
+     1282.651
+    ],
+    "mean": 1248.755,
+    "meanCI95": [
+     1219.7273666666665,
+     1278.6019000000001
+    ],
+    "sd": 85.46344656534504,
+    "min": 1099.01,
+    "p90": 1319.94,
+    "max": 1486.903
+   },
+   "verify": {
+    "n": 30,
+    "median": 14.443999999999999,
+    "medianCI95": [
+     13.339500000000001,
+     17.636000000000003
+    ],
+    "mean": 15.983966666666669,
+    "meanCI95": [
+     14.567566666666664,
+     17.476366666666664
+    ],
+    "sd": 4.141394280318824,
+    "min": 10.641,
+    "p90": 21.791,
+    "max": 24.129
+   },
+   "proofBinaryBytes": 256,
+   "proofJsonBytes": 721,
+   "zkeyBytes": 5206525
+  },
+  {
+   "design": "B0 (MerkleVote-ZK)",
+   "circuit": "mvzk_20",
+   "depth": 20,
+   "capacity": 1048576,
+   "constraints": 12796,
+   "prove": {
+    "n": 30,
+    "median": 1304.292,
+    "medianCI95": [
+     1276.699,
+     1339.231
+    ],
+    "mean": 1303.9087000000002,
+    "meanCI95": [
+     1278.3505666666667,
+     1328.9726333333335
+    ],
+    "sd": 71.50197452019216,
+    "min": 1148.139,
+    "p90": 1386.676,
+    "max": 1448.765
+   },
+   "verify": {
+    "n": 30,
+    "median": 14.901499999999999,
+    "medianCI95": [
+     14.2685,
+     17.020000000000003
+    ],
+    "mean": 16.600466666666662,
+    "meanCI95": [
+     15.40593333333333,
+     17.891233333333336
+    ],
+    "sd": 3.5771964916998735,
+    "min": 12.896,
+    "p90": 21.243,
+    "max": 25.374
+   },
+   "proofBinaryBytes": 256,
+   "proofJsonBytes": 721,
+   "zkeyBytes": 5679191
+  },
+  {
+   "design": "ESC (MerkleVote-RF)",
+   "circuit": "mvrf_elig_20",
+   "depth": 20,
+   "capacity": 1048576,
+   "constraints": 13070,
+   "prove": {
+    "n": 30,
+    "median": 1353.9355,
+    "medianCI95": [
+     1286.2475,
+     1385.4560000000001
+    ],
+    "mean": 1355.9560999999999,
+    "meanCI95": [
+     1315.5777999999998,
+     1397.4817666666668
+    ],
+    "sd": 114.3310455690872,
+    "min": 1157.824,
+    "p90": 1478.392,
+    "max": 1654.083
+   },
+   "verify": {
+    "n": 30,
+    "median": 16.003,
+    "medianCI95": [
+     14.684000000000001,
+     17.4635
+    ],
+    "mean": 17.047766666666668,
+    "meanCI95": [
+     15.855866666666667,
+     18.346500000000002
+    ],
+    "sd": 3.5774961257680014,
+    "min": 12.919,
+    "p90": 21.918,
+    "max": 26.98
+   },
+   "proofBinaryBytes": 256,
+   "proofJsonBytes": 722,
+   "zkeyBytes": 5772589
+  },
+  {
+   "design": "ESC (MerkleVote-RF)",
+   "circuit": "mvrf_reg",
+   "depth": null,
+   "constraints": 8395,
+   "prove": {
+    "n": 30,
+    "median": 1191.8595,
+    "medianCI95": [
+     1151.339,
+     1218.336
+    ],
+    "mean": 1198.6964999999996,
+    "meanCI95": [
+     1170.2967333333333,
+     1228.8586000000003
+    ],
+    "sd": 84.27279077383366,
+    "min": 1051.566,
+    "p90": 1333.584,
+    "max": 1391.69
+   },
+   "verify": {
+    "n": 30,
+    "median": 14.41,
+    "medianCI95": [
+     13.7955,
+     15.517
+    ],
+    "mean": 15.686899999999998,
+    "meanCI95": [
+     14.732866666666666,
+     16.753433333333337
+    ],
+    "sd": 2.8722459114536254,
+    "min": 12.642,
+    "p90": 20.678,
+    "max": 22.042
+   },
+   "proofBinaryBytes": 256,
+   "proofJsonBytes": 721,
+   "zkeyBytes": 4641217
+  }
+ ],
+ "E1ratio": [
+  {
+   "depth": 10,
+   "ratio": 1.0195849954960752,
+   "ci": [
+    0.9813330949001943,
+    1.0610955277189822
+   ],
+   "constraintsRatio": 1.0361191668863696
+  },
+  {
+   "depth": 14,
+   "ratio": 1.0062019747485729,
+   "ci": [
+    0.9668074087616015,
+    1.0663777937773433
+   ],
+   "constraintsRatio": 1.028335056876939
+  },
+  {
+   "depth": 17,
+   "ratio": 1.0384367601681164,
+   "ci": [
+    0.9939263219989766,
+    1.0721621925527378
+   ],
+   "constraintsRatio": 1.0243924152051989
+  },
+  {
+   "depth": 20,
+   "ratio": 1.0380616457051028,
+   "ci": [
+    0.9796997151820656,
+    1.0734792991286373
+   ],
+   "constraintsRatio": 1.0214129415442326
+  }
+ ],
+ "E2": [
+  {
+   "depth": 14,
+   "rate": 0.001,
+   "pattern": "uniform",
+   "deltaNodesEpoch1": {
+    "n": 30,
+    "median": 178,
+    "medianCI95": [
+     176,
+     179.5
+    ],
+    "mean": 178,
+    "meanCI95": [
+     177,
+     179.03333333333333
+    ],
+    "sd": 2.8647681497329134,
+    "min": 173,
+    "p90": 182,
+    "max": 183
+   },
+   "pathChangedPctSeed1": 100,
+   "offline": {
+    "1": {
+     "B0": {
+      "mean": 7120,
+      "ci": [
+       7080,
+       7161.333333333333
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 0
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 0
+    },
+    "10": {
+     "B0": {
+      "mean": 70977.33333333333,
+      "ci": [
+       70797.33333333333,
+       71157.33333333333
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 70977.33333333333
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "100": {
+     "B0": {
+      "mean": 524288,
+      "ci": [
+       524288,
+       524288
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 524288
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "1000": {
+     "B0": {
+      "mean": 524288,
+      "ci": [
+       524288,
+       524288
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 524288
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    }
+   }
+  },
+  {
+   "depth": 14,
+   "rate": 0.001,
+   "pattern": "clustered",
+   "deltaNodesEpoch1": {
+    "n": 30,
+    "median": 41,
+    "medianCI95": [
+     41,
+     41
+    ],
+    "mean": 41,
+    "meanCI95": [
+     41,
+     41
+    ],
+    "sd": 0,
+    "min": 41,
+    "p90": 41,
+    "max": 41
+   },
+   "pathChangedPctSeed1": 100,
+   "offline": {
+    "1": {
+     "B0": {
+      "mean": 1640,
+      "ci": [
+       1640,
+       1640
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 0
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 0
+    },
+    "10": {
+     "B0": {
+      "mean": 16400,
+      "ci": [
+       16400,
+       16400
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 16400
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "100": {
+     "B0": {
+      "mean": 164000,
+      "ci": [
+       164000,
+       164000
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 164000
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "1000": {
+     "B0": {
+      "mean": 524288,
+      "ci": [
+       524288,
+       524288
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 524288
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    }
+   }
+  },
+  {
+   "depth": 14,
+   "rate": 0.001,
+   "pattern": "bursty",
+   "deltaNodesEpoch1": {
+    "n": 30,
+    "median": 0,
+    "medianCI95": [
+     0,
+     321.5
+    ],
+    "mean": 151.63333333333333,
+    "meanCI95": [
+     96.76666666666667,
+     206.86666666666667
+    ],
+    "sd": 164.9349889341635,
+    "min": 0,
+    "p90": 328,
+    "max": 335
+   },
+   "pathChangedPctSeed1": 0,
+   "offline": {
+    "1": {
+     "B0": {
+      "mean": 6065.333333333333,
+      "ci": [
+       3857.3333333333335,
+       8273.333333333334
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 0
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 0
+    },
+    "10": {
+     "B0": {
+      "mean": 61304,
+      "ci": [
+       54745.333333333336,
+       68165.33333333333
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 61304
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "100": {
+     "B0": {
+      "mean": 524288,
+      "ci": [
+       524288,
+       524288
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 524288
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "1000": {
+     "B0": {
+      "mean": 524288,
+      "ci": [
+       524288,
+       524288
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 524288
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    }
+   }
+  },
+  {
+   "depth": 14,
+   "rate": 0.001,
+   "pattern": "spread",
+   "deltaNodesEpoch1": {
+    "n": 30,
+    "median": 191,
+    "medianCI95": [
+     191,
+     191
+    ],
+    "mean": 191,
+    "meanCI95": [
+     191,
+     191
+    ],
+    "sd": 0,
+    "min": 191,
+    "p90": 191,
+    "max": 191
+   },
+   "pathChangedPctSeed1": 100,
+   "offline": {
+    "1": {
+     "B0": {
+      "mean": 7640,
+      "ci": [
+       7640,
+       7640
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 0
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 0
+    },
+    "10": {
+     "B0": {
+      "mean": 76400,
+      "ci": [
+       76400,
+       76400
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 76400
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "100": {
+     "B0": {
+      "mean": 524288,
+      "ci": [
+       524288,
+       524288
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 524288
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "1000": {
+     "B0": {
+      "mean": 524288,
+      "ci": [
+       524288,
+       524288
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 524288
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    }
+   }
+  },
+  {
+   "depth": 14,
+   "rate": 0.01,
+   "pattern": "uniform",
+   "deltaNodesEpoch1": {
+    "n": 30,
+    "median": 1276.5,
+    "medianCI95": [
+     1264.5,
+     1284
+    ],
+    "mean": 1275.4333333333334,
+    "meanCI95": [
+     1269.4666666666667,
+     1281.8
+    ],
+    "sd": 17.59444138971431,
+    "min": 1249,
+    "p90": 1293,
+    "max": 1316
+   },
+   "pathChangedPctSeed1": 100,
+   "offline": {
+    "1": {
+     "B0": {
+      "mean": 51017.333333333336,
+      "ci": [
+       50774.666666666664,
+       51264
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 0
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 0
+    },
+    "10": {
+     "B0": {
+      "mean": 510213.3333333333,
+      "ci": [
+       509592,
+       510809.3333333333
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 510213.3333333333
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "100": {
+     "B0": {
+      "mean": 524288,
+      "ci": [
+       524288,
+       524288
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 524288
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "1000": {
+     "B0": {
+      "mean": 524288,
+      "ci": [
+       524288,
+       524288
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 524288
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    }
+   }
+  },
+  {
+   "depth": 14,
+   "rate": 0.01,
+   "pattern": "clustered",
+   "deltaNodesEpoch1": {
+    "n": 30,
+    "median": 348,
+    "medianCI95": [
+     346.5,
+     349
+    ],
+    "mean": 347.23333333333335,
+    "meanCI95": [
+     346.53333333333336,
+     347.93333333333334
+    ],
+    "sd": 2.0117471105438707,
+    "min": 343,
+    "p90": 349,
+    "max": 349
+   },
+   "pathChangedPctSeed1": 100,
+   "offline": {
+    "1": {
+     "B0": {
+      "mean": 13889.333333333334,
+      "ci": [
+       13860,
+       13916
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 0
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 0
+    },
+    "10": {
+     "B0": {
+      "mean": 138948,
+      "ci": [
+       138845.33333333334,
+       139054.66666666666
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 138948
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "100": {
+     "B0": {
+      "mean": 524288,
+      "ci": [
+       524288,
+       524288
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 524288
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "1000": {
+     "B0": {
+      "mean": 524288,
+      "ci": [
+       524288,
+       524288
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 524288
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    }
+   }
+  },
+  {
+   "depth": 14,
+   "rate": 0.01,
+   "pattern": "bursty",
+   "deltaNodesEpoch1": {
+    "n": 30,
+    "median": 1093,
+    "medianCI95": [
+     0,
+     2226
+    ],
+    "mean": 1114.9666666666667,
+    "meanCI95": [
+     740.4333333333333,
+     1490.6333333333334
+    ],
+    "sd": 1134.1392143256771,
+    "min": 0,
+    "p90": 2250,
+    "max": 2258
+   },
+   "pathChangedPctSeed1": 0,
+   "offline": {
+    "1": {
+     "B0": {
+      "mean": 44598.666666666664,
+      "ci": [
+       29642.666666666668,
+       59618.666666666664
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 0
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 0
+    },
+    "10": {
+     "B0": {
+      "mean": 432743.4666666667,
+      "ci": [
+       396026.13333333336,
+       466443.4666666667
+      ],
+      "viaLeafListShare": 0.43333333333333335
+     },
+     "SEM": {
+      "mean": 432743.4666666667
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "100": {
+     "B0": {
+      "mean": 524288,
+      "ci": [
+       524288,
+       524288
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 524288
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "1000": {
+     "B0": {
+      "mean": 524288,
+      "ci": [
+       524288,
+       524288
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 524288
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    }
+   }
+  },
+  {
+   "depth": 14,
+   "rate": 0.01,
+   "pattern": "spread",
+   "deltaNodesEpoch1": {
+    "n": 30,
+    "median": 1403,
+    "medianCI95": [
+     1403,
+     1403
+    ],
+    "mean": 1403,
+    "meanCI95": [
+     1403,
+     1403
+    ],
+    "sd": 0,
+    "min": 1403,
+    "p90": 1403,
+    "max": 1403
+   },
+   "pathChangedPctSeed1": 100,
+   "offline": {
+    "1": {
+     "B0": {
+      "mean": 56120,
+      "ci": [
+       56120,
+       56120
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 0
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 0
+    },
+    "10": {
+     "B0": {
+      "mean": 524288,
+      "ci": [
+       524288,
+       524288
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 524288
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "100": {
+     "B0": {
+      "mean": 524288,
+      "ci": [
+       524288,
+       524288
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 524288
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "1000": {
+     "B0": {
+      "mean": 524288,
+      "ci": [
+       524288,
+       524288
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 524288
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    }
+   }
+  },
+  {
+   "depth": 14,
+   "rate": 0.05,
+   "pattern": "uniform",
+   "deltaNodesEpoch1": {
+    "n": 30,
+    "median": 4549,
+    "medianCI95": [
+     4542.5,
+     4560.5
+    ],
+    "mean": 4548.566666666667,
+    "meanCI95": [
+     4538.266666666666,
+     4558.566666666667
+    ],
+    "sd": 29.102296784977636,
+    "min": 4466,
+    "p90": 4579,
+    "max": 4613
+   },
+   "pathChangedPctSeed1": 100,
+   "offline": {
+    "1": {
+     "B0": {
+      "mean": 181942.66666666666,
+      "ci": [
+       181517.33333333334,
+       182337.33333333334
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 0
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 0
+    },
+    "10": {
+     "B0": {
+      "mean": 524288,
+      "ci": [
+       524288,
+       524288
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 524288
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "100": {
+     "B0": {
+      "mean": 524288,
+      "ci": [
+       524288,
+       524288
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 524288
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "1000": {
+     "B0": {
+      "mean": 524288,
+      "ci": [
+       524288,
+       524288
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 524288
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    }
+   }
+  },
+  {
+   "depth": 14,
+   "rate": 0.05,
+   "pattern": "clustered",
+   "deltaNodesEpoch1": {
+    "n": 30,
+    "median": 1686,
+    "medianCI95": [
+     1685,
+     1687
+    ],
+    "mean": 1685.8666666666666,
+    "meanCI95": [
+     1684.9333333333334,
+     1686.8
+    ],
+    "sd": 2.7131014614698596,
+    "min": 1680,
+    "p90": 1689,
+    "max": 1692
+   },
+   "pathChangedPctSeed1": 100,
+   "offline": {
+    "1": {
+     "B0": {
+      "mean": 67434.66666666667,
+      "ci": [
+       67397.33333333333,
+       67473.33333333333
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 0
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 0
+    },
+    "10": {
+     "B0": {
+      "mean": 524288,
+      "ci": [
+       524288,
+       524288
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 524288
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "100": {
+     "B0": {
+      "mean": 524288,
+      "ci": [
+       524288,
+       524288
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 524288
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "1000": {
+     "B0": {
+      "mean": 524288,
+      "ci": [
+       524288,
+       524288
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 524288
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    }
+   }
+  },
+  {
+   "depth": 14,
+   "rate": 0.05,
+   "pattern": "bursty",
+   "deltaNodesEpoch1": {
+    "n": 30,
+    "median": 0,
+    "medianCI95": [
+     0,
+     7588.5
+    ],
+    "mean": 3550.5333333333333,
+    "meanCI95": [
+     2280.1666666666665,
+     4822.833333333333
+    ],
+    "sd": 3860.6064981209024,
+    "min": 0,
+    "p90": 7632,
+    "max": 7644
+   },
+   "pathChangedPctSeed1": 0,
+   "offline": {
+    "1": {
+     "B0": {
+      "mean": 142021.33333333334,
+      "ci": [
+       91214.66666666667,
+       192886.66666666666
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 0
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 0
+    },
+    "10": {
+     "B0": {
+      "mean": 524288,
+      "ci": [
+       524288,
+       524288
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 524288
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "100": {
+     "B0": {
+      "mean": 524288,
+      "ci": [
+       524288,
+       524288
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 524288
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "1000": {
+     "B0": {
+      "mean": 524288,
+      "ci": [
+       524288,
+       524288
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 524288
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    }
+   }
+  },
+  {
+   "depth": 14,
+   "rate": 0.05,
+   "pattern": "spread",
+   "deltaNodesEpoch1": {
+    "n": 30,
+    "median": 5118,
+    "medianCI95": [
+     5118,
+     5118
+    ],
+    "mean": 5118,
+    "meanCI95": [
+     5118,
+     5118
+    ],
+    "sd": 0,
+    "min": 5118,
+    "p90": 5118,
+    "max": 5118
+   },
+   "pathChangedPctSeed1": 100,
+   "offline": {
+    "1": {
+     "B0": {
+      "mean": 204720,
+      "ci": [
+       204720,
+       204720
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 0
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 0
+    },
+    "10": {
+     "B0": {
+      "mean": 524288,
+      "ci": [
+       524288,
+       524288
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 524288
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "100": {
+     "B0": {
+      "mean": 524288,
+      "ci": [
+       524288,
+       524288
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 524288
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "1000": {
+     "B0": {
+      "mean": 524288,
+      "ci": [
+       524288,
+       524288
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 524288
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    }
+   }
+  },
+  {
+   "depth": 14,
+   "rate": 0.1,
+   "pattern": "uniform",
+   "deltaNodesEpoch1": {
+    "n": 30,
+    "median": 7616,
+    "medianCI95": [
+     7601,
+     7630
+    ],
+    "mean": 7616.166666666667,
+    "meanCI95": [
+     7605.366666666667,
+     7627.1
+    ],
+    "sd": 30.971714941810724,
+    "min": 7552,
+    "p90": 7657,
+    "max": 7670
+   },
+   "pathChangedPctSeed1": 100,
+   "offline": {
+    "1": {
+     "B0": {
+      "mean": 304646.6666666667,
+      "ci": [
+       304212,
+       305074.6666666667
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 0
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 0
+    },
+    "10": {
+     "B0": {
+      "mean": 524288,
+      "ci": [
+       524288,
+       524288
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 524288
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "100": {
+     "B0": {
+      "mean": 524288,
+      "ci": [
+       524288,
+       524288
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 524288
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "1000": {
+     "B0": {
+      "mean": 524288,
+      "ci": [
+       524288,
+       524288
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 524288
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    }
+   }
+  },
+  {
+   "depth": 14,
+   "rate": 0.1,
+   "pattern": "clustered",
+   "deltaNodesEpoch1": {
+    "n": 30,
+    "median": 3347.5,
+    "medianCI95": [
+     3345.5,
+     3350
+    ],
+    "mean": 3346.733333333333,
+    "meanCI95": [
+     3345.133333333333,
+     3348.266666666667
+    ],
+    "sd": 4.53289382588889,
+    "min": 3338,
+    "p90": 3352,
+    "max": 3353
+   },
+   "pathChangedPctSeed1": 100,
+   "offline": {
+    "1": {
+     "B0": {
+      "mean": 133869.33333333334,
+      "ci": [
+       133805.33333333334,
+       133932
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 0
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 0
+    },
+    "10": {
+     "B0": {
+      "mean": 524288,
+      "ci": [
+       524288,
+       524288
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 524288
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "100": {
+     "B0": {
+      "mean": 524288,
+      "ci": [
+       524288,
+       524288
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 524288
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "1000": {
+     "B0": {
+      "mean": 524288,
+      "ci": [
+       524288,
+       524288
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 524288
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    }
+   }
+  },
+  {
+   "depth": 14,
+   "rate": 0.1,
+   "pattern": "bursty",
+   "deltaNodesEpoch1": {
+    "n": 30,
+    "median": 12303.5,
+    "medianCI95": [
+     0,
+     12346.5
+    ],
+    "mean": 6593.733333333334,
+    "meanCI95": [
+     4125.866666666667,
+     8658.5
+    ],
+    "sd": 6273.400562381774,
+    "min": 0,
+    "p90": 12392,
+    "max": 12449
+   },
+   "pathChangedPctSeed1": 100,
+   "offline": {
+    "1": {
+     "B0": {
+      "mean": 263749.3333333333,
+      "ci": [
+       181113.33333333334,
+       346437.3333333333
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 0
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 0
+    },
+    "10": {
+     "B0": {
+      "mean": 524288,
+      "ci": [
+       524288,
+       524288
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 524288
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "100": {
+     "B0": {
+      "mean": 524288,
+      "ci": [
+       524288,
+       524288
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 524288
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "1000": {
+     "B0": {
+      "mean": 524288,
+      "ci": [
+       524288,
+       524288
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 524288
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    }
+   }
+  },
+  {
+   "depth": 14,
+   "rate": 0.1,
+   "pattern": "spread",
+   "deltaNodesEpoch1": {
+    "n": 30,
+    "median": 8599,
+    "medianCI95": [
+     8599,
+     8599
+    ],
+    "mean": 8599,
+    "meanCI95": [
+     8599,
+     8599
+    ],
+    "sd": 0,
+    "min": 8599,
+    "p90": 8599,
+    "max": 8599
+   },
+   "pathChangedPctSeed1": 100,
+   "offline": {
+    "1": {
+     "B0": {
+      "mean": 343960,
+      "ci": [
+       343960,
+       343960
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 0
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 0
+    },
+    "10": {
+     "B0": {
+      "mean": 524288,
+      "ci": [
+       524288,
+       524288
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 524288
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "100": {
+     "B0": {
+      "mean": 524288,
+      "ci": [
+       524288,
+       524288
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 524288
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "1000": {
+     "B0": {
+      "mean": 524288,
+      "ci": [
+       524288,
+       524288
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 524288
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    }
+   }
+  },
+  {
+   "depth": 17,
+   "rate": 0.001,
+   "pattern": "uniform",
+   "deltaNodesEpoch1": {
+    "n": 30,
+    "median": 1444,
+    "medianCI95": [
+     1441,
+     1453
+    ],
+    "mean": 1447.1666666666667,
+    "meanCI95": [
+     1442.3333333333333,
+     1451.8
+    ],
+    "sd": 13.552155531140787,
+    "min": 1406,
+    "p90": 1464,
+    "max": 1474
+   },
+   "pathChangedPctSeed1": 100,
+   "offline": {
+    "1": {
+     "B0": {
+      "mean": 57886.666666666664,
+      "ci": [
+       57693.333333333336,
+       58073.333333333336
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 0
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 0
+    },
+    "10": {
+     "B0": {
+      "mean": 580464,
+      "ci": [
+       579898.6666666666,
+       581052
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 580464
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "100": {
+     "B0": {
+      "mean": 4194304,
+      "ci": [
+       4194304,
+       4194304
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 4194304
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "1000": {
+     "B0": {
+      "mean": 4194304,
+      "ci": [
+       4194304,
+       4194304
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 4194304
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    }
+   }
+  },
+  {
+   "depth": 17,
+   "rate": 0.001,
+   "pattern": "clustered",
+   "deltaNodesEpoch1": {
+    "n": 30,
+    "median": 292,
+    "medianCI95": [
+     291.5,
+     293
+    ],
+    "mean": 291.8,
+    "meanCI95": [
+     291.1333333333333,
+     292.43333333333334
+    ],
+    "sd": 1.8827712516943989,
+    "min": 286,
+    "p90": 294,
+    "max": 294
+   },
+   "pathChangedPctSeed1": 100,
+   "offline": {
+    "1": {
+     "B0": {
+      "mean": 11672,
+      "ci": [
+       11644,
+       11697.333333333334
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 0
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 0
+    },
+    "10": {
+     "B0": {
+      "mean": 116941.33333333333,
+      "ci": [
+       116856,
+       117024
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 116941.33333333333
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "100": {
+     "B0": {
+      "mean": 1170070.6666666667,
+      "ci": [
+       1169786.6666666667,
+       1170348
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 1170070.6666666667
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "1000": {
+     "B0": {
+      "mean": 4194304,
+      "ci": [
+       4194304,
+       4194304
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 4194304
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    }
+   }
+  },
+  {
+   "depth": 17,
+   "rate": 0.001,
+   "pattern": "bursty",
+   "deltaNodesEpoch1": {
+    "n": 30,
+    "median": 1307,
+    "medianCI95": [
+     0,
+     2630
+    ],
+    "mean": 1321.0333333333333,
+    "meanCI95": [
+     876.6666666666666,
+     1764.3
+    ],
+    "sd": 1343.6927625874469,
+    "min": 0,
+    "p90": 2655,
+    "max": 2685
+   },
+   "pathChangedPctSeed1": 0,
+   "offline": {
+    "1": {
+     "B0": {
+      "mean": 52841.333333333336,
+      "ci": [
+       35114.666666666664,
+       70585.33333333333
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 0
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 0
+    },
+    "10": {
+     "B0": {
+      "mean": 539316,
+      "ci": [
+       475949.3333333333,
+       603125.3333333334
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 539316
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "100": {
+     "B0": {
+      "mean": 4194304,
+      "ci": [
+       4194304,
+       4194304
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 4194304
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "1000": {
+     "B0": {
+      "mean": 4194304,
+      "ci": [
+       4194304,
+       4194304
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 4194304
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    }
+   }
+  },
+  {
+   "depth": 17,
+   "rate": 0.001,
+   "pattern": "spread",
+   "deltaNodesEpoch1": {
+    "n": 30,
+    "median": 1565,
+    "medianCI95": [
+     1565,
+     1565
+    ],
+    "mean": 1565,
+    "meanCI95": [
+     1565,
+     1565
+    ],
+    "sd": 0,
+    "min": 1565,
+    "p90": 1565,
+    "max": 1565
+   },
+   "pathChangedPctSeed1": 100,
+   "offline": {
+    "1": {
+     "B0": {
+      "mean": 62600,
+      "ci": [
+       62600,
+       62600
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 0
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 0
+    },
+    "10": {
+     "B0": {
+      "mean": 625920,
+      "ci": [
+       625920,
+       625920
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 625920
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "100": {
+     "B0": {
+      "mean": 4194304,
+      "ci": [
+       4194304,
+       4194304
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 4194304
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "1000": {
+     "B0": {
+      "mean": 4194304,
+      "ci": [
+       4194304,
+       4194304
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 4194304
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    }
+   }
+  },
+  {
+   "depth": 17,
+   "rate": 0.01,
+   "pattern": "uniform",
+   "deltaNodesEpoch1": {
+    "n": 30,
+    "median": 10201,
+    "medianCI95": [
+     10191,
+     10216
+    ],
+    "mean": 10206.833333333334,
+    "meanCI95": [
+     10196.2,
+     10217.566666666668
+    ],
+    "sd": 30.13198934038699,
+    "min": 10133,
+    "p90": 10241,
+    "max": 10270
+   },
+   "pathChangedPctSeed1": 100,
+   "offline": {
+    "1": {
+     "B0": {
+      "mean": 408273.3333333333,
+      "ci": [
+       407856,
+       408697.3333333333
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 0
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 0
+    },
+    "10": {
+     "B0": {
+      "mean": 4084326.6666666665,
+      "ci": [
+       4082748,
+       4085936
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 4084326.6666666665
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "100": {
+     "B0": {
+      "mean": 4194304,
+      "ci": [
+       4194304,
+       4194304
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 4194304
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "1000": {
+     "B0": {
+      "mean": 4194304,
+      "ci": [
+       4194304,
+       4194304
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 4194304
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    }
+   }
+  },
+  {
+   "depth": 17,
+   "rate": 0.01,
+   "pattern": "clustered",
+   "deltaNodesEpoch1": {
+    "n": 30,
+    "median": 2746,
+    "medianCI95": [
+     2743,
+     2748
+    ],
+    "mean": 2745.3333333333335,
+    "meanCI95": [
+     2743.9666666666667,
+     2746.7
+    ],
+    "sd": 3.906964015203102,
+    "min": 2739,
+    "p90": 2750,
+    "max": 2752
+   },
+   "pathChangedPctSeed1": 100,
+   "offline": {
+    "1": {
+     "B0": {
+      "mean": 109813.33333333333,
+      "ci": [
+       109758.66666666667,
+       109868
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 0
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 0
+    },
+    "10": {
+     "B0": {
+      "mean": 1098045.3333333333,
+      "ci": [
+       1097824,
+       1098264
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 1098045.3333333333
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "100": {
+     "B0": {
+      "mean": 4194304,
+      "ci": [
+       4194304,
+       4194304
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 4194304
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "1000": {
+     "B0": {
+      "mean": 4194304,
+      "ci": [
+       4194304,
+       4194304
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 4194304
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    }
+   }
+  },
+  {
+   "depth": 17,
+   "rate": 0.01,
+   "pattern": "bursty",
+   "deltaNodesEpoch1": {
+    "n": 30,
+    "median": 0,
+    "medianCI95": [
+     0,
+     17817.5
+    ],
+    "mean": 8338.2,
+    "meanCI95": [
+     5354.366666666667,
+     11328.133333333333
+    ],
+    "sd": 9066.37713220933,
+    "min": 0,
+    "p90": 17921,
+    "max": 17973
+   },
+   "pathChangedPctSeed1": 0,
+   "offline": {
+    "1": {
+     "B0": {
+      "mean": 333528,
+      "ci": [
+       214205.33333333334,
+       453028
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 0
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 0
+    },
+    "10": {
+     "B0": {
+      "mean": 3420722.1333333333,
+      "ci": [
+       3111863.466666667,
+       3699154.4
+      ],
+      "viaLeafListShare": 0.36666666666666664
+     },
+     "SEM": {
+      "mean": 3420722.1333333333
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "100": {
+     "B0": {
+      "mean": 4194304,
+      "ci": [
+       4194304,
+       4194304
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 4194304
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "1000": {
+     "B0": {
+      "mean": 4194304,
+      "ci": [
+       4194304,
+       4194304
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 4194304
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    }
+   }
+  },
+  {
+   "depth": 17,
+   "rate": 0.01,
+   "pattern": "spread",
+   "deltaNodesEpoch1": {
+    "n": 30,
+    "median": 11224,
+    "medianCI95": [
+     11224,
+     11224
+    ],
+    "mean": 11224,
+    "meanCI95": [
+     11224,
+     11224
+    ],
+    "sd": 0,
+    "min": 11224,
+    "p90": 11224,
+    "max": 11224
+   },
+   "pathChangedPctSeed1": 100,
+   "offline": {
+    "1": {
+     "B0": {
+      "mean": 448960,
+      "ci": [
+       448960,
+       448960
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 0
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 0
+    },
+    "10": {
+     "B0": {
+      "mean": 4194304,
+      "ci": [
+       4194304,
+       4194304
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 4194304
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "100": {
+     "B0": {
+      "mean": 4194304,
+      "ci": [
+       4194304,
+       4194304
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 4194304
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "1000": {
+     "B0": {
+      "mean": 4194304,
+      "ci": [
+       4194304,
+       4194304
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 4194304
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    }
+   }
+  },
+  {
+   "depth": 17,
+   "rate": 0.05,
+   "pattern": "uniform",
+   "deltaNodesEpoch1": {
+    "n": 30,
+    "median": 36431.5,
+    "medianCI95": [
+     36413.5,
+     36464.5
+    ],
+    "mean": 36453.53333333333,
+    "meanCI95": [
+     36425.666666666664,
+     36484.566666666666
+    ],
+    "sd": 84.10901519326931,
+    "min": 36312,
+    "p90": 36563,
+    "max": 36664
+   },
+   "pathChangedPctSeed1": 100,
+   "offline": {
+    "1": {
+     "B0": {
+      "mean": 1458141.3333333333,
+      "ci": [
+       1456992,
+       1459380
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 0
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 0
+    },
+    "10": {
+     "B0": {
+      "mean": 4194304,
+      "ci": [
+       4194304,
+       4194304
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 4194304
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "100": {
+     "B0": {
+      "mean": 4194304,
+      "ci": [
+       4194304,
+       4194304
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 4194304
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "1000": {
+     "B0": {
+      "mean": 4194304,
+      "ci": [
+       4194304,
+       4194304
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 4194304
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    }
+   }
+  },
+  {
+   "depth": 17,
+   "rate": 0.05,
+   "pattern": "clustered",
+   "deltaNodesEpoch1": {
+    "n": 30,
+    "median": 13478,
+    "medianCI95": [
+     13474.5,
+     13481.5
+    ],
+    "mean": 13478,
+    "meanCI95": [
+     13474.533333333333,
+     13481.5
+    ],
+    "sd": 9.941206476424105,
+    "min": 13457,
+    "p90": 13489,
+    "max": 13501
+   },
+   "pathChangedPctSeed1": 100,
+   "offline": {
+    "1": {
+     "B0": {
+      "mean": 539120,
+      "ci": [
+       538981.3333333334,
+       539262.6666666666
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 0
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 0
+    },
+    "10": {
+     "B0": {
+      "mean": 4194304,
+      "ci": [
+       4194304,
+       4194304
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 4194304
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "100": {
+     "B0": {
+      "mean": 4194304,
+      "ci": [
+       4194304,
+       4194304
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 4194304
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "1000": {
+     "B0": {
+      "mean": 4194304,
+      "ci": [
+       4194304,
+       4194304
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 4194304
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    }
+   }
+  },
+  {
+   "depth": 17,
+   "rate": 0.05,
+   "pattern": "bursty",
+   "deltaNodesEpoch1": {
+    "n": 30,
+    "median": 30390.5,
+    "medianCI95": [
+     0,
+     60821
+    ],
+    "mean": 30432.1,
+    "meanCI95": [
+     20281.733333333334,
+     40590.066666666666
+    ],
+    "sd": 30952.387670531924,
+    "min": 0,
+    "p90": 60914,
+    "max": 61027
+   },
+   "pathChangedPctSeed1": 0,
+   "offline": {
+    "1": {
+     "B0": {
+      "mean": 1217284,
+      "ci": [
+       811144,
+       1623454.6666666667
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 0
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 0
+    },
+    "10": {
+     "B0": {
+      "mean": 4194304,
+      "ci": [
+       4194304,
+       4194304
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 4194304
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "100": {
+     "B0": {
+      "mean": 4194304,
+      "ci": [
+       4194304,
+       4194304
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 4194304
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "1000": {
+     "B0": {
+      "mean": 4194304,
+      "ci": [
+       4194304,
+       4194304
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 4194304
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    }
+   }
+  },
+  {
+   "depth": 17,
+   "rate": 0.05,
+   "pattern": "spread",
+   "deltaNodesEpoch1": {
+    "n": 30,
+    "median": 40961,
+    "medianCI95": [
+     40961,
+     40961
+    ],
+    "mean": 40961,
+    "meanCI95": [
+     40961,
+     40961
+    ],
+    "sd": 0,
+    "min": 40961,
+    "p90": 40961,
+    "max": 40961
+   },
+   "pathChangedPctSeed1": 100,
+   "offline": {
+    "1": {
+     "B0": {
+      "mean": 1638440,
+      "ci": [
+       1638440,
+       1638440
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 0
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 0
+    },
+    "10": {
+     "B0": {
+      "mean": 4194304,
+      "ci": [
+       4194304,
+       4194304
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 4194304
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "100": {
+     "B0": {
+      "mean": 4194304,
+      "ci": [
+       4194304,
+       4194304
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 4194304
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "1000": {
+     "B0": {
+      "mean": 4194304,
+      "ci": [
+       4194304,
+       4194304
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 4194304
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    }
+   }
+  },
+  {
+   "depth": 17,
+   "rate": 0.1,
+   "pattern": "uniform",
+   "deltaNodesEpoch1": {
+    "n": 30,
+    "median": 60848,
+    "medianCI95": [
+     60824,
+     60906
+    ],
+    "mean": 60866.73333333333,
+    "meanCI95": [
+     60835.53333333333,
+     60898.5
+    ],
+    "sd": 87.94078467466277,
+    "min": 60713,
+    "p90": 60987,
+    "max": 61027
+   },
+   "pathChangedPctSeed1": 100,
+   "offline": {
+    "1": {
+     "B0": {
+      "mean": 2434669.3333333335,
+      "ci": [
+       2433446.6666666665,
+       2435940
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 0
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 0
+    },
+    "10": {
+     "B0": {
+      "mean": 4194304,
+      "ci": [
+       4194304,
+       4194304
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 4194304
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "100": {
+     "B0": {
+      "mean": 4194304,
+      "ci": [
+       4194304,
+       4194304
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 4194304
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "1000": {
+     "B0": {
+      "mean": 4194304,
+      "ci": [
+       4194304,
+       4194304
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 4194304
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    }
+   }
+  },
+  {
+   "depth": 17,
+   "rate": 0.1,
+   "pattern": "clustered",
+   "deltaNodesEpoch1": {
+    "n": 30,
+    "median": 26754.5,
+    "medianCI95": [
+     26749,
+     26759
+    ],
+    "mean": 26753.433333333334,
+    "meanCI95": [
+     26749.9,
+     26756.8
+    ],
+    "sd": 9.800363586968679,
+    "min": 26731,
+    "p90": 26763,
+    "max": 26776
+   },
+   "pathChangedPctSeed1": 100,
+   "offline": {
+    "1": {
+     "B0": {
+      "mean": 1070137.3333333333,
+      "ci": [
+       1070000,
+       1070276
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 0
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 0
+    },
+    "10": {
+     "B0": {
+      "mean": 4194304,
+      "ci": [
+       4194304,
+       4194304
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 4194304
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "100": {
+     "B0": {
+      "mean": 4194304,
+      "ci": [
+       4194304,
+       4194304
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 4194304
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "1000": {
+     "B0": {
+      "mean": 4194304,
+      "ci": [
+       4194304,
+       4194304
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 4194304
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    }
+   }
+  },
+  {
+   "depth": 17,
+   "rate": 0.1,
+   "pattern": "bursty",
+   "deltaNodesEpoch1": {
+    "n": 30,
+    "median": 49370,
+    "medianCI95": [
+     0,
+     98960
+    ],
+    "mean": 49484.566666666666,
+    "meanCI95": [
+     32981.1,
+     65996
+    ],
+    "sd": 50330.562508886374,
+    "min": 0,
+    "p90": 99017,
+    "max": 99151
+   },
+   "pathChangedPctSeed1": 100,
+   "offline": {
+    "1": {
+     "B0": {
+      "mean": 1979382.6666666667,
+      "ci": [
+       1319142.6666666667,
+       2639913.3333333335
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 0
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 0
+    },
+    "10": {
+     "B0": {
+      "mean": 4194304,
+      "ci": [
+       4194304,
+       4194304
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 4194304
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "100": {
+     "B0": {
+      "mean": 4194304,
+      "ci": [
+       4194304,
+       4194304
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 4194304
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "1000": {
+     "B0": {
+      "mean": 4194304,
+      "ci": [
+       4194304,
+       4194304
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 4194304
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    }
+   }
+  },
+  {
+   "depth": 17,
+   "rate": 0.1,
+   "pattern": "spread",
+   "deltaNodesEpoch1": {
+    "n": 30,
+    "median": 68811,
+    "medianCI95": [
+     68811,
+     68811
+    ],
+    "mean": 68811,
+    "meanCI95": [
+     68811,
+     68811
+    ],
+    "sd": 0,
+    "min": 68811,
+    "p90": 68811,
+    "max": 68811
+   },
+   "pathChangedPctSeed1": 100,
+   "offline": {
+    "1": {
+     "B0": {
+      "mean": 2752440,
+      "ci": [
+       2752440,
+       2752440
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 0
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 0
+    },
+    "10": {
+     "B0": {
+      "mean": 4194304,
+      "ci": [
+       4194304,
+       4194304
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 4194304
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "100": {
+     "B0": {
+      "mean": 4194304,
+      "ci": [
+       4194304,
+       4194304
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 4194304
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "1000": {
+     "B0": {
+      "mean": 4194304,
+      "ci": [
+       4194304,
+       4194304
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 4194304
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    }
+   }
+  },
+  {
+   "depth": 20,
+   "rate": 0.001,
+   "pattern": "uniform",
+   "deltaNodesEpoch1": {
+    "n": 30,
+    "median": 11619,
+    "medianCI95": [
+     11599,
+     11640
+    ],
+    "mean": 11611.966666666667,
+    "meanCI95": [
+     11592.766666666666,
+     11629.433333333332
+    ],
+    "sd": 51.90341383585564,
+    "min": 11448,
+    "p90": 11666,
+    "max": 11691
+   },
+   "pathChangedPctSeed1": 100,
+   "offline": {
+    "1": {
+     "B0": {
+      "mean": 464478.6666666667,
+      "ci": [
+       463702.6666666667,
+       465162.6666666667
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 0
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 0
+    },
+    "10": {
+     "B0": {
+      "mean": 4648284,
+      "ci": [
+       4646156,
+       4650582.666666667
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 4648284
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "100": {
+     "B0": {
+      "mean": 33554432,
+      "ci": [
+       33554432,
+       33554432
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 33554432
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "1000": {
+     "B0": {
+      "mean": 33554432,
+      "ci": [
+       33554432,
+       33554432
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 33554432
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    }
+   }
+  },
+  {
+   "depth": 20,
+   "rate": 0.001,
+   "pattern": "clustered",
+   "deltaNodesEpoch1": {
+    "n": 30,
+    "median": 2255.5,
+    "medianCI95": [
+     2253,
+     2257
+    ],
+    "mean": 2254.4333333333334,
+    "meanCI95": [
+     2252.5666666666666,
+     2256.2
+    ],
+    "sd": 5.1640890863688655,
+    "min": 2241,
+    "p90": 2261,
+    "max": 2261
+   },
+   "pathChangedPctSeed1": 100,
+   "offline": {
+    "1": {
+     "B0": {
+      "mean": 90177.33333333333,
+      "ci": [
+       90101.33333333333,
+       90246.66666666667
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 0
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 0
+    },
+    "10": {
+     "B0": {
+      "mean": 902038.6666666666,
+      "ci": [
+       901808,
+       902252
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 902038.6666666666
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "100": {
+     "B0": {
+      "mean": 9021321.333333334,
+      "ci": [
+       9020652,
+       9021973.333333334
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 9021321.333333334
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "1000": {
+     "B0": {
+      "mean": 33554432,
+      "ci": [
+       33554432,
+       33554432
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 33554432
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    }
+   }
+  },
+  {
+   "depth": 20,
+   "rate": 0.001,
+   "pattern": "bursty",
+   "deltaNodesEpoch1": {
+    "n": 30,
+    "median": 0,
+    "medianCI95": [
+     0,
+     21116
+    ],
+    "mean": 9855.5,
+    "meanCI95": [
+     6332.1,
+     13380.033333333333
+    ],
+    "sd": 10716.119410688643,
+    "min": 0,
+    "p90": 21145,
+    "max": 21155
+   },
+   "pathChangedPctSeed1": 0,
+   "offline": {
+    "1": {
+     "B0": {
+      "mean": 394220,
+      "ci": [
+       252869.33333333334,
+       535241.3333333334
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 0
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 0
+    },
+    "10": {
+     "B0": {
+      "mean": 4484226.666666667,
+      "ci": [
+       4031958.6666666665,
+       4964164
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 4484226.666666667
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "100": {
+     "B0": {
+      "mean": 33536076.266666666,
+      "ci": [
+       33499364.8,
+       33554432
+      ],
+      "viaLeafListShare": 0.9666666666666667
+     },
+     "SEM": {
+      "mean": 33536076.266666666
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "1000": {
+     "B0": {
+      "mean": 33554432,
+      "ci": [
+       33554432,
+       33554432
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 33554432
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    }
+   }
+  },
+  {
+   "depth": 20,
+   "rate": 0.001,
+   "pattern": "spread",
+   "deltaNodesEpoch1": {
+    "n": 30,
+    "median": 12537,
+    "medianCI95": [
+     12537,
+     12537
+    ],
+    "mean": 12537,
+    "meanCI95": [
+     12537,
+     12537
+    ],
+    "sd": 0,
+    "min": 12537,
+    "p90": 12537,
+    "max": 12537
+   },
+   "pathChangedPctSeed1": 100,
+   "offline": {
+    "1": {
+     "B0": {
+      "mean": 501480,
+      "ci": [
+       501480,
+       501480
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 0
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 0
+    },
+    "10": {
+     "B0": {
+      "mean": 5012080,
+      "ci": [
+       5012080,
+       5012080
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 5012080
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "100": {
+     "B0": {
+      "mean": 33554432,
+      "ci": [
+       33554432,
+       33554432
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 33554432
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "1000": {
+     "B0": {
+      "mean": 33554432,
+      "ci": [
+       33554432,
+       33554432
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 33554432
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    }
+   }
+  },
+  {
+   "depth": 20,
+   "rate": 0.01,
+   "pattern": "uniform",
+   "deltaNodesEpoch1": {
+    "n": 30,
+    "median": 81714,
+    "medianCI95": [
+     81674,
+     81749.5
+    ],
+    "mean": 81719.93333333333,
+    "meanCI95": [
+     81681.96666666666,
+     81759.36666666667
+    ],
+    "sd": 108.39516891300164,
+    "min": 81525,
+    "p90": 81852,
+    "max": 81999
+   },
+   "pathChangedPctSeed1": 100,
+   "offline": {
+    "1": {
+     "B0": {
+      "mean": 3268797.3333333335,
+      "ci": [
+       3267298.6666666665,
+       3270317.3333333335
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 0
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 0
+    },
+    "10": {
+     "B0": {
+      "mean": 32677262.666666668,
+      "ci": [
+       32671637.333333332,
+       32682700
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 32677262.666666668
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "100": {
+     "B0": {
+      "mean": 33554432,
+      "ci": [
+       33554432,
+       33554432
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 33554432
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "1000": {
+     "B0": {
+      "mean": 33554432,
+      "ci": [
+       33554432,
+       33554432
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 33554432
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    }
+   }
+  },
+  {
+   "depth": 20,
+   "rate": 0.01,
+   "pattern": "clustered",
+   "deltaNodesEpoch1": {
+    "n": 30,
+    "median": 21926,
+    "medianCI95": [
+     21916,
+     21933
+    ],
+    "mean": 21923.666666666668,
+    "meanCI95": [
+     21918.133333333335,
+     21928.833333333332
+    ],
+    "sd": 15.16196087157807,
+    "min": 21884,
+    "p90": 21940,
+    "max": 21950
+   },
+   "pathChangedPctSeed1": 100,
+   "offline": {
+    "1": {
+     "B0": {
+      "mean": 876946.6666666666,
+      "ci": [
+       876725.3333333334,
+       877152
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 0
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 0
+    },
+    "10": {
+     "B0": {
+      "mean": 8769422.666666666,
+      "ci": [
+       8768821.333333334,
+       8770044
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 8769422.666666666
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "100": {
+     "B0": {
+      "mean": 33554432,
+      "ci": [
+       33554432,
+       33554432
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 33554432
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "1000": {
+     "B0": {
+      "mean": 33554432,
+      "ci": [
+       33554432,
+       33554432
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 33554432
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    }
+   }
+  },
+  {
+   "depth": 20,
+   "rate": 0.01,
+   "pattern": "bursty",
+   "deltaNodesEpoch1": {
+    "n": 30,
+    "median": 0,
+    "medianCI95": [
+     0,
+     142893.5
+    ],
+    "mean": 66710.56666666667,
+    "meanCI95": [
+     42861.566666666666,
+     90564.86666666667
+    ],
+    "sd": 72535.90863683494,
+    "min": 0,
+    "p90": 143092,
+    "max": 143277
+   },
+   "pathChangedPctSeed1": 0,
+   "offline": {
+    "1": {
+     "B0": {
+      "mean": 2668422.6666666665,
+      "ci": [
+       1714341.3333333333,
+       3622936
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 0
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 0
+    },
+    "10": {
+     "B0": {
+      "mean": 26080229.6,
+      "ci": [
+       23703820,
+       28406512
+      ],
+      "viaLeafListShare": 0.3
+     },
+     "SEM": {
+      "mean": 26080229.6
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "100": {
+     "B0": {
+      "mean": 33554432,
+      "ci": [
+       33554432,
+       33554432
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 33554432
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "1000": {
+     "B0": {
+      "mean": 33554432,
+      "ci": [
+       33554432,
+       33554432
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 33554432
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    }
+   }
+  },
+  {
+   "depth": 20,
+   "rate": 0.01,
+   "pattern": "spread",
+   "deltaNodesEpoch1": {
+    "n": 30,
+    "median": 89785,
+    "medianCI95": [
+     89785,
+     89785
+    ],
+    "mean": 89785,
+    "meanCI95": [
+     89785,
+     89785
+    ],
+    "sd": 0,
+    "min": 89785,
+    "p90": 89785,
+    "max": 89785
+   },
+   "pathChangedPctSeed1": 100,
+   "offline": {
+    "1": {
+     "B0": {
+      "mean": 3591400,
+      "ci": [
+       3591400,
+       3591400
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 0
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 0
+    },
+    "10": {
+     "B0": {
+      "mean": 33554432,
+      "ci": [
+       33554432,
+       33554432
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 33554432
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "100": {
+     "B0": {
+      "mean": 33554432,
+      "ci": [
+       33554432,
+       33554432
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 33554432
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "1000": {
+     "B0": {
+      "mean": 33554432,
+      "ci": [
+       33554432,
+       33554432
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 33554432
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    }
+   }
+  },
+  {
+   "depth": 20,
+   "rate": 0.05,
+   "pattern": "uniform",
+   "deltaNodesEpoch1": {
+    "n": 30,
+    "median": 291546.5,
+    "medianCI95": [
+     291456.5,
+     291711.5
+    ],
+    "mean": 291566.63333333336,
+    "meanCI95": [
+     291485.1,
+     291648.1
+    ],
+    "sd": 233.52877447061448,
+    "min": 291128,
+    "p90": 291837,
+    "max": 292029
+   },
+   "pathChangedPctSeed1": 100,
+   "offline": {
+    "1": {
+     "B0": {
+      "mean": 11662665.333333334,
+      "ci": [
+       11659392,
+       11665972
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 0
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 0
+    },
+    "10": {
+     "B0": {
+      "mean": 33554432,
+      "ci": [
+       33554432,
+       33554432
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 33554432
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "100": {
+     "B0": {
+      "mean": 33554432,
+      "ci": [
+       33554432,
+       33554432
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 33554432
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "1000": {
+     "B0": {
+      "mean": 33554432,
+      "ci": [
+       33554432,
+       33554432
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 33554432
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    }
+   }
+  },
+  {
+   "depth": 20,
+   "rate": 0.05,
+   "pattern": "clustered",
+   "deltaNodesEpoch1": {
+    "n": 30,
+    "median": 107783.5,
+    "medianCI95": [
+     107776,
+     107792.5
+    ],
+    "mean": 107778.73333333334,
+    "meanCI95": [
+     107769.2,
+     107787.86666666667
+    ],
+    "sd": 26.631499800221448,
+    "min": 107722,
+    "p90": 107806,
+    "max": 107822
+   },
+   "pathChangedPctSeed1": 100,
+   "offline": {
+    "1": {
+     "B0": {
+      "mean": 4311149.333333333,
+      "ci": [
+       4310762.666666667,
+       4311512
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 0
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 0
+    },
+    "10": {
+     "B0": {
+      "mean": 33554432,
+      "ci": [
+       33554432,
+       33554432
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 33554432
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "100": {
+     "B0": {
+      "mean": 33554432,
+      "ci": [
+       33554432,
+       33554432
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 33554432
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "1000": {
+     "B0": {
+      "mean": 33554432,
+      "ci": [
+       33554432,
+       33554432
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 33554432
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    }
+   }
+  },
+  {
+   "depth": 20,
+   "rate": 0.05,
+   "pattern": "bursty",
+   "deltaNodesEpoch1": {
+    "n": 30,
+    "median": 0,
+    "medianCI95": [
+     0,
+     486959.5
+    ],
+    "mean": 227306.03333333333,
+    "meanCI95": [
+     146101.73333333334,
+     308530.2
+    ],
+    "sd": 247154.5629191528,
+    "min": 0,
+    "p90": 487262,
+    "max": 487419
+   },
+   "pathChangedPctSeed1": 0,
+   "offline": {
+    "1": {
+     "B0": {
+      "mean": 9092241.333333334,
+      "ci": [
+       5844437.333333333,
+       12340590.666666666
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 0
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 0
+    },
+    "10": {
+     "B0": {
+      "mean": 33554432,
+      "ci": [
+       33554432,
+       33554432
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 33554432
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "100": {
+     "B0": {
+      "mean": 33554432,
+      "ci": [
+       33554432,
+       33554432
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 33554432
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "1000": {
+     "B0": {
+      "mean": 33554432,
+      "ci": [
+       33554432,
+       33554432
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 33554432
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    }
+   }
+  },
+  {
+   "depth": 20,
+   "rate": 0.05,
+   "pattern": "spread",
+   "deltaNodesEpoch1": {
+    "n": 30,
+    "median": 327680,
+    "medianCI95": [
+     327680,
+     327680
+    ],
+    "mean": 327680,
+    "meanCI95": [
+     327680,
+     327680
+    ],
+    "sd": 0,
+    "min": 327680,
+    "p90": 327680,
+    "max": 327680
+   },
+   "pathChangedPctSeed1": 100,
+   "offline": {
+    "1": {
+     "B0": {
+      "mean": 13107200,
+      "ci": [
+       13107200,
+       13107200
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 0
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 0
+    },
+    "10": {
+     "B0": {
+      "mean": 33554432,
+      "ci": [
+       33554432,
+       33554432
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 33554432
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "100": {
+     "B0": {
+      "mean": 33554432,
+      "ci": [
+       33554432,
+       33554432
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 33554432
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "1000": {
+     "B0": {
+      "mean": 33554432,
+      "ci": [
+       33554432,
+       33554432
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 33554432
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    }
+   }
+  },
+  {
+   "depth": 20,
+   "rate": 0.1,
+   "pattern": "uniform",
+   "deltaNodesEpoch1": {
+    "n": 30,
+    "median": 486987,
+    "medianCI95": [
+     486798,
+     487113
+    ],
+    "mean": 486978.1,
+    "meanCI95": [
+     486881.73333333334,
+     487076
+    ],
+    "sd": 276.13669153843557,
+    "min": 486513,
+    "p90": 487312,
+    "max": 487513
+   },
+   "pathChangedPctSeed1": 100,
+   "offline": {
+    "1": {
+     "B0": {
+      "mean": 19479124,
+      "ci": [
+       19475217.333333332,
+       19482953.333333332
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 0
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 0
+    },
+    "10": {
+     "B0": {
+      "mean": 33554432,
+      "ci": [
+       33554432,
+       33554432
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 33554432
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "100": {
+     "B0": {
+      "mean": 33554432,
+      "ci": [
+       33554432,
+       33554432
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 33554432
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "1000": {
+     "B0": {
+      "mean": 33554432,
+      "ci": [
+       33554432,
+       33554432
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 33554432
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    }
+   }
+  },
+  {
+   "depth": 20,
+   "rate": 0.1,
+   "pattern": "clustered",
+   "deltaNodesEpoch1": {
+    "n": 30,
+    "median": 214047,
+    "medianCI95": [
+     214035.5,
+     214073
+    ],
+    "mean": 214055.56666666668,
+    "meanCI95": [
+     214041.7,
+     214069.96666666667
+    ],
+    "sd": 39.194196732057975,
+    "min": 213990,
+    "p90": 214103,
+    "max": 214150
+   },
+   "pathChangedPctSeed1": 100,
+   "offline": {
+    "1": {
+     "B0": {
+      "mean": 8562222.666666666,
+      "ci": [
+       8561688,
+       8562773.333333334
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 0
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 0
+    },
+    "10": {
+     "B0": {
+      "mean": 33554432,
+      "ci": [
+       33554432,
+       33554432
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 33554432
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "100": {
+     "B0": {
+      "mean": 33554432,
+      "ci": [
+       33554432,
+       33554432
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 33554432
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "1000": {
+     "B0": {
+      "mean": 33554432,
+      "ci": [
+       33554432,
+       33554432
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 33554432
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    }
+   }
+  },
+  {
+   "depth": 20,
+   "rate": 0.1,
+   "pattern": "bursty",
+   "deltaNodesEpoch1": {
+    "n": 30,
+    "median": 395489.5,
+    "medianCI95": [
+     0,
+     791335.5
+    ],
+    "mean": 395717.4,
+    "meanCI95": [
+     263786.5,
+     527670.0666666667
+    ],
+    "sd": 402482.3321299955,
+    "min": 0,
+    "p90": 791659,
+    "max": 791784
+   },
+   "pathChangedPctSeed1": 100,
+   "offline": {
+    "1": {
+     "B0": {
+      "mean": 15828696,
+      "ci": [
+       10551681.333333334,
+       21107150.666666668
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 0
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 0
+    },
+    "10": {
+     "B0": {
+      "mean": 33491636.266666666,
+      "ci": [
+       33366044.8,
+       33554432
+      ],
+      "viaLeafListShare": 0.9666666666666667
+     },
+     "SEM": {
+      "mean": 33491636.266666666
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "100": {
+     "B0": {
+      "mean": 33554432,
+      "ci": [
+       33554432,
+       33554432
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 33554432
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "1000": {
+     "B0": {
+      "mean": 33554432,
+      "ci": [
+       33554432,
+       33554432
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 33554432
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    }
+   }
+  },
+  {
+   "depth": 20,
+   "rate": 0.1,
+   "pattern": "spread",
+   "deltaNodesEpoch1": {
+    "n": 30,
+    "median": 550503,
+    "medianCI95": [
+     550503,
+     550503
+    ],
+    "mean": 550503,
+    "meanCI95": [
+     550503,
+     550503
+    ],
+    "sd": 0,
+    "min": 550503,
+    "p90": 550503,
+    "max": 550503
+   },
+   "pathChangedPctSeed1": 100,
+   "offline": {
+    "1": {
+     "B0": {
+      "mean": 22020120,
+      "ci": [
+       22020120,
+       22020120
+      ],
+      "viaLeafListShare": 0
+     },
+     "SEM": {
+      "mean": 0
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 0
+    },
+    "10": {
+     "B0": {
+      "mean": 33554432,
+      "ci": [
+       33554432,
+       33554432
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 33554432
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "100": {
+     "B0": {
+      "mean": 33554432,
+      "ci": [
+       33554432,
+       33554432
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 33554432
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    },
+    "1000": {
+     "B0": {
+      "mean": 33554432,
+      "ci": [
+       33554432,
+       33554432
+      ],
+      "viaLeafListShare": 1
+     },
+     "SEM": {
+      "mean": 33554432
+     },
+     "ESC": {
+      "mean": 0
+     },
+     "SEMmustRefresh": 1
+    }
+   }
+  }
+ ],
+ "E3": {
+  "ESC": {
+   "checkpoint": {
+    "n": 30,
+    "median": 4.2735,
+    "medianCI95": [
+     4.1515,
+     4.4830000000000005
+    ],
+    "mean": 4.527733333333334,
+    "meanCI95": [
+     4.291733333333332,
+     4.839033333333333
+    ],
+    "sd": 0.7869649220300401,
+    "min": 3.811,
+    "p90": 5.237,
+    "max": 7.93
+   },
+   "ballot": {
+    "n": 30,
+    "median": 52.9735,
+    "medianCI95": [
+     51.962500000000006,
+     55.174
+    ],
+    "mean": 56.06409999999999,
+    "meanCI95": [
+     52.627533333333325,
+     60.193799999999996
+    ],
+    "sd": 10.792632098350467,
+    "min": 41.921,
+    "p90": 63.358,
+    "max": 91.963
+   },
+   "revoke": {
+    "n": 30,
+    "median": 328.248,
+    "medianCI95": [
+     312.228,
+     337.3945
+    ],
+    "mean": 324.3231333333333,
+    "meanCI95": [
+     310.47263333333336,
+     340.4492666666667
+    ],
+    "sd": 43.25498448194536,
+    "min": 253.471,
+    "p90": 354.456,
+    "max": 492.663
+   },
+   "close": {
+    "n": 1,
+    "median": 9.056,
+    "medianCI95": [
+     9.056,
+     9.056
+    ],
+    "mean": 9.056,
+    "meanCI95": [
+     9.056,
+     9.056
+    ],
+    "sd": 0,
+    "min": 9.056,
+    "p90": 9.056,
+    "max": 9.056
+   }
+  },
+  "B0": {
+   "checkpoint": {
+    "n": 1,
+    "median": 4.685,
+    "medianCI95": [
+     4.685,
+     4.685
+    ],
+    "mean": 4.685,
+    "meanCI95": [
+     4.685,
+     4.685
+    ],
+    "sd": 0,
+    "min": 4.685,
+    "p90": 4.685,
+    "max": 4.685
+   },
+   "ballot": {
+    "n": 30,
+    "median": 55.595,
+    "medianCI95": [
+     53.824,
+     59.064499999999995
+    ],
+    "mean": 57.3511,
+    "meanCI95": [
+     54.21426666666668,
+     60.80359999999998
+    ],
+    "sd": 9.308315553199247,
+    "min": 40.795,
+    "p90": 64.976,
+    "max": 81.166
+   }
+  },
+  "registrationVerify": {
+   "n": 30,
+   "median": 41.354,
+   "medianCI95": [
+    38.1755,
+    45.126999999999995
+   ],
+   "mean": 42.21313333333333,
+   "meanCI95": [
+    38.757400000000004,
+    45.812333333333335
+   ],
+   "sd": 10.01329392817139,
+   "min": 23.043,
+   "p90": 55.393,
+   "max": 61.641
+  },
+  "revokePreparation": {
+   "n": 30,
+   "median": 574.8705,
+   "medianCI95": [
+    547.8705,
+    607.2755
+   ],
+   "mean": 571.6258333333334,
+   "meanCI95": [
+    546.7174666666668,
+    595.7225666666666
+   ],
+   "sd": 69.62295459365806,
+   "min": 445.807,
+   "p90": 637.482,
+   "max": 738.276
+  },
+  "issuanceAudit": {
+   "records": 30,
+   "totalMs": 1518.719,
+   "perRecordMs": 50.624,
+   "note": "G1/G2 fix: tree-root recomputation per checkpoint + one REG proof verification per record"
+  },
+  "B0epoch": {
+   "depth": 14,
+   "enrolled": 16384,
+   "firstEpochMs": 14703.379,
+   "revokedPerEpoch": 164,
+   "epochs": [
+    {
+     "ms": 235.57,
+     "deltaNodes": 337
+    },
+    {
+     "ms": 215.248,
+     "deltaNodes": 339
+    },
+    {
+     "ms": 238.093,
+     "deltaNodes": 337
+    },
+    {
+     "ms": 241.312,
+     "deltaNodes": 341
+    },
+    {
+     "ms": 317.951,
+     "deltaNodes": 338
+    },
+    {
+     "ms": 259.57,
+     "deltaNodes": 338
+    },
+    {
+     "ms": 285.629,
+     "deltaNodes": 340
+    },
+    {
+     "ms": 300.869,
+     "deltaNodes": 340
+    },
+    {
+     "ms": 372.845,
+     "deltaNodes": 338
+    },
+    {
+     "ms": 225.42,
+     "deltaNodes": 339
+    }
+   ],
+   "note": "ESC needs no tree update for revocation; issuance cost is the same in both designs",
+   "ms": {
+    "n": 10,
+    "median": 250.441,
+    "medianCI95": [
+     233.36599999999999,
+     300.869
+    ],
+    "mean": 269.25070000000005,
+    "meanCI95": [
+     242.7122,
+     299.5261
+    ],
+    "sd": 49.652530896778636,
+    "min": 215.248,
+    "p90": 317.951,
+    "max": 372.845
+   }
+  }
+ },
+ "E4": {
+  "runs": 5,
+  "ballot": {
+   "n": 80,
+   "median": 1322.5,
+   "medianCI95": [
+    1298.5,
+    1360
+   ],
+   "mean": 1320.95,
+   "meanCI95": [
+    1231.125,
+    1414.1125
+   ],
+   "sd": 416.67866683141455,
+   "min": 616,
+   "p90": 2056,
+   "max": 2247
+  },
+  "revocation": {
+   "n": 40,
+   "median": 2903.5,
+   "medianCI95": [
+    2841,
+    3088
+   ],
+   "mean": 2929.5,
+   "meanCI95": [
+    2794.775,
+    3044.925
+   ],
+   "sd": 409.73456072976103,
+   "min": 1282,
+   "p90": 3352,
+   "max": 3507
+  },
+  "perRunBallotMedian": [
+   1313.5,
+   1312.5,
+   1344,
+   1320.5,
+   1325
+  ],
+  "perRunRevocationMedian": [
+   3067,
+   2860,
+   2935,
+   2931.5,
+   2850.5
+  ],
+  "allChecksPassed": true
+ }
+}

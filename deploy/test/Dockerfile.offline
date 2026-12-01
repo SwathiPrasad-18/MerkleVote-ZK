@@ -1,0 +1,8 @@
+# TEST-ONLY image used where Docker Hub / npm are unreachable from `docker build`. Same layout as ../../Dockerfile, but
+# the base (mvrf-testbase: Ubuntu + node + cometbft) and node_modules come from the build context instead of the network.
+FROM mvrf-testbase:noble
+WORKDIR /app
+COPY . .
+RUN node deploy/build_web.js && chmod +x deploy/node-entry.sh
+ENTRYPOINT ["/usr/bin/tini", "--"]
+CMD ["node", "deploy/coordinator.js"]

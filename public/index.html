@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MerkleVote-ZK</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="wrap"><h1>MerkleVote<span>-ZK</span></h1><p id="elname" class="sub">Anonymous, revocation-aware, verifiable e-voting</p>
+<nav id="tabs"><button data-tab="vote" class="on">Vote</button><button data-tab="register">Registrar desk</button><button data-tab="admin">Admin</button><button data-tab="results">Results &amp; audit</button></nav></div></header>
+<main class="wrap">
+<section id="status" class="strip"></section>
+
+<section id="tab-vote" class="tab">
+  <h2>Cast your ballot</h2>
+  <p class="hint">Your credential is created and kept in <b>this browser</b>. The eligibility proof is generated here; the server only sees an encrypted ballot and a proof, never who you are.</p>
+  <div id="credbox" class="card"></div>
+  <div id="ballotbox" class="card" hidden>
+    <h3>Choose one candidate</h3><div id="choices"></div>
+    <button id="castBtn" class="primary">Prove &amp; cast ballot</button>
+    <p id="progress" class="progress" role="status"></p>
+  </div>
+  <div id="receipt" class="card ok" hidden></div>
+</section>
+
+<section id="tab-register" class="tab" hidden>
+  <h2>Registrar desk</h2>
+  <p class="hint">One person, one credential: the fingerprint sensor is used <b>only here</b>, only to detect a second enrolment. Raw templates are never stored; voting never uses biometrics.</p>
+  <div class="card">
+    <label>Admin token<input id="tok" type="password" autocomplete="off" placeholder="printed in the server console"></label>
+    <label>Registration number<input id="regno" placeholder="e.g. 21CS1042"></label>
+    <label>Finger id <small>(simulated scanner only — with an R307 attached the sensor is used instead)</small><input id="finger" placeholder="e.g. alice-right-thumb"></label>
+    <button id="enrollBtn" class="primary">Scan &amp; enrol</button><p id="enrollMsg" class="progress"></p>
+  </div>
+</section>
+
+<section id="tab-admin" class="tab" hidden>
+  <h2>Election administration</h2>
+  <div class="card">
+    <label>Admin token<input id="tok2" type="password" autocomplete="off"></label>
+    <div class="row"><button id="openBtn">Publish new epoch / open voting</button><label class="inline">Revoke reg. no.<input id="revno"></label><button id="revBtn">Revoke</button></div>
+    <div class="row"><button id="closeBtn">Close election (certify log)</button><button id="finBtn" class="primary">Threshold tally</button></div>
+    <p id="adminMsg" class="progress"></p>
+  </div>
+</section>
+
+<section id="tab-results" class="tab" hidden>
+  <h2>Results &amp; audit</h2>
+  <div class="card"><div id="tally"></div><div class="row"><button id="auditBtn">Run public audit</button><a id="exportLink" href="/api/export" download="mvzk-audit-package.json">Download audit package</a></div><p id="auditMsg" class="progress"></p></div>
+  <div class="card"><h3>Bulletin board (append-only log)</h3><div id="board" class="mono"></div></div>
+</section>
+</main>
+<script src="snarkjs.min.js"></script><script src="mvzk.bundle.js"></script><script src="app.js"></script>
+</body></html>

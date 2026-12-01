@@ -1,0 +1,103 @@
+TAP version 13
+# Subtest: P1 RLA gap: ballot from a REVOKED credential under the retired checkpoint, appended after activation, passes public audit
+not ok 1 - P1 RLA gap: ballot from a REVOKED credential under the retired checkpoint, appended after activation, passes public audit
+  ---
+  duration_ms: 2884.844681
+  type: 'test'
+  location: '/sessions/rcw-0149za8p91gx2krcskqfqugs/mnt/Merkle/MerkleVote-ZK-repo/research/audit/probes/probe.test.js:14:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/sessions/rcw-0149za8p91gx2krcskqfqugs/mnt/Merkle/MerkleVote-ZK-repo/research/audit/probes/probe.test.js:23:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: P2 reattachment: fresh VALID ballot + recomputed B + old eligibility proof is rejected
+ok 2 - P2 reattachment: fresh VALID ballot + recomputed B + old eligibility proof is rejected
+  ---
+  duration_ms: 1308.729409
+  type: 'test'
+  ...
+# Subtest: P3 recovery adopts a peer checkpoint WITHOUT verifying it
+not ok 3 - P3 recovery adopts a peer checkpoint WITHOUT verifying it
+  ---
+  duration_ms: 281.18195
+  type: 'test'
+  location: '/sessions/rcw-0149za8p91gx2krcskqfqugs/mnt/Merkle/MerkleVote-ZK-repo/research/audit/probes/probe.test.js:34:1'
+  failureType: 'testCodeFailure'
+  error: 'Cannot set property ckpt of #<Board> which has only a getter'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (/sessions/rcw-0149za8p91gx2krcskqfqugs/mnt/Merkle/MerkleVote-ZK-repo/research/audit/probes/probe.test.js:36:73)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: P4 auditor accepts two different certified checkpoints for the SAME epoch (no fork detection)
+ok 4 - P4 auditor accepts two different certified checkpoints for the SAME epoch (no fork detection)
+  ---
+  duration_ms: 1252.611546
+  type: 'test'
+  ...
+# Subtest: P5 cluster reports acceptance with only f+1 (=2 of 4) replicas accepting; replica state diverges
+not ok 5 - P5 cluster reports acceptance with only f+1 (=2 of 4) replicas accepting; replica state diverges
+  ---
+  duration_ms: 1108.964078
+  type: 'test'
+  location: '/sessions/rcw-0149za8p91gx2krcskqfqugs/mnt/Merkle/MerkleVote-ZK-repo/research/audit/probes/probe.test.js:50:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/sessions/rcw-0149za8p91gx2krcskqfqugs/mnt/Merkle/MerkleVote-ZK-repo/research/audit/probes/probe.test.js:53:47)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: P6 ballot with identity c1 (r = 0, plaintext vote visible) passes ballot validity
+not ok 6 - P6 ballot with identity c1 (r = 0, plaintext vote visible) passes ballot validity
+  ---
+  duration_ms: 280.169753
+  type: 'test'
+  location: '/sessions/rcw-0149za8p91gx2krcskqfqugs/mnt/Merkle/MerkleVote-ZK-repo/research/audit/probes/probe.test.js:57:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/sessions/rcw-0149za8p91gx2krcskqfqugs/mnt/Merkle/MerkleVote-ZK-repo/research/audit/probes/probe.test.js:61:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 2
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11176.415215

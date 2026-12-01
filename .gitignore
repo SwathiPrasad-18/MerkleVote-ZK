@@ -1,0 +1,17 @@
+node_modules/
+data/*
+!data/.gitkeep
+*.log
+build/ptau/
+
+# MerkleVote-RF pilot: election data, keys and secrets (never commit)
+pilot-data/
+.env
+# built by deploy/build_web.js
+deploy/web/mvrf.bundle.js
+deploy/web/snarkjs.min.js
+
+# automated Windows test campaign (separate test election)
+pilot-data-test/
+results/pc-run/bft/fx-*/
+results/pc-run/voting-started.txt

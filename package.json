@@ -1,0 +1,33 @@
+{
+  "name": "merklevote-zk",
+  "version": "1.0.0",
+  "description": "MerkleVote-ZK: checkpoint-bound, revocation-aware anonymous eligibility with finalization-bound threshold tallying",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "build:client": "node scripts/build_client.js",
+    "start": "node server/index.js",
+    "test": "node --test --test-concurrency=1 tests/*.test.js",
+    "bench": "node bench/run_all.js",
+    "demo": "node scripts/demo.js",
+    "test:ui": "node tests/ui_e2e.js"
+  },
+  "dependencies": {
+    "@noble/curves": "1.9.2",
+    "@noble/hashes": "1.8.0",
+    "circom2": "0.2.23",
+    "circomlib": "2.0.5",
+    "circomlibjs": "0.1.7",
+    "snarkjs": "0.7.6"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.0"
+  },
+  "optionalDependencies": {
+    "playwright": "1.63.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

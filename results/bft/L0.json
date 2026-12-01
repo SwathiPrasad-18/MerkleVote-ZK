@@ -1,0 +1,216 @@
+{
+ "scenario": "L",
+ "started": "2026-11-24T14:21:05.761Z",
+ "env": {
+  "host": "vm",
+  "cpus": 2,
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "node": "v22.23.5",
+  "cometbft": "0.38.17",
+  "topology": "single host, 4 validator processes, loopback TCP via per-link proxies"
+ },
+ "events": [
+  {
+   "t": 1795530118924,
+   "name": "ready",
+   "ms": 9750
+  },
+  {
+   "t": 1795530120131,
+   "name": "checkpoint",
+   "ok": true,
+   "ms": 1206,
+   "height": 2,
+   "checkCode": 0,
+   "checkLog": "",
+   "code": 0,
+   "log": "",
+   "node": 0
+  },
+  {
+   "t": 1795530170526,
+   "name": "latencies",
+   "ballots": {
+    "n": 16,
+    "min": 689,
+    "p50": 1318,
+    "p90": 2131,
+    "p99": 2151,
+    "max": 2151,
+    "mean": 1368.6
+   },
+   "revocations": {
+    "n": 8,
+    "min": 2753,
+    "p50": 3095,
+    "p90": 3236,
+    "p99": 3236,
+    "max": 3236,
+    "mean": 3021.5
+   }
+  },
+  {
+   "t": 1795530171418,
+   "name": "close",
+   "ok": true,
+   "ms": 888,
+   "height": 38,
+   "checkCode": 0,
+   "checkLog": "",
+   "code": 0,
+   "log": "",
+   "node": 1
+  },
+  {
+   "t": 1795530173938,
+   "name": "agreement",
+   "nodes": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "heights": [
+    39,
+    39,
+    39,
+    39
+   ],
+   "sizes": [
+    26,
+    26,
+    26,
+    26
+   ],
+   "appHashes": [
+    "47c2626f7e4af2a18a08b5385cca28dd21045386c13a19989a08c2a0fc2fa211",
+    "47c2626f7e4af2a18a08b5385cca28dd21045386c13a19989a08c2a0fc2fa211",
+    "47c2626f7e4af2a18a08b5385cca28dd21045386c13a19989a08c2a0fc2fa211",
+    "47c2626f7e4af2a18a08b5385cca28dd21045386c13a19989a08c2a0fc2fa211"
+   ],
+   "agree": true
+  },
+  {
+   "t": 1795530177711,
+   "name": "final",
+   "agreement": true,
+   "chainLogEqualsAppLog": true,
+   "auditOk": true,
+   "auditReason": null,
+   "rootMatchesAppHash": true,
+   "entries": [
+    "checkpoint",
+    "ballot",
+    "ballot",
+    "revoke",
+    "ballot",
+    "ballot",
+    "revoke",
+    "ballot",
+    "ballot",
+    "revoke",
+    "ballot",
+    "ballot",
+    "revoke",
+    "ballot",
+    "ballot",
+    "revoke",
+    "ballot",
+    "ballot",
+    "revoke",
+    "ballot",
+    "ballot",
+    "revoke",
+    "ballot",
+    "ballot",
+    "revoke",
+    "close"
+   ],
+   "counts": [
+    5,
+    5,
+    6
+   ],
+   "expectedCounts": [
+    5,
+    5,
+    6
+   ]
+  }
+ ],
+ "ballotLatencyMs": [
+  1482,
+  1309,
+  1009,
+  1309,
+  2131,
+  1324,
+  2151,
+  1369,
+  2066,
+  1318,
+  916,
+  1292,
+  853,
+  1267,
+  689,
+  1413
+ ],
+ "revocationLatencyMs": [
+  2837,
+  2831,
+  3236,
+  3039,
+  3153,
+  3095,
+  3228,
+  2753
+ ],
+ "final": {
+  "agreement": true,
+  "chainLogEqualsAppLog": true,
+  "auditOk": true,
+  "auditReason": null,
+  "rootMatchesAppHash": true,
+  "entries": [
+   "checkpoint",
+   "ballot",
+   "ballot",
+   "revoke",
+   "ballot",
+   "ballot",
+   "revoke",
+   "ballot",
+   "ballot",
+   "revoke",
+   "ballot",
+   "ballot",
+   "revoke",
+   "ballot",
+   "ballot",
+   "revoke",
+   "ballot",
+   "ballot",
+   "revoke",
+   "ballot",
+   "ballot",
+   "revoke",
+   "ballot",
+   "ballot",
+   "revoke",
+   "close"
+  ],
+  "counts": [
+   5,
+   5,
+   6
+  ],
+  "expectedCounts": [
+   5,
+   5,
+   6
+  ]
+ },
+ "status": "completed",
+ "finished": "2026-11-24T14:22:57.720Z"
+}
