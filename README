@@ -1,0 +1,162 @@
+# MerkleVote-RF
+### Witness-Free Revocation for Anonymous E-Voting
+
+**Escrowed Election Nullifiers with Revocation-Linearizable Acceptance on a BFT Bulletin Board**
+
+MerkleVote-RF is a research prototype for privacy-preserving electronic voting. It introduces an escrow-based credential revocation mechanism that enables exact, publicly auditable revocation without requiring honest voters to refresh their Merkle witnesses.
+
+## Research Overview
+
+Traditional anonymous e-voting systems face a trade-off when credentials are revoked during an election:
+
+- Strict root cutover requires honest voters to refresh their Merkle witnesses.
+- Root-window acceptance allows revoked voters to continue voting temporarily.
+
+MerkleVote-RF separates eligibility from revocation through a monotone issuance tree and escrowed election nullifiers.
+
+Revocation authorities threshold-decrypt the affected election nullifier and submit it as an ordered entry to a Byzantine Fault-Tolerant (BFT) ballot log. The shared acceptance predicate ensures that ballots submitted after the revocation point are rejected.
+
+## Key Contributions
+
+- **Witness-Free Revocation:** Honest voters never need to refresh their Merkle witnesses.
+- **Escrowed Election Nullifiers:** Registration includes a zero-knowledge proof establishing that the escrow contains the correct election nullifier.
+- **Revocation-Linearizable Acceptance (RLA):** Revocation becomes effective at an exact, publicly auditable position in the ordered ballot log.
+- **Threshold Decryption:** Revocation authorities cooperate to recover only the affected election nullifier.
+- **Public Auditability:** Trustees and auditors replay the same deterministic acceptance predicate.
+- **Formal Verification:** Bounded TLA+ model checking evaluates strict-cutover, root-window and proposed designs.
+- **BFT Integration:** Implementation using CometBFT with light-client receipts.
+
+## Architecture
+
+The system consists of the following components:
+
+1. Voter credential generation and registration.
+2. Registrar and issuance transparency log.
+3. Groth16 registration and eligibility circuits.
+4. Threshold revocation authorities.
+5. Escrowed election nullifier recovery.
+6. CometBFT-based ordered ballot log.
+7. Shared deterministic acceptance state machine.
+8. Threshold ballot trustees.
+9. Independent public audit and tally verification.
+
+## Technology Stack
+
+| Component | Technology |
+|---|---|
+| Zero-knowledge proofs | Groth16 |
+| Circuit development | Circom |
+| Proof tooling | snarkjs |
+| Credential cryptography | BabyJubJub |
+| Ballot encryption | Exponential ElGamal |
+| Ballot group | ristretto255 |
+| Consensus | CometBFT |
+| Formal verification | TLA+ / TLC |
+| Runtime | Node.js |
+| Deployment | Docker Compose |
+| Testing | Automated unit, integration and fault-injection tests |
+
+## Experimental Results
+
+The reported evaluation includes:
+
+| Metric | Result |
+|---|---:|
+| Automated tests | 33 passed |
+| CometBFT validators | 4 |
+| Median ballot commit latency | 1.323 seconds |
+| Median revocation enforcement | 2.904 seconds |
+| Registration circuit constraints | 8,395 |
+| Eligibility circuit constraints | 13,070 |
+| Offline voter revocation-driven downloads | 0 bytes |
+| Revocation validation time | 328 ms |
+| Maximum simulated voters | 200 |
+
+These measurements are from the experimental prototype and its reported evaluation environment, not a production deployment.
+
+## Repository Structure
+
+```text
+MerkleVote-ZK/
+├── bench/
+├── bft/
+├── build/
+├── circuits/
+│   └── rf/
+├── data/
+├── deploy/
+├── docs/
+├── formal/
+│   └── tla/
+├── hardware/
+├── legacy/
+├── paper/
+├── papers/
+│   └── manuscript/
+├── public/
+├── research/
+├── results/
+├── scripts/
+├── server/
+├── src/
+│   └── rf/
+├── tests/
+├── README.md
+└── docker-compose.yml
+```
+
+## Reproducibility
+
+The repository includes implementation artifacts, circuits, formal models, automated tests, experimental results and deployment scripts.
+
+The Windows test campaign can be initiated using:
+
+```powershell
+.\RUN_ALL_TESTS.bat
+```
+
+The Linux test campaign can be initiated using:
+
+```bash
+bash scripts/test_all.sh
+```
+
+For deployment, consult the instructions in the `deploy/` directory.
+
+## Security Considerations and Limitations
+
+MerkleVote-RF is a research prototype, not a production-ready election platform.
+
+Important limitations include:
+
+- Groth16 setup requires an independently conducted multiparty ceremony before real deployment.
+- Security reductions have not undergone independent review.
+- Circuit under-constraint verification requires further work.
+- The current evaluation uses single-host infrastructure.
+- Revocation-authority collusion with the registrar can compromise voter-to-ballot unlinkability.
+- Coercion resistance, receipt-freeness and cast-as-intended verification are outside the current scope.
+
+Do not use the development keys for real elections.
+
+## Research Publication
+
+**Title:** Witness-Free Revocation for Anonymous E-Voting: Escrowed Election Nullifiers with Revocation-Linearizable Acceptance on a BFT Bulletin Board.
+
+**Authors:**
+- S. Vijay Abraham
+- B. Swathi Prasad
+- Shanthi Thangam M
+
+**Affiliation:** Sathyabama Institute of Science and Technology, Chennai, India.
+
+## Authors and Contributions
+
+This research was developed by the authors through protocol design, cryptographic implementation, experimentation, formal modelling and manuscript preparation.
+
+## License
+
+A project license should be added before external reuse or redistribution. Until then, consult the repository owner regarding permissions.
+
+## Acknowledgements
+
+We acknowledge the Department of Computer Science and Engineering, Sathyabama Institute of Science and Technology, for supporting this research.
